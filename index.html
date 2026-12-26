@@ -703,7 +703,64 @@
       font-size: 0.92rem;
     }
 
-    /* Profile */
+    /* Profile Upgrades */
+    .profile-card {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 0;
+      overflow: hidden;
+    }
+    .profile-banner {
+      background: linear-gradient(135deg, #f2f9f3 0%, #fef9e7 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .profile-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .profile-pill-badge {
+      background: #ffffff;
+      border: 1px solid #c6dfc9;
+      color: var(--forest);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .profile-body {
+      padding: 24px;
+    }
+    .role-pills {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .role-pill-btn {
+      height: 46px;
+      border-radius: 12px;
+      border: 1.5px solid #d5ddd7;
+      background: #fcfdfc;
+      color: var(--forest-dark);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: 0.18s;
+      font-family: inherit;
+    }
+    .role-pill-btn:hover { border-color: var(--leaf); background: #f2f9f3; }
+    .role-pill-btn.active {
+      border-color: var(--leaf);
+      background: #e9f5eb;
+      color: var(--forest-dark);
+      box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.14);
+    }
     .profile-header {
       display: flex;
       align-items: center;
@@ -725,6 +782,26 @@
       justify-content: center;
       flex-shrink: 0;
     }
+    .profile-quick-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .profile-quick-actions .btn {
+      font-size: 0.85rem;
+      padding: 10px 12px;
+    }
+    .last-booking-box {
+      background: #faf9f5;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .last-booking-box strong { color: var(--forest-dark); }
 
     /* Toast */
     .toast {
@@ -787,8 +864,8 @@
     @media (max-width: 768px) {
       .hero { grid-template-columns: 1fr; text-align: left; padding: 26px 18px; }
       .hero-visual { display: none; }
-      .grid-3, .grid-2, .form-grid, .footer-inner, .contract-card { grid-template-columns: 1fr; }
-      .booking-form-card { padding: 20px 16px; }
+      .grid-3, .grid-2, .form-grid, .footer-inner, .contract-card, .profile-quick-actions { grid-template-columns: 1fr; }
+      .booking-form-card, .profile-body { padding: 20px 16px; }
     }
   </style>
 </head>
@@ -1122,11 +1199,11 @@
           <form id="callbackForm">
             <div class="form-group" style="margin-bottom:12px;">
               <label for="cbName" data-i18n="lblName">Farmer Name</label>
-              <input type="text" id="cbName" required />
+              <input type="text" id="cbName" placeholder="e.g. Ramesh Reddy" required />
             </div>
             <div class="form-group" style="margin-bottom:12px;">
               <label for="cbPhone" data-i18n="lblPhone">Mobile Number</label>
-              <input type="tel" id="cbPhone" pattern="[0-9]{10}" required />
+              <input type="tel" id="cbPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required />
             </div>
             <div class="form-group" style="margin-bottom:12px;">
               <label for="cbMsg" data-i18n="lblMsg">Message / Village</label>
@@ -1163,11 +1240,11 @@
           <form id="feedbackForm">
             <div class="form-group" style="margin-bottom:12px;">
               <label for="fbName" data-i18n="lblName">Farmer Name</label>
-              <input type="text" id="fbName" required />
+              <input type="text" id="fbName" placeholder="e.g. Ramesh Reddy" required />
             </div>
             <div class="form-group" style="margin-bottom:12px;">
               <label for="fbPhone" data-i18n="lblPhone">Mobile Number</label>
-              <input type="tel" id="fbPhone" pattern="[0-9]{10}" required />
+              <input type="tel" id="fbPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required />
             </div>
             <div class="form-group" style="margin-bottom:12px;">
               <label for="fbRating" data-i18n="lblRating">Rating</label>
@@ -1203,11 +1280,11 @@
             </div>
             <div class="form-group" style="margin-bottom:12px;">
               <label for="cmpName" data-i18n="lblName">Farmer Name</label>
-              <input type="text" id="cmpName" required />
+              <input type="text" id="cmpName" placeholder="e.g. Ramesh Reddy" required />
             </div>
             <div class="form-group" style="margin-bottom:12px;">
               <label for="cmpPhone" data-i18n="lblPhone">Mobile Number</label>
-              <input type="tel" id="cmpPhone" pattern="[0-9]{10}" required />
+              <input type="tel" id="cmpPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required />
             </div>
             <div class="form-group" style="margin-bottom:12px;">
               <label for="cmpStaffName"><span data-i18n="lblStaffName">Staff Name</span> <span class="optional-tag" data-i18n="lblOptional">(Optional)</span></label>
@@ -1226,71 +1303,104 @@
 
     <!-- TAB 4: PROFILE SETTINGS -->
     <section id="tab-profile" class="tab-panel">
-      <div class="card" style="max-width:600px;margin:0 auto;">
-        <div id="signedOutView">
-          <h2 class="section-title" data-i18n="signInTitle">Sign In / Save Farmer Profile</h2>
-          <p style="color:var(--muted);margin-bottom:16px;font-size:0.92rem;" data-i18n="signInDesc">Save your name, phone, and default village on this device for quick reference in Profile Settings.</p>
-          <form id="loginForm">
-            <div class="form-group" style="margin-bottom:12px;">
-              <label for="loginName" data-i18n="lblFullName">Full Name</label>
-              <input type="text" id="loginName" required />
-            </div>
-            <div class="form-group" style="margin-bottom:12px;">
-              <label for="loginPhone" data-i18n="lblPhone">Mobile Number</label>
-              <input type="tel" id="loginPhone" pattern="[0-9]{10}" required />
-            </div>
-            <div class="form-group" style="margin-bottom:12px;">
-              <label for="loginVillage" data-i18n="lblVillage">Village / Mandal</label>
-              <input type="text" id="loginVillage" required />
-            </div>
-            <div class="form-group" style="margin-bottom:16px;">
-              <label for="loginRole" data-i18n="lblRole">Role</label>
-              <select id="loginRole">
-                <option value="Farmer">Farmer</option>
-                <option value="Village Agent">Village Agent</option>
-              </select>
-            </div>
-            <button type="submit" class="btn btn-green btn-full" data-i18n="btnSignIn">Save & Sign In</button>
-          </form>
-        </div>
-
-        <div id="signedInView" style="display:none;">
-          <div class="profile-header">
-            <div id="avatarInitials" class="avatar">AD</div>
+      <div class="card profile-card">
+        <div class="profile-banner">
+          <div class="profile-banner-left">
+            <div id="bannerAvatar" class="avatar">AD</div>
             <div>
-              <h3 id="profileDisplayName" style="color:var(--forest);">Farmer</h3>
-              <span id="profileDisplayRole" style="font-size:0.84rem;color:var(--muted);">Farmer</span>
+              <h2 class="section-title" style="margin-bottom:2px;" data-i18n="signInTitle">Save My Farmer Profile</h2>
+              <p class="field-hint" data-i18n="profileReassurance">No password needed — stored privately on your device.</p>
             </div>
           </div>
-          <form id="profileSettingsForm">
-            <div class="form-group" style="margin-bottom:12px;">
-              <label for="profName" data-i18n="lblFullName">Full Name</label>
-              <input type="text" id="profName" required />
+          <span class="profile-pill-badge" data-i18n="localDeviceBadge">Saved on this device</span>
+        </div>
+
+        <div class="profile-body">
+          <div id="signedOutView">
+            <p style="color:var(--muted);margin-bottom:16px;font-size:0.92rem;" data-i18n="signInDesc">Keep your name, mobile number, and default village handy for quick actions and preferences.</p>
+            <form id="loginForm">
+              <div class="form-group" style="margin-bottom:14px;">
+                <label for="loginName" data-i18n="lblFullName">Full Name</label>
+                <input type="text" id="loginName" placeholder="e.g. Ramesh Reddy" required />
+              </div>
+              <div class="form-group" style="margin-bottom:14px;">
+                <label for="loginPhone" data-i18n="lblPhone">Mobile Number</label>
+                <input type="tel" id="loginPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required />
+              </div>
+              <div class="form-group" style="margin-bottom:14px;">
+                <label for="loginVillage" data-i18n="lblVillage">Village / Mandal</label>
+                <input type="text" id="loginVillage" placeholder="e.g. Vemsoor Mandal, Khammam" required />
+              </div>
+              <div class="form-group" style="margin-bottom:18px;">
+                <label data-i18n="lblRole">Role</label>
+                <div class="role-pills" id="loginRolePills">
+                  <button type="button" class="role-pill-btn active" data-role="Farmer">Farmer</button>
+                  <button type="button" class="role-pill-btn" data-role="Village Agent">Village Agent</button>
+                </div>
+                <input type="hidden" id="loginRole" value="Farmer" />
+              </div>
+              <button type="submit" class="btn btn-green btn-full" style="height:48px;" data-i18n="btnSignIn">Save My Profile</button>
+            </form>
+          </div>
+
+          <div id="signedInView" style="display:none;">
+            <div class="profile-header">
+              <div id="avatarInitials" class="avatar">AD</div>
+              <div>
+                <h3 id="profileDisplayName" style="color:var(--forest);">Farmer</h3>
+                <span id="profileDisplayMeta" style="font-size:0.86rem;color:var(--muted);">Farmer · Vijayawada</span>
+              </div>
             </div>
-            <div class="form-group" style="margin-bottom:12px;">
-              <label for="profPhone" data-i18n="lblPhone">Mobile Number</label>
-              <input type="tel" id="profPhone" pattern="[0-9]{10}" required />
+
+            <div class="profile-quick-actions">
+              <button type="button" id="quickBookBtn" class="btn btn-yellow" data-i18n="btnQuickBook">Book New Spray</button>
+              <a href="tel:+919063485377" class="btn btn-green" data-track-click="Profile Quick|Call Dispatch" data-i18n="btnCallNow">Call Dispatch</a>
+              <a id="profileWaLink" href="https://wa.me/919063485377" target="_blank" rel="noopener" class="btn btn-outline-green" data-track-click="Profile Quick|WhatsApp Support" data-i18n="btnChatWa">WhatsApp</a>
             </div>
-            <div class="form-group" style="margin-bottom:12px;">
-              <label for="profVillage" data-i18n="lblDefaultVillage">Default Village / Mandal</label>
-              <input type="text" id="profVillage" required />
+
+            <div id="lastBookingBox" class="last-booking-box">
+              <strong data-i18n="lastBookingTitle">Last Booking:</strong>
+              <span id="lastBookingText" data-i18n="noLastBooking">No bookings recorded on this device yet.</span>
             </div>
-            <div class="form-group" style="margin-bottom:12px;">
-              <label for="profAcres" data-i18n="lblSavedAcres">Default Acres</label>
-              <input type="number" id="profAcres" min="0.5" step="0.5" value="0.5" />
-            </div>
-            <div class="form-group" style="margin-bottom:16px;">
-              <label for="profLang" data-i18n="lblPrefLang">Preferred Language</label>
-              <select id="profLang">
-                <option value="en">English</option>
-                <option value="te">తెలుగు (Telugu)</option>
-              </select>
-            </div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <button type="submit" class="btn btn-green" style="flex:1;" data-i18n="btnSaveSettings">Save Settings</button>
-              <button type="button" id="signOutBtn" class="btn btn-danger" style="flex:1;" data-i18n="btnSignOut">Sign Out</button>
-            </div>
-          </form>
+
+            <form id="profileSettingsForm">
+              <div class="form-group" style="margin-bottom:12px;">
+                <label for="profName" data-i18n="lblFullName">Full Name</label>
+                <input type="text" id="profName" required />
+              </div>
+              <div class="form-group" style="margin-bottom:12px;">
+                <label for="profPhone" data-i18n="lblPhone">Mobile Number</label>
+                <input type="tel" id="profPhone" pattern="[0-9]{10}" required />
+              </div>
+              <div class="form-group" style="margin-bottom:12px;">
+                <label for="profVillage" data-i18n="lblDefaultVillage">Default Village / Mandal</label>
+                <input type="text" id="profVillage" required />
+              </div>
+              <div class="form-group" style="margin-bottom:12px;">
+                <label data-i18n="lblRole">Role</label>
+                <div class="role-pills" id="profRolePills">
+                  <button type="button" class="role-pill-btn active" data-role="Farmer">Farmer</button>
+                  <button type="button" class="role-pill-btn" data-role="Village Agent">Village Agent</button>
+                </div>
+                <input type="hidden" id="profRole" value="Farmer" />
+              </div>
+              <div class="form-group" style="margin-bottom:12px;">
+                <label for="profAcres" data-i18n="lblSavedAcres">Default Acres</label>
+                <input type="number" id="profAcres" min="0.5" step="0.5" value="0.5" />
+              </div>
+              <div class="form-group" style="margin-bottom:16px;">
+                <label for="profLang" data-i18n="lblPrefLang">Preferred Language</label>
+                <select id="profLang">
+                  <option value="en">English</option>
+                  <option value="te">తెలుగు (Telugu)</option>
+                </select>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="submit" class="btn btn-green" style="flex:1;" data-i18n="btnSaveSettings">Save Settings</button>
+                <button type="button" id="signOutBtn" class="btn btn-danger" style="flex:1;" data-i18n="btnSignOut">Clear Saved Profile</button>
+              </div>
+            </form>
+          </div>
         </div>
       </div>
     </section>
@@ -1325,6 +1435,7 @@
     const DISPATCH_WHATSAPP_NUMBER = "919063485377";
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwVyFqS16CIFnAPl5bL1bHHNTwEfb-YG8QjM-F9VcUogZrRyW9clVsVSVN_KPaKeH-_/exec";
     const PROFILE_KEY = "apex_drones_profile";
+    const LAST_BOOKING_KEY = "apex_drones_last_booking";
     const VALID_TABS = ["company", "services", "contact", "profile"];
 
     const SERVICE_RATES = {
@@ -1442,16 +1553,21 @@
         lblStaffName: "Staff Name",
         lblComplaintDetails: "Complaint Details",
         btnSubmitComplaint: "Submit Complaint",
-        signInTitle: "Sign In / Save Farmer Profile",
-        signInDesc: "Save your name, phone, and default village on this device for quick reference in Profile Settings.",
+        signInTitle: "Save My Farmer Profile",
+        profileReassurance: "No password needed — stored privately on your device.",
+        localDeviceBadge: "Saved on this device",
+        signInDesc: "Keep your name, mobile number, and default village handy for quick actions and preferences.",
         lblFullName: "Full Name",
         lblRole: "Role",
-        btnSignIn: "Save & Sign In",
+        btnSignIn: "Save My Profile",
+        btnQuickBook: "Book New Spray",
+        lastBookingTitle: "Last Booking:",
+        noLastBooking: "No bookings recorded on this device yet.",
         lblDefaultVillage: "Default Village / Mandal",
         lblSavedAcres: "Default Acres",
         lblPrefLang: "Preferred Language",
         btnSaveSettings: "Save Settings",
-        btnSignOut: "Sign Out",
+        btnSignOut: "Clear Saved Profile",
         footerAbout: "Fast, precision agricultural drone spraying across Andhra Pradesh & Telangana. Book in seconds with GPS field pinning.",
         footerLinks: "Quick Links",
         footerServices: "Services"
@@ -1564,16 +1680,21 @@
         lblStaffName: "సిబ్బంది పేరు",
         lblComplaintDetails: "ఫిర్యాదు వివరాలు",
         btnSubmitComplaint: "ఫిర్యాదు పంపండి",
-        signInTitle: "సైన్ ఇన్ / రైతు ప్రొఫైల్",
-        signInDesc: "ప్రొఫైల్ సెట్టింగ్స్‌లో త్వరగా చూడటానికి మీ పేరు, ఫోన్ మరియు గ్రామం సేవ్ చేయండి.",
+        signInTitle: "నా రైతు ప్రొఫైల్ సేవ్ చేయండి",
+        profileReassurance: "పాస్‌వర్డ్ అవసరం లేదు — మీ ఫోన్‌లో ప్రైవేట్‌గా సేవ్ అవుతుంది.",
+        localDeviceBadge: "ఈ పరికరంలో సేవ్ అయింది",
+        signInDesc: "త్వరిత చర్యలు మరియు సెట్టింగ్స్ కోసం మీ పేరు, ఫోన్ మరియు గ్రామం సేవ్ చేయండి.",
         lblFullName: "పూర్తి పేరు",
         lblRole: "పాత్ర",
-        btnSignIn: "సేవ్ చేసి సైన్ ఇన్ అవ్వండి",
+        btnSignIn: "ప్రొఫైల్ సేవ్ చేయండి",
+        btnQuickBook: "కొత్త స్ప్రే బుక్ చేయండి",
+        lastBookingTitle: "చివరి బుకింగ్:",
+        noLastBooking: "ఈ పరికరంలో ఇంకా బుకింగ్ వివరాలు లేవు.",
         lblDefaultVillage: "గ్రామం / మండలం",
         lblSavedAcres: "ఎకరాలు",
         lblPrefLang: "భాష",
         btnSaveSettings: "సెట్టింగ్స్ సేవ్ చేయండి",
-        btnSignOut: "సైన్ అవుట్",
+        btnSignOut: "సేవ్ చేసిన ప్రొఫైల్ తొలగించండి",
         footerAbout: "ఆంధ్రప్రదేశ్ & తెలంగాణ అంతటా వేగవంతమైన, ఖచ్చితమైన వ్యవసాయ డ్రోన్ స్ప్రేయింగ్ సేవలు.",
         footerLinks: "త్వరిత లింకులు",
         footerServices: "సేవలు"
@@ -1822,6 +1943,8 @@
       };
 
       await postToSheet(payload);
+      writeStorage(LAST_BOOKING_KEY, { serviceType, acres, totalPrice, bookingDate, village });
+      renderLastBooking();
 
       const message =
         `*Apex Drones Spray — New Booking*\n` +
@@ -1922,28 +2045,53 @@
       showToast(currentLang === "te" ? "ఫిర్యాదు నమోదైంది" : "Complaint recorded");
     }
 
+    function setRolePill(containerId, hiddenInputId, role) {
+      const roleVal = role === "Village Agent" ? "Village Agent" : "Farmer";
+      const hiddenEl = document.getElementById(hiddenInputId);
+      if (hiddenEl) hiddenEl.value = roleVal;
+      document.querySelectorAll(`#${containerId} .role-pill-btn`).forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.role === roleVal);
+      });
+    }
+
+    function renderLastBooking() {
+      const last = readStorage(LAST_BOOKING_KEY);
+      const el = document.getElementById("lastBookingText");
+      if (!el) return;
+      if (!last) {
+        el.textContent = I18N[currentLang].noLastBooking;
+        return;
+      }
+      el.textContent = `${last.serviceType} · ${last.acres} ac · ₹${Number(last.totalPrice || 0).toLocaleString("en-IN")} · ${last.bookingDate} (${last.village})`;
+    }
+
     function loadProfile() {
       const saved = readStorage(PROFILE_KEY);
       const outView = document.getElementById("signedOutView");
       const inView = document.getElementById("signedInView");
+      renderLastBooking();
 
       if (!saved) {
         outView.style.display = "block";
         inView.style.display = "none";
+        document.getElementById("bannerAvatar").textContent = "AD";
+        setRolePill("loginRolePills", "loginRole", "Farmer");
         return;
       }
 
       outView.style.display = "none";
       inView.style.display = "block";
       const initials = (saved.name || "AD").split(" ").filter(Boolean).map(p => p[0]).join("").slice(0, 2).toUpperCase() || "AD";
+      document.getElementById("bannerAvatar").textContent = initials;
       document.getElementById("avatarInitials").textContent = initials;
       document.getElementById("profileDisplayName").textContent = saved.name || "Farmer";
-      document.getElementById("profileDisplayRole").textContent = saved.role || "Farmer";
+      document.getElementById("profileDisplayMeta").textContent = `${saved.role || "Farmer"} · ${saved.village || ""} · ${saved.phone || ""}`;
       document.getElementById("profName").value = saved.name || "";
       document.getElementById("profPhone").value = saved.phone || "";
       document.getElementById("profVillage").value = saved.village || "";
       document.getElementById("profAcres").value = saved.acres || 0.5;
       document.getElementById("profLang").value = saved.lang || "en";
+      setRolePill("profRolePills", "profRole", saved.role || "Farmer");
 
       if (saved.lang) {
         applyLanguage(saved.lang);
@@ -1956,7 +2104,7 @@
         name: document.getElementById("loginName").value.trim(),
         phone: document.getElementById("loginPhone").value.trim(),
         village: document.getElementById("loginVillage").value.trim(),
-        role: document.getElementById("loginRole").value,
+        role: document.getElementById("loginRole").value || "Farmer",
         acres: 0.5,
         lang: currentLang
       };
@@ -1981,6 +2129,7 @@
         name: document.getElementById("profName").value.trim(),
         phone: document.getElementById("profPhone").value.trim(),
         village: document.getElementById("profVillage").value.trim(),
+        role: document.getElementById("profRole").value || "Farmer",
         acres: Math.max(0.5, parseFloat(document.getElementById("profAcres").value) || 0.5),
         lang: document.getElementById("profLang").value
       };
@@ -1989,7 +2138,7 @@
       postToSheet({
         recordType: "activity",
         action: "Profile Update",
-        details: `Acres: ${updated.acres}, Lang: ${updated.lang}`,
+        details: `Role: ${updated.role}, Acres: ${updated.acres}, Lang: ${updated.lang}`,
         farmerName: updated.name,
         phone: updated.phone,
         village: updated.village
@@ -2009,7 +2158,7 @@
       });
       removeStorage(PROFILE_KEY);
       loadProfile();
-      showToast("Signed out.");
+      showToast("Saved profile cleared.");
     }
 
     function bindEvents() {
@@ -2018,6 +2167,16 @@
         if (trackEl) {
           const [action, details] = trackEl.getAttribute("data-track-click").split("|");
           logActivity(action || "Click", details || "");
+        }
+
+        const roleBtn = e.target.closest(".role-pill-btn[data-role]");
+        if (roleBtn) {
+          if (roleBtn.closest("#loginRolePills")) {
+            setRolePill("loginRolePills", "loginRole", roleBtn.dataset.role);
+          } else if (roleBtn.closest("#profRolePills")) {
+            setRolePill("profRolePills", "profRole", roleBtn.dataset.role);
+          }
+          return;
         }
 
         const tabBtn = e.target.closest(".tab-btn[data-tab]");
@@ -2068,6 +2227,7 @@
       document.getElementById("loginForm").addEventListener("submit", signInProfile);
       document.getElementById("profileSettingsForm").addEventListener("submit", saveProfileSettings);
       document.getElementById("signOutBtn").addEventListener("click", signOutProfile);
+      document.getElementById("quickBookBtn").addEventListener("click", () => switchTab("services"));
 
       window.addEventListener("hashchange", () => {
         const hash = window.location.hash.replace("#", "");
@@ -2084,7 +2244,9 @@
       dateInput.max = max;
       dateInput.value = min;
 
-      document.getElementById("waDirectLink").href = `https://wa.me/${DISPATCH_WHATSAPP_NUMBER}`;
+      const waUrl = `https://wa.me/${DISPATCH_WHATSAPP_NUMBER}`;
+      document.getElementById("waDirectLink").href = waUrl;
+      document.getElementById("profileWaLink").href = waUrl;
       bindEvents();
       updateTotal();
       loadProfile();
