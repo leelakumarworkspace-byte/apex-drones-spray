@@ -129,26 +129,49 @@
       letter-spacing: 0.2px;
     }
 
+    /* Smooth Sliding Language Switch */
     .lang-toggle {
-      display: inline-flex;
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 999px;
       padding: 3px;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .lang-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: calc(50% - 3px);
+      height: calc(100% - 6px);
+      border-radius: 999px;
+      background: var(--yellow);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .lang-toggle.is-te .lang-thumb {
+      transform: translateX(100%);
     }
     .lang-toggle button {
+      position: relative;
+      z-index: 1;
       border: none;
       background: transparent;
       color: #fff;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.8rem;
-      padding: 5px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
       cursor: pointer;
-      transition: 0.2s;
+      transition: color 0.25s ease;
+      white-space: nowrap;
     }
     .lang-toggle button.active {
-      background: var(--yellow);
       color: var(--forest-dark);
     }
 
@@ -979,7 +1002,8 @@
         </div>
       </div>
 
-      <div class="lang-toggle" role="group" aria-label="Language toggle">
+      <div class="lang-toggle" id="langToggle" role="group" aria-label="Language toggle">
+        <span class="lang-thumb" aria-hidden="true"></span>
         <button type="button" id="langEn" class="active" data-lang="en">EN</button>
         <button type="button" id="langTe" data-lang="te">తెలుగు</button>
       </div>
@@ -1117,12 +1141,13 @@
         <div class="crops-list" style="margin-bottom:12px;">
           <button type="button" class="crop-pill" data-crop-slide="0" data-i18n="cropMirchi">Mirchi (Chilli)</button>
           <button type="button" class="crop-pill" data-crop-slide="1" data-i18n="cropCotton">Cotton</button>
-          <button type="button" class="crop-pill" data-crop-slide="2" data-i18n="cropCorn">Corn (Maize)</button>
-          <button type="button" class="crop-pill" data-crop-slide="3" data-i18n="cropSugarcane">Sugarcane</button>
-          <button type="button" class="crop-pill" data-crop-slide="4" data-i18n="cropPulses">Pulses & Vegetables</button>
+          <button type="button" class="crop-pill" data-crop-slide="2" data-i18n="cropPaddy">Paddy (Rice)</button>
+          <button type="button" class="crop-pill" data-crop-slide="3" data-i18n="cropCorn">Corn (Maize)</button>
+          <button type="button" class="crop-pill" data-crop-slide="4" data-i18n="cropSugarcane">Sugarcane</button>
+          <button type="button" class="crop-pill" data-crop-slide="5" data-i18n="cropPulses">Pulses & Vegetables</button>
         </div>
 
-        <div class="crop-carousel" aria-label="Crops we cover gallery">
+        <div class="crop-carousel" id="cropCarousel" aria-label="Crops we cover gallery">
           <div id="cropTrack" class="crop-track">
             <div class="crop-slide">
               <img src="image_5794fb.jpg" alt="Mirchi (Chilli) Farm Drone Spraying" loading="lazy" />
@@ -1137,6 +1162,14 @@
               <div class="crop-caption">
                 <h3 data-i18n="cropCotton">Cotton</h3>
                 <p data-i18n="cropCottonDesc">Uniform canopy coverage across boll and flowering stages with fast turnaround across large plots.</p>
+              </div>
+            </div>
+
+            <div class="crop-slide">
+              <img src="urea-spread.png" alt="Paddy (Rice) Field Drone Spraying" loading="lazy" />
+              <div class="crop-caption">
+                <h3 data-i18n="cropPaddy">Paddy (Rice)</h3>
+                <p data-i18n="cropPaddyDesc">Fast foliar nano urea, fungicide, and broadcast coverage over flooded or wet paddy fields with zero soil compaction.</p>
               </div>
             </div>
 
@@ -1272,7 +1305,7 @@
 
             <div class="form-group">
               <label for="farmerName" data-i18n="lblName">Farmer Name</label>
-              <input type="text" id="farmerName" placeholder="e.g. " autocomplete="off" required />
+              <input type="text" id="farmerName" placeholder="e.g. Ramesh Reddy" autocomplete="off" required />
             </div>
 
             <div class="form-group">
@@ -1348,7 +1381,7 @@
           <form id="callbackForm">
             <div class="form-group" style="margin-bottom:12px;">
               <label for="cbName" data-i18n="lblName">Farmer Name</label>
-              <input type="text" id="cbName" placeholder=" " required />
+              <input type="text" id="cbName" placeholder="e.g. Ramesh Reddy" required />
             </div>
             <div class="form-group" style="margin-bottom:12px;">
               <label for="cbPhone" data-i18n="lblPhone">Mobile Number</label>
@@ -1389,7 +1422,7 @@
           <form id="feedbackForm">
             <div class="form-group" style="margin-bottom:12px;">
               <label for="fbName" data-i18n="lblName">Farmer Name</label>
-              <input type="text" id="fbName" placeholder=" " required />
+              <input type="text" id="fbName" placeholder="e.g. Ramesh Reddy" required />
             </div>
             <div class="form-group" style="margin-bottom:12px;">
               <label for="fbPhone" data-i18n="lblPhone">Mobile Number</label>
@@ -1429,7 +1462,7 @@
             </div>
             <div class="form-group" style="margin-bottom:12px;">
               <label for="cmpName" data-i18n="lblName">Farmer Name</label>
-              <input type="text" id="cmpName" placeholder=" " required />
+              <input type="text" id="cmpName" placeholder="e.g. Ramesh Reddy" required />
             </div>
             <div class="form-group" style="margin-bottom:12px;">
               <label for="cmpPhone" data-i18n="lblPhone">Mobile Number</label>
@@ -1457,7 +1490,7 @@
           <div class="profile-banner-left">
             <div id="bannerAvatar" class="avatar">AD</div>
             <div>
-              <h2 class="section-title" style="margin-bottom:2px;" data-i18n="signInTitle">Save My Profile</h2>
+              <h2 class="section-title" style="margin-bottom:2px;" data-i18n="signInTitle">Save My Farmer Profile</h2>
               <p class="field-hint" data-i18n="profileReassurance">No password needed — stored privately on your device.</p>
             </div>
           </div>
@@ -1470,7 +1503,7 @@
             <form id="loginForm">
               <div class="form-group" style="margin-bottom:14px;">
                 <label for="loginName" data-i18n="lblFullName">Full Name</label>
-                <input type="text" id="loginName" placeholder=" " required />
+                <input type="text" id="loginName" placeholder="e.g. Ramesh Reddy" required />
               </div>
               <div class="form-group" style="margin-bottom:14px;">
                 <label for="loginPhone" data-i18n="lblPhone">Mobile Number</label>
@@ -1586,6 +1619,7 @@
     const PROFILE_KEY = "apex_drones_profile";
     const LAST_BOOKING_KEY = "apex_drones_last_booking";
     const VALID_TABS = ["company", "services", "contact", "profile"];
+    const CROP_AUTO_MS = 3800;
 
     const SERVICE_RATES = {
       "Liquid Spray": 300,
@@ -1640,11 +1674,13 @@
         cropsTitle: "Crops We Cover",
         cropMirchi: "Mirchi (Chilli)",
         cropCotton: "Cotton",
+        cropPaddy: "Paddy (Rice)",
         cropCorn: "Corn (Maize)",
         cropSugarcane: "Sugarcane",
         cropPulses: "Pulses & Vegetables",
         cropMirchiDesc: "Targeted micro-droplet spraying for thrips, mites, and leaf curl control without damaging standing plants.",
         cropCottonDesc: "Uniform canopy coverage across boll and flowering stages with fast turnaround across large plots.",
+        cropPaddyDesc: "Fast foliar nano urea, fungicide, and broadcast coverage over flooded or wet paddy fields with zero soil compaction.",
         cropCornDesc: "Aerial nutrient and pesticide application above tall stalks with zero trampling loss.",
         cropSugarcaneDesc: "Deep row-to-row mist penetration in dense cane blocks where tractors and workers cannot enter.",
         cropPulsesDesc: "Gentle, low-drift spraying for trellised beans, leafy greens, and mixed vegetable beds.",
@@ -1771,11 +1807,13 @@
         cropsTitle: "మేము కవర్ చేసే పంటలు",
         cropMirchi: "మిర్చి",
         cropCotton: "పత్తి",
+        cropPaddy: "వరి (Paddy)",
         cropCorn: "మొక్కజొన్న",
         cropSugarcane: "చెరుకు",
         cropPulses: "పప్పుధాన్యాలు & కూరగాయలు",
         cropMirchiDesc: "మిర్చి మొక్కలు దెబ్బతినకుండా ముడత, తామర పురుగుల నియంత్రణకు ఖచ్చితమైన డ్రోన్ స్ప్రే.",
         cropCottonDesc: "పత్తి పూత మరియు కాయ దశల్లో సమానమైన పిచికారీతో వేగవంతమైన సేవ.",
+        cropPaddyDesc: "బురద మరియు నీటి పొలాల్లో మట్టి గట్టిపడకుండా నానో యూరియా, శిలీంధ్రనాశకాల వేగవంతమైన పిచికారీ.",
         cropCornDesc: "ఎత్తైన మొక్కజొన్న పైరుపై పంట నష్టం లేకుండా పోషకాలు మరియు మందుల పిచికారీ.",
         cropSugarcaneDesc: "ట్రాక్టర్లు వెళ్ళలేని దట్టమైన చెరుకు తోటల్లో కూడా లోతైన పిచికారీ.",
         cropPulsesDesc: "పప్పుధాన్యాలు, తీగ జాతి కూరగాయలు మరియు ఆకుకూరలకు సురక్షితమైన స్ప్రేయింగ్.",
@@ -1863,6 +1901,7 @@
     let currentMapsLink = "";
     let lastWhatsAppUrl = "";
     let currentCropIndex = 0;
+    let cropAutoTimer = null;
 
     function readStorage(key) {
       try {
@@ -1923,6 +1962,8 @@
 
     function applyLanguage(lang) {
       currentLang = I18N[lang] ? lang : "en";
+      const toggle = document.getElementById("langToggle");
+      if (toggle) toggle.classList.toggle("is-te", currentLang === "te");
       document.getElementById("langEn").classList.toggle("active", currentLang === "en");
       document.getElementById("langTe").classList.toggle("active", currentLang === "te");
       document.querySelectorAll("[data-i18n]").forEach(el => {
@@ -2342,10 +2383,28 @@
       });
     }
 
+    function stopCropAutoSwipe() {
+      if (cropAutoTimer) {
+        clearInterval(cropAutoTimer);
+        cropAutoTimer = null;
+      }
+    }
+
+    function startCropAutoSwipe() {
+      stopCropAutoSwipe();
+      cropAutoTimer = setInterval(() => {
+        if (document.hidden) return;
+        const panel = document.getElementById("tab-company");
+        if (!panel || !panel.classList.contains("active")) return;
+        goToCropSlide(currentCropIndex + 1);
+      }, CROP_AUTO_MS);
+    }
+
     function initCropCarousel() {
+      const carousel = document.getElementById("cropCarousel");
       const track = document.getElementById("cropTrack");
       const dotsWrap = document.getElementById("cropDots");
-      if (!track || !dotsWrap) return;
+      if (!carousel || !track || !dotsWrap) return;
 
       dotsWrap.innerHTML = "";
       Array.from(track.children).forEach((_, i) => {
@@ -2353,16 +2412,33 @@
         dot.type = "button";
         dot.className = "crop-dot" + (i === 0 ? " active" : "");
         dot.setAttribute("aria-label", `Crop ${i + 1}`);
-        dot.addEventListener("click", () => goToCropSlide(i));
+        dot.addEventListener("click", () => {
+          goToCropSlide(i);
+          startCropAutoSwipe();
+        });
         dotsWrap.appendChild(dot);
       });
 
-      document.getElementById("cropPrevBtn").addEventListener("click", () => goToCropSlide(currentCropIndex - 1));
-      document.getElementById("cropNextBtn").addEventListener("click", () => goToCropSlide(currentCropIndex + 1));
+      document.getElementById("cropPrevBtn").addEventListener("click", () => {
+        goToCropSlide(currentCropIndex - 1);
+        startCropAutoSwipe();
+      });
+      document.getElementById("cropNextBtn").addEventListener("click", () => {
+        goToCropSlide(currentCropIndex + 1);
+        startCropAutoSwipe();
+      });
 
       document.querySelectorAll("[data-crop-slide]").forEach(pill => {
-        pill.addEventListener("click", () => goToCropSlide(Number(pill.dataset.cropSlide)));
+        pill.addEventListener("click", () => {
+          goToCropSlide(Number(pill.dataset.cropSlide));
+          startCropAutoSwipe();
+        });
       });
+
+      carousel.addEventListener("mouseenter", stopCropAutoSwipe);
+      carousel.addEventListener("mouseleave", startCropAutoSwipe);
+      track.addEventListener("touchstart", stopCropAutoSwipe, { passive: true });
+      track.addEventListener("touchend", startCropAutoSwipe, { passive: true });
 
       let scrollTimer;
       track.addEventListener("scroll", () => {
@@ -2375,6 +2451,7 @@
       });
 
       updateCropDots();
+      startCropAutoSwipe();
     }
 
     function bindEvents() {
