@@ -52,21 +52,21 @@
 
   <style>
     :root {
-      --forest: #1e4d2b;
-      --forest-dark: #15381f;
-      --forest-mid: #256036;
-      --leaf: #2e7d32;
-      --leaf-light: #4caf50;
-      --yellow: #eab308;
-      --yellow-dark: #ca8a04;
-      --bg: #faf8f3;
+      --forest: #3b4d2b;
+      --forest-dark: #26331b;
+      --forest-mid: #4f663a;
+      --leaf: #9c4a27;
+      --leaf-light: #b85b33;
+      --yellow: #e09f1f;
+      --yellow-dark: #c2840e;
+      --bg: #fbf7f2;
       --card: #ffffff;
-      --text: #1c241d;
-      --muted: #526055;
-      --border: #e4e2d8;
-      --danger: #dc2626;
+      --text: #231f1c;
+      --muted: #635950;
+      --border: #e8dfd5;
+      --danger: #c62828;
       --radius: 16px;
-      --shadow: 0 6px 22px rgba(28, 36, 29, 0.06);
+      --shadow: 0 6px 22px rgba(35, 31, 28, 0.07);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -88,7 +88,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 3px 14px rgba(21, 56, 31, 0.25);
+      box-shadow: 0 3px 14px rgba(38, 51, 27, 0.25);
     }
     .header-inner {
       max-width: 1120px;
@@ -125,22 +125,24 @@
     }
     .brand-text span {
       font-size: 0.74rem;
-      color: #dcfce7;
+      color: #f6ede0;
       letter-spacing: 0.2px;
     }
 
-    /* Smooth Sliding Language Switch */
+    /* Apple-style Smooth Sliding Language Switch */
     .lang-toggle {
       position: relative;
       display: inline-grid;
       grid-template-columns: 1fr 1fr;
       align-items: center;
       background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.26);
       border-radius: 999px;
       padding: 3px;
       user-select: none;
+      touch-action: pan-y;
       -webkit-tap-highlight-color: transparent;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.22);
     }
     .lang-thumb {
       position: absolute;
@@ -149,27 +151,34 @@
       width: calc(50% - 3px);
       height: calc(100% - 6px);
       border-radius: 999px;
-      background: var(--yellow);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      background: linear-gradient(180deg, #f3be49 0%, var(--yellow) 100%);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28), 0 0 0 0.5px rgba(255, 255, 255, 0.35) inset;
+      transform: translateX(var(--thumb-x, 0%));
+      transition: transform 0.42s cubic-bezier(0.32, 0.72, 0, 1);
       pointer-events: none;
     }
-    .lang-toggle.is-te .lang-thumb {
-      transform: translateX(100%);
+    .lang-toggle.is-dragging .lang-thumb {
+      transition: none;
+    }
+    .lang-toggle.is-te:not(.is-dragging) {
+      --thumb-x: 100%;
     }
     .lang-toggle button {
       position: relative;
       z-index: 1;
       border: none;
       background: transparent;
-      color: #fff;
+      color: #f6ede0;
       font-weight: 700;
       font-size: 0.8rem;
-      padding: 6px 14px;
+      padding: 6px 15px;
       border-radius: 999px;
       cursor: pointer;
-      transition: color 0.25s ease;
+      transition: color 0.28s cubic-bezier(0.32, 0.72, 0, 1), transform 0.2s ease;
       white-space: nowrap;
+    }
+    .lang-toggle button:active {
+      transform: scale(0.96);
     }
     .lang-toggle button.active {
       color: var(--forest-dark);
@@ -194,7 +203,7 @@
       background: transparent;
       border: none;
       border-bottom: 3px solid transparent;
-      color: #d1fae5;
+      color: #efe5d8;
       font-weight: 600;
       font-size: 0.88rem;
       padding: 12px 10px;
@@ -202,11 +211,11 @@
       white-space: nowrap;
       transition: 0.2s;
     }
-    .tab-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
+    .tab-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
     .tab-btn.active {
       color: var(--yellow);
       border-bottom-color: var(--yellow);
-      background: rgba(234, 179, 8, 0.1);
+      background: rgba(224, 159, 31, 0.12);
     }
 
     /* Main Content */
@@ -236,9 +245,9 @@
     }
     .hero-badge {
       display: inline-block;
-      background: rgba(234, 179, 8, 0.2);
+      background: rgba(224, 159, 31, 0.2);
       color: var(--yellow);
-      border: 1px solid rgba(234, 179, 8, 0.5);
+      border: 1px solid rgba(224, 159, 31, 0.55);
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 0.78rem;
@@ -251,7 +260,7 @@
       margin-bottom: 12px;
       font-weight: 800;
     }
-    .hero p { color: #e2f5e6; font-size: 1rem; margin-bottom: 22px; max-width: 560px; }
+    .hero p { color: #f5ece1; font-size: 1rem; margin-bottom: 22px; max-width: 560px; }
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
     .hero-visual {
       display: flex;
@@ -293,9 +302,9 @@
     .btn-outline { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.65); }
     .btn-outline:hover { background: rgba(255,255,255,0.12); }
     .btn-outline-green { background: #fff; color: var(--forest); border: 2px solid var(--leaf); }
-    .btn-outline-green:hover { background: #f0f9f1; }
+    .btn-outline-green:hover { background: #fdf6f1; }
     .btn-danger { background: var(--danger); color: #fff; }
-    .btn-danger:hover { background: #b91c1c; }
+    .btn-danger:hover { background: #9e1b1b; }
     .btn-full { width: 100%; }
 
     /* Sections & Cards */
@@ -349,13 +358,13 @@
     }
     .showcase-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 10px 28px rgba(30, 77, 43, 0.12);
+      box-shadow: 0 10px 28px rgba(59, 77, 43, 0.14);
     }
     .showcase-img-wrap {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #e9efe9;
+      background: #efeae2;
       overflow: hidden;
     }
     .showcase-img-wrap img {
@@ -388,7 +397,7 @@
 
     /* Service Contracts Banner Card */
     .contract-card {
-      background: linear-gradient(135deg, #f2f9f3 0%, #fef9e7 100%);
+      background: linear-gradient(135deg, #f7f4ec 0%, #fdf6e7 100%);
       border: 2px solid var(--yellow);
       border-radius: var(--radius);
       overflow: hidden;
@@ -401,7 +410,7 @@
     .contract-img-wrap {
       position: relative;
       min-height: 240px;
-      background: #e9efe9;
+      background: #efeae2;
     }
     .contract-img-wrap img {
       width: 100%;
@@ -468,16 +477,16 @@
       margin-top: 10px;
     }
     .crop-pill {
-      background: #eef5ef;
+      background: #f5eee6;
       color: var(--forest);
       font-weight: 600;
       font-size: 0.88rem;
       padding: 6px 14px;
       border-radius: 999px;
-      border: 1px solid #c6dfc9;
+      border: 1px solid #dfd2c3;
       cursor: pointer;
       font-family: inherit;
-      transition: background 0.15s, color 0.15s;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
     /* Crops Swipe Carousel */
@@ -494,7 +503,10 @@
       scrollbar-width: none;
       border-radius: 14px;
       border: 1px solid var(--border);
-      background: #f4f7f4;
+      background: #f3ede5;
+    }
+    .crop-track.is-gliding {
+      scroll-behavior: auto;
     }
     .crop-track::-webkit-scrollbar { display: none; }
     .crop-slide {
@@ -516,7 +528,7 @@
       position: absolute;
       inset: auto 0 0 0;
       padding: 28px 20px 18px;
-      background: linear-gradient(180deg, rgba(15, 34, 20, 0) 0%, rgba(15, 34, 20, 0.88) 100%);
+      background: linear-gradient(180deg, rgba(38, 51, 27, 0) 0%, rgba(38, 51, 27, 0.9) 100%);
       color: #fff;
     }
     .crop-caption h3 {
@@ -527,7 +539,7 @@
     }
     .crop-caption p {
       font-size: 0.92rem;
-      color: #ecfdf5;
+      color: #fbf7f2;
       max-width: 680px;
     }
     .crop-controls {
@@ -553,7 +565,7 @@
       cursor: pointer;
       font-family: inherit;
     }
-    .crop-nav-btn:hover { background: #f0f9f1; }
+    .crop-nav-btn:hover { background: #fdf6f1; }
     .crop-dots {
       display: flex;
       align-items: center;
@@ -564,10 +576,10 @@
       height: 10px;
       border-radius: 999px;
       border: none;
-      background: #c7d6ca;
+      background: #d6c9bc;
       cursor: pointer;
       padding: 0;
-      transition: width 0.2s, background 0.2s;
+      transition: width 0.35s ease, background 0.35s ease;
     }
     .crop-dot.active {
       width: 24px;
@@ -584,8 +596,8 @@
     .service-card:hover { border-color: var(--leaf-light); transform: translateY(-2px); }
     .service-card.selected {
       border-color: var(--leaf);
-      background: #f2f9f3;
-      box-shadow: 0 6px 20px rgba(46, 125, 50, 0.14);
+      background: #fdf6f1;
+      box-shadow: 0 6px 20px rgba(156, 74, 39, 0.14);
     }
     .service-card.selected::after {
       content: "✓";
@@ -641,11 +653,11 @@
       width: 100%;
       height: 48px;
       padding: 10px 14px;
-      border: 1.5px solid #d5ddd7;
+      border: 1.5px solid #dfd5ca;
       border-radius: 12px;
       font-size: 0.96rem;
       font-family: inherit;
-      background-color: #fcfdfc;
+      background-color: #fefcfa;
       color: var(--text);
       transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
       -webkit-appearance: none;
@@ -657,21 +669,21 @@
       resize: vertical;
     }
     select {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231e4d2b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%233b4d2b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 14px center;
       padding-right: 40px;
       cursor: pointer;
     }
     input:hover, select:hover, textarea:hover {
-      border-color: #9cb5a1;
+      border-color: #c2a796;
       background-color: #ffffff;
     }
     input:focus, select:focus, textarea:focus {
       outline: none;
       background-color: #ffffff;
       border-color: var(--leaf);
-      box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.14);
+      box-shadow: 0 0 0 4px rgba(156, 74, 39, 0.16);
     }
 
     .acres-stepper {
@@ -684,8 +696,8 @@
       height: 48px;
       flex-shrink: 0;
       border-radius: 12px;
-      border: 1.5px solid #c9decb;
-      background: #f2f8f3;
+      border: 1.5px solid #dfd5ca;
+      background: #f7f2eb;
       color: var(--forest);
       font-size: 1.35rem;
       font-weight: 700;
@@ -693,7 +705,7 @@
       transition: background 0.15s, border-color 0.15s, transform 0.1s;
     }
     .acres-stepper button:hover {
-      background: #e4f2e6;
+      background: #efe6da;
       border-color: var(--leaf);
     }
     .acres-stepper button:active { transform: scale(0.96); }
@@ -710,8 +722,8 @@
     .acres-stepper input[type="number"] { -moz-appearance: textfield; }
 
     .total-box {
-      background: linear-gradient(135deg, #f2f9f3 0%, #fef9e7 100%);
-      border: 1.5px solid #b9dbb9;
+      background: linear-gradient(135deg, #f7f4ec 0%, #fdf6e7 100%);
+      border: 1.5px solid #decbb3;
       border-radius: 14px;
       padding: 16px 22px;
       display: flex;
@@ -743,8 +755,8 @@
       margin-top: 14px;
       padding: 12px 14px;
       border-radius: 12px;
-      background: #f2fbf3;
-      border: 1.5px solid var(--leaf);
+      background: #fdf6ec;
+      border: 1.5px solid var(--yellow-dark);
       color: var(--forest-dark);
       font-size: 0.9rem;
       font-weight: 600;
@@ -761,7 +773,7 @@
       text-align: center;
       padding: 36px 24px;
       border-radius: 16px;
-      background: linear-gradient(180deg, #f2fbf3 0%, #ffffff 100%);
+      background: linear-gradient(180deg, #fdf6ec 0%, #ffffff 100%);
       border: 2px solid var(--leaf);
       margin-top: 8px;
     }
@@ -778,7 +790,7 @@
       align-items: center;
       justify-content: center;
       margin-bottom: 14px;
-      box-shadow: 0 10px 24px rgba(46, 125, 50, 0.25);
+      box-shadow: 0 10px 24px rgba(156, 74, 39, 0.25);
     }
     .booking-success-card h3 {
       font-size: 1.45rem;
@@ -793,8 +805,8 @@
     }
     .booking-summary-pill {
       display: inline-block;
-      background: #eef6ef;
-      border: 1px solid #c6dfc9;
+      background: #f5eee6;
+      border: 1px solid #dfd2c3;
       color: var(--forest);
       font-weight: 600;
       font-size: 0.88rem;
@@ -806,7 +818,7 @@
 
     /* FAQ Accordion */
     details.faq-item {
-      background: #faf9f5;
+      background: #faf7f2;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px 16px;
@@ -831,7 +843,7 @@
       overflow: hidden;
     }
     .profile-banner {
-      background: linear-gradient(135deg, #f2f9f3 0%, #fef9e7 100%);
+      background: linear-gradient(135deg, #f7f4ec 0%, #fdf6e7 100%);
       border-bottom: 1px solid var(--border);
       padding: 22px 24px;
       display: flex;
@@ -847,7 +859,7 @@
     }
     .profile-pill-badge {
       background: #ffffff;
-      border: 1px solid #c6dfc9;
+      border: 1px solid #dfd2c3;
       color: var(--forest);
       font-size: 0.78rem;
       font-weight: 700;
@@ -865,8 +877,8 @@
     .role-pill-btn {
       height: 46px;
       border-radius: 12px;
-      border: 1.5px solid #d5ddd7;
-      background: #fcfdfc;
+      border: 1.5px solid #dfd5ca;
+      background: #fefcfa;
       color: var(--forest-dark);
       font-weight: 700;
       font-size: 0.92rem;
@@ -874,12 +886,12 @@
       transition: 0.18s;
       font-family: inherit;
     }
-    .role-pill-btn:hover { border-color: var(--leaf); background: #f2f9f3; }
+    .role-pill-btn:hover { border-color: var(--leaf); background: #fdf6f1; }
     .role-pill-btn.active {
       border-color: var(--leaf);
-      background: #e9f5eb;
+      background: #f7ece5;
       color: var(--forest-dark);
-      box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.14);
+      box-shadow: 0 0 0 3px rgba(156, 74, 39, 0.16);
     }
     .profile-header {
       display: flex;
@@ -913,7 +925,7 @@
       padding: 10px 12px;
     }
     .last-booking-box {
-      background: #faf9f5;
+      background: #faf7f2;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px 16px;
@@ -945,7 +957,7 @@
     /* Footer */
     footer {
       background: var(--forest-dark);
-      color: #e2f5e6;
+      color: #f5ece1;
       padding: 30px 16px 20px;
       margin-top: auto;
     }
@@ -961,7 +973,7 @@
     .footer-inner h4 { color: var(--yellow); margin-bottom: 8px; font-size: 0.95rem; }
     .footer-inner a, .footer-link {
       display: block;
-      color: #e2f5e6;
+      color: #f5ece1;
       text-decoration: none;
       font-size: 0.88rem;
       margin-bottom: 5px;
@@ -978,7 +990,7 @@
       margin: 14px auto 0;
       text-align: center;
       font-size: 0.82rem;
-      color: #bbf7d0;
+      color: #e6d7c3;
     }
 
     @media (max-width: 768px) {
@@ -1619,7 +1631,8 @@
     const PROFILE_KEY = "apex_drones_profile";
     const LAST_BOOKING_KEY = "apex_drones_last_booking";
     const VALID_TABS = ["company", "services", "contact", "profile"];
-    const CROP_AUTO_MS = 3800;
+    const CROP_AUTO_MS = 6500;
+    const CROP_GLIDE_MS = 950;
 
     const SERVICE_RATES = {
       "Liquid Spray": 300,
@@ -1902,6 +1915,7 @@
     let lastWhatsAppUrl = "";
     let currentCropIndex = 0;
     let cropAutoTimer = null;
+    let cropGlideRaf = null;
 
     function readStorage(key) {
       try {
@@ -1963,7 +1977,10 @@
     function applyLanguage(lang) {
       currentLang = I18N[lang] ? lang : "en";
       const toggle = document.getElementById("langToggle");
-      if (toggle) toggle.classList.toggle("is-te", currentLang === "te");
+      if (toggle) {
+        toggle.classList.toggle("is-te", currentLang === "te");
+        toggle.style.setProperty("--thumb-x", currentLang === "te" ? "100%" : "0%");
+      }
       document.getElementById("langEn").classList.toggle("active", currentLang === "en");
       document.getElementById("langTe").classList.toggle("active", currentLang === "te");
       document.querySelectorAll("[data-i18n]").forEach(el => {
@@ -1975,6 +1992,66 @@
     function setLanguage(lang) {
       applyLanguage(lang);
       logActivity("Language Change", currentLang);
+    }
+
+    function initLangSwipeToggle() {
+      const toggle = document.getElementById("langToggle");
+      if (!toggle) return;
+
+      let pointerId = null;
+      let startX = 0;
+      let didDrag = false;
+      let currentRatio = currentLang === "te" ? 1 : 0;
+
+      const getMaxTravel = () => Math.max(1, toggle.clientWidth / 2 - 6);
+
+      toggle.addEventListener("pointerdown", e => {
+        if (e.button !== 0 && e.pointerType === "mouse") return;
+        pointerId = e.pointerId;
+        startX = e.clientX;
+        didDrag = false;
+        currentRatio = currentLang === "te" ? 1 : 0;
+        toggle.setPointerCapture(pointerId);
+      });
+
+      toggle.addEventListener("pointermove", e => {
+        if (pointerId !== e.pointerId) return;
+        const dx = e.clientX - startX;
+        if (!didDrag && Math.abs(dx) > 6) {
+          didDrag = true;
+          toggle.classList.add("is-dragging");
+        }
+        if (!didDrag) return;
+        const maxTravel = getMaxTravel();
+        const px = Math.min(maxTravel, Math.max(0, currentRatio * maxTravel + dx));
+        currentRatio = px / maxTravel;
+        toggle.style.setProperty("--thumb-x", `${(currentRatio * 100).toFixed(1)}%`);
+      });
+
+      const finishPointer = e => {
+        if (pointerId !== e.pointerId) return;
+        toggle.releasePointerCapture(pointerId);
+        pointerId = null;
+        if (!didDrag) return;
+        toggle.classList.remove("is-dragging");
+        const nextLang = currentRatio >= 0.5 ? "te" : "en";
+        toggle.style.setProperty("--thumb-x", nextLang === "te" ? "100%" : "0%");
+        if (nextLang !== currentLang) {
+          setLanguage(nextLang);
+        }
+      };
+
+      toggle.addEventListener("pointerup", finishPointer);
+      toggle.addEventListener("pointercancel", finishPointer);
+
+      toggle.addEventListener("click", e => {
+        if (didDrag) {
+          didDrag = false;
+          return;
+        }
+        const btn = e.target.closest("[data-lang]");
+        if (btn) setLanguage(btn.dataset.lang);
+      }, true);
     }
 
     function switchTab(tabId, options = {}) {
@@ -2363,12 +2440,45 @@
       showToast("Saved profile cleared.");
     }
 
-    function goToCropSlide(index) {
+    function glideTrackTo(track, targetLeft, duration = CROP_GLIDE_MS) {
+      if (cropGlideRaf) cancelAnimationFrame(cropGlideRaf);
+      const startLeft = track.scrollLeft;
+      const distance = targetLeft - startLeft;
+      if (Math.abs(distance) < 2) {
+        track.scrollLeft = targetLeft;
+        return;
+      }
+      const startTime = performance.now();
+      track.classList.add("is-gliding");
+
+      const step = now => {
+        const t = Math.min(1, (now - startTime) / duration);
+        const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        track.scrollLeft = startLeft + distance * eased;
+        if (t < 1) {
+          cropGlideRaf = requestAnimationFrame(step);
+        } else {
+          track.classList.remove("is-gliding");
+          cropGlideRaf = null;
+        }
+      };
+      cropGlideRaf = requestAnimationFrame(step);
+    }
+
+    function goToCropSlide(index, options = {}) {
       const track = document.getElementById("cropTrack");
       if (!track) return;
       const total = track.children.length;
       currentCropIndex = ((index % total) + total) % total;
-      track.scrollTo({ left: currentCropIndex * track.clientWidth, behavior: "smooth" });
+      const targetLeft = currentCropIndex * track.clientWidth;
+      if (options.instant) {
+        if (cropGlideRaf) cancelAnimationFrame(cropGlideRaf);
+        track.classList.add("is-gliding");
+        track.scrollLeft = targetLeft;
+        track.classList.remove("is-gliding");
+      } else {
+        glideTrackTo(track, targetLeft);
+      }
       updateCropDots();
     }
 
@@ -2378,7 +2488,7 @@
       });
       document.querySelectorAll("[data-crop-slide]").forEach(pill => {
         const active = Number(pill.dataset.cropSlide) === currentCropIndex;
-        pill.style.background = active ? "var(--forest)" : "#eef5ef";
+        pill.style.background = active ? "var(--forest)" : "#f5eee6";
         pill.style.color = active ? "#fff" : "var(--forest)";
       });
     }
@@ -2437,17 +2547,26 @@
 
       carousel.addEventListener("mouseenter", stopCropAutoSwipe);
       carousel.addEventListener("mouseleave", startCropAutoSwipe);
-      track.addEventListener("touchstart", stopCropAutoSwipe, { passive: true });
+      track.addEventListener("touchstart", () => {
+        if (cropGlideRaf) cancelAnimationFrame(cropGlideRaf);
+        track.classList.remove("is-gliding");
+        stopCropAutoSwipe();
+      }, { passive: true });
       track.addEventListener("touchend", startCropAutoSwipe, { passive: true });
 
       let scrollTimer;
       track.addEventListener("scroll", () => {
+        if (cropGlideRaf) return;
         clearTimeout(scrollTimer);
         scrollTimer = setTimeout(() => {
           if (!track.clientWidth) return;
           currentCropIndex = Math.round(track.scrollLeft / track.clientWidth);
           updateCropDots();
-        }, 80);
+        }, 90);
+      });
+
+      window.addEventListener("resize", () => {
+        goToCropSlide(currentCropIndex, { instant: true });
       });
 
       updateCropDots();
@@ -2492,12 +2611,6 @@
         const cardEl = e.target.closest(".service-card[data-service]");
         if (cardEl) {
           selectService(cardEl.dataset.service);
-          return;
-        }
-
-        const langBtn = e.target.closest("[data-lang]");
-        if (langBtn) {
-          setLanguage(langBtn.dataset.lang);
         }
       });
 
@@ -2534,6 +2647,7 @@
       const waUrl = `https://wa.me/${DISPATCH_WHATSAPP_NUMBER}`;
       document.getElementById("waDirectLink").href = waUrl;
       document.getElementById("profileWaLink").href = waUrl;
+      initLangSwipeToggle();
       bindEvents();
       initCropCarousel();
       updateTotal();
