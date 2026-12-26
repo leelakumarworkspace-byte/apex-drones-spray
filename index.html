@@ -741,7 +741,7 @@
             <div class="form-group"><label for="acres" data-i18n="lblAcres">Total Acres</label><div class="acres-stepper"><button type="button" id="acresMinus" aria-label="Decrease acres">−</button><input type="number" id="acres" min="0.5" step="0.5" value="0.5" required /><button type="button" id="acresPlus" aria-label="Increase acres">+</button></div><small class="field-hint" data-i18n="acresHint">Starts from 0.5 acre (no upper limit).</small></div>
             <div class="form-group"><label for="bookingDate" data-i18n="lblDate">Preferred Date</label><input type="date" id="bookingDate" required /><small class="field-hint" data-i18n="dateHint">Accepts 1-day prior booking up to 10 days from today. No past dates.</small></div>
             <div class="form-group"><label for="crop" data-i18n="lblCrop">Crop Type</label><select id="crop"><option value="Mirchi (Chilli)">Mirchi (Chilli)</option><option value="Cotton">Cotton</option><option value="Paddy (Rice)">Paddy (Rice)</option><option value="Corn (Maize)">Corn (Maize)</option><option value="Sugarcane">Sugarcane</option><option value="Other">Other</option></select></div>
-            <div class="form-group"><label for="farmerName" data-i18n="lblName">Farmer Name</label><input type="text" id="farmerName" placeholder="e.g. Ramesh Reddy" required /></div>
+            <div class="form-group"><label for="farmerName" data-i18n="lblName">Farmer Name</label><input type="text" id="farmerName" placeholder=" " required /></div>
             <div class="form-group"><label for="phone" data-i18n="lblPhone">Mobile Number</label><input type="tel" id="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required /></div>
             <div class="form-group"><label for="village" data-i18n="lblVillage">Village / Mandal</label><input type="text" id="village" placeholder="e.g. Vemsoor Mandal, Khammam" required /></div>
             <div class="form-group"><label for="agentName"><span data-i18n="lblAgent">Agent Name</span> <span class="optional-tag" data-i18n="lblOptional">(Optional)</span></label><input type="text" id="agentName" placeholder="Enter agent name if referred" /></div>
@@ -775,7 +775,7 @@
         <div class="card">
           <h2 class="section-title" data-i18n="inquiryTitle">Quick Callback Request</h2>
           <form id="callbackForm">
-            <div class="form-group" style="margin-bottom:12px;"><label for="cbName" data-i18n="lblName">Farmer Name</label><input type="text" id="cbName" placeholder="e.g. Ramesh Reddy" required /></div>
+            <div class="form-group" style="margin-bottom:12px;"><label for="cbName" data-i18n="lblName">Farmer Name</label><input type="text" id="cbName" placeholder=" " required /></div>
             <div class="form-group" style="margin-bottom:12px;"><label for="cbPhone" data-i18n="lblPhone">Mobile Number</label><input type="tel" id="cbPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required /></div>
             <div class="form-group" style="margin-bottom:12px;"><label for="cbMsg" data-i18n="lblMsg">Message / Village</label><textarea id="cbMsg" rows="3" placeholder="Tell us your village, crop & acreage..."></textarea></div>
             <button type="submit" class="btn btn-green btn-full" data-i18n="btnCallback">Request Callback on WhatsApp</button>
@@ -796,7 +796,7 @@
           <h2 class="section-title" data-i18n="feedbackTitle">Feedback</h2>
           <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;" data-i18n="feedbackDesc">Share your experience with our drone spraying quality, pricing, or scheduling.</p>
           <form id="feedbackForm">
-            <div class="form-group" style="margin-bottom:12px;"><label for="fbName" data-i18n="lblName">Farmer Name</label><input type="text" id="fbName" placeholder="e.g. Ramesh Reddy" required /></div>
+            <div class="form-group" style="margin-bottom:12px;"><label for="fbName" data-i18n="lblName">Farmer Name</label><input type="text" id="fbName" placeholder=" " required /></div>
             <div class="form-group" style="margin-bottom:12px;"><label for="fbPhone" data-i18n="lblPhone">Mobile Number</label><input type="tel" id="fbPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required /></div>
             <div class="form-group" style="margin-bottom:12px;"><label for="fbRating" data-i18n="lblRating">Rating</label><select id="fbRating"><option value="5 - Excellent">5 ★ — Excellent</option><option value="4 - Good">4 ★ — Good</option><option value="3 - Average">3 ★ — Average</option><option value="2 - Needs Improvement">2 ★ — Needs Improvement</option><option value="1 - Poor">1 ★ — Poor</option></select></div>
             <div class="form-group" style="margin-bottom:12px;"><label for="fbMsg" data-i18n="lblFeedback">Your Feedback</label><textarea id="fbMsg" rows="3" placeholder="Write your feedback..." required></textarea></div>
@@ -810,7 +810,7 @@
           <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;" data-i18n="complaintsDesc">Report any issue related to the field agent, drone operator, or helper.</p>
           <form id="complaintForm">
             <div class="form-group" style="margin-bottom:12px;"><label for="cmpRole" data-i18n="lblComplaintRole">Complaint Against</label><select id="cmpRole" required><option value="Agent">Agent</option><option value="Operator">Operator</option><option value="Helper">Helper</option></select></div>
-            <div class="form-group" style="margin-bottom:12px;"><label for="cmpName" data-i18n="lblName">Farmer Name</label><input type="text" id="cmpName" placeholder="e.g. Ramesh Reddy" required /></div>
+            <div class="form-group" style="margin-bottom:12px;"><label for="cmpName" data-i18n="lblName">Farmer Name</label><input type="text" id="cmpName" placeholder=" " required /></div>
             <div class="form-group" style="margin-bottom:12px;"><label for="cmpPhone" data-i18n="lblPhone">Mobile Number</label><input type="tel" id="cmpPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required /></div>
             <div class="form-group" style="margin-bottom:12px;"><label for="cmpStaffName"><span data-i18n="lblStaffName">Staff Name</span> <span class="optional-tag" data-i18n="lblOptional">(Optional)</span></label><input type="text" id="cmpStaffName" placeholder="Agent / Operator / Helper name" /></div>
             <div class="form-group" style="margin-bottom:12px;"><label for="cmpMsg" data-i18n="lblComplaintDetails">Complaint Details</label><textarea id="cmpMsg" rows="3" placeholder="Describe the complaint clearly..." required></textarea></div>
@@ -828,7 +828,7 @@
           <div class="profile-banner-left">
             <div id="bannerAvatar" class="avatar">AD</div>
             <div>
-              <h2 class="section-title" style="margin-bottom:2px;" data-i18n="signInTitle">Save My Farmer Profile</h2>
+              <h2 class="section-title" style="margin-bottom:2px;" data-i18n="signInTitle">Save My Profile</h2>
               <p class="field-hint" data-i18n="profileReassurance">No password needed — stored privately on your device.</p>
             </div>
           </div>
@@ -839,7 +839,7 @@
           <div id="signedOutView">
             <p style="color:var(--muted);margin-bottom:16px;font-size:0.92rem;" data-i18n="signInDesc">Keep your name, mobile number, and default village handy for quick actions and preferences.</p>
             <form id="loginForm">
-              <div class="form-group" style="margin-bottom:14px;"><label for="loginName" data-i18n="lblFullName">Full Name</label><input type="text" id="loginName" placeholder="e.g. Ramesh Reddy" required /></div>
+              <div class="form-group" style="margin-bottom:14px;"><label for="loginName" data-i18n="lblFullName">Full Name</label><input type="text" id="loginName" placeholder=" " required /></div>
               <div class="form-group" style="margin-bottom:14px;"><label for="loginPhone" data-i18n="lblPhone">Mobile Number</label><input type="tel" id="loginPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required /></div>
               <div class="form-group" style="margin-bottom:14px;"><label for="loginVillage" data-i18n="lblVillage">Village / Mandal</label><input type="text" id="loginVillage" placeholder="e.g. Vemsoor Mandal, Khammam" required /></div>
               <div class="form-group" style="margin-bottom:18px;"><label data-i18n="lblRole">Role</label><div class="role-pills" id="loginRolePills"><button type="button" class="role-pill-btn active" data-role="Farmer">Farmer</button><button type="button" class="role-pill-btn" data-role="Village Agent">Village Agent</button></div><input type="hidden" id="loginRole" value="Farmer" /></div>
@@ -929,7 +929,7 @@
         faq1Q: "How much water is needed per acre?", faq1A: "Typically around 8–10 liters of water per acre depending on crop density and chemical instructions.", faq2Q: "How do I pay for the service?", faq2A: "Pay directly after spraying via UPI (PhonePe / Google Pay) or cash.", faq3Q: "What if it is windy or raining?", faq3A: "For safety and spray accuracy, we reschedule free of charge during heavy wind or rain.",
         feedbackTitle: "Feedback", feedbackDesc: "Share your experience with our drone spraying quality, pricing, or scheduling.", lblRating: "Rating", lblFeedback: "Your Feedback", btnSubmitFeedback: "Submit Feedback",
         complaintsTitle: "Complaints (Agent, Operator & Helper)", complaintsDesc: "Report any issue related to the field agent, drone operator, or helper.", lblComplaintRole: "Complaint Against", lblStaffName: "Staff Name", lblComplaintDetails: "Complaint Details", btnSubmitComplaint: "Submit Complaint",
-        signInTitle: "Save My Farmer Profile", profileReassurance: "No password needed — stored privately on your device.", localDeviceBadge: "Saved on this device",
+        signInTitle: "Save My Profile", profileReassurance: "No password needed — stored privately on your device.", localDeviceBadge: "Saved on this device",
         signInDesc: "Keep your name, mobile number, and default village handy for quick actions and preferences.", lblFullName: "Full Name", lblRole: "Role", btnSignIn: "Save My Profile", btnQuickBook: "Book New Spray",
         lastBookingTitle: "Last Booking:", noLastBooking: "No bookings recorded on this device yet.", lblDefaultVillage: "Default Village / Mandal", lblSavedAcres: "Default Acres", lblPrefLang: "Preferred Language",
         btnSaveSettings: "Save Settings", btnSignOut: "Clear Saved Profile", footerAbout: "Fast, precision agricultural drone spraying across Andhra Pradesh & Telangana. Book in seconds with GPS field pinning.", footerLinks: "Quick Links", footerServices: "Services"
