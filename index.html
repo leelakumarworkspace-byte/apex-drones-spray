@@ -942,8 +942,8 @@
             <div class="form-group"><label for="acres" data-i18n="lblAcres">Total Acres</label><div class="acres-stepper"><button type="button" id="acresMinus" aria-label="Decrease acres">−</button><input type="number" id="acres" min="0.5" step="0.5" value="0.5" required /><button type="button" id="acresPlus" aria-label="Increase acres">+</button></div><small class="field-hint" data-i18n="acresHint">Starts from 0.5 acre (no upper limit).</small></div>
             <div class="form-group"><label for="bookingDate" data-i18n="lblDate">Preferred Date</label><input type="date" id="bookingDate" required /><small class="field-hint" data-i18n="dateHint">Accepts 1-day prior booking up to 10 days from today. No past dates.</small></div>
             <div class="form-group"><label for="crop" data-i18n="lblCrop">Crop Type</label><select id="crop"><option value="Mirchi (Chilli)">Mirchi (Chilli)</option><option value="Cotton">Cotton</option><option value="Paddy (Rice)">Paddy (Rice)</option><option value="Corn (Maize)">Corn (Maize)</option><option value="Sugarcane">Sugarcane</option><option value="Other">Other</option></select></div>
-            <div class="form-group"><label for="farmerName" data-i18n="lblName">Farmer Name</label><input type="text" id="farmerName" placeholder=" " required /></div>
-            <div class="form-group"><label for="phone" data-i18n="lblPhone">Mobile Number</label><input type="tel" id="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required /></div>
+            <div class="form-group"><label for="farmerName" data-i18n="lblName">Farmer Name</label><input type="text" id="farmerName" placeholder="e.g. Ramesh Reddy" required /></div>
+            <div class="form-group"><label for="phone" data-i18n="lblPhone">Mobile Number</label><input type="tel" id="phone" placeholder="10-digit mobile number" inputmode="tel" required /></div>
             <div class="form-group"><label for="village" data-i18n="lblVillage">Village / Mandal</label><input type="text" id="village" placeholder="e.g. Vemsoor Mandal, Khammam" required /></div>
             <div class="form-group"><label for="agentName"><span data-i18n="lblAgent">Agent Name</span> <span class="optional-tag" data-i18n="lblOptional">(Optional)</span></label><input type="text" id="agentName" placeholder="Enter agent name if referred" /></div>
             <div class="form-group full"><label><span data-i18n="lblGps">Farm GPS Location</span> <span class="optional-tag" data-i18n="lblOptional">(Optional)</span></label><button type="button" id="gpsBtn" class="btn btn-outline-green btn-full">📍 <span data-i18n="btnGps">Capture GPS Field Location</span></button><div id="gpsStatus" class="gps-status" data-i18n="gpsHint">Tap to pin your exact farm coordinates for the drone pilot.</div></div>
@@ -976,8 +976,8 @@
         <div class="card">
           <h2 class="section-title" data-i18n="inquiryTitle">Quick Callback Request</h2>
           <form id="callbackForm">
-            <div class="form-group" style="margin-bottom:12px;"><label for="cbName" data-i18n="lblName">Farmer Name</label><input type="text" id="cbName" placeholder=" " required /></div>
-            <div class="form-group" style="margin-bottom:12px;"><label for="cbPhone" data-i18n="lblPhone">Mobile Number</label><input type="tel" id="cbPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required /></div>
+            <div class="form-group" style="margin-bottom:12px;"><label for="cbName" data-i18n="lblName">Farmer Name</label><input type="text" id="cbName" placeholder="e.g. Ramesh Reddy" required /></div>
+            <div class="form-group" style="margin-bottom:12px;"><label for="cbPhone" data-i18n="lblPhone">Mobile Number</label><input type="tel" id="cbPhone" placeholder="10-digit mobile number" inputmode="tel" required /></div>
             <div class="form-group" style="margin-bottom:12px;"><label for="cbMsg" data-i18n="lblMsg">Message / Village</label><textarea id="cbMsg" rows="3" placeholder="Tell us your village, crop & acreage..."></textarea></div>
             <button type="submit" class="btn btn-green btn-full" data-i18n="btnCallback">Request Callback on WhatsApp</button>
           </form>
@@ -997,8 +997,8 @@
           <h2 class="section-title" data-i18n="feedbackTitle">Feedback</h2>
           <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;" data-i18n="feedbackDesc">Share your experience with our drone spraying quality, pricing, or scheduling.</p>
           <form id="feedbackForm">
-            <div class="form-group" style="margin-bottom:12px;"><label for="fbName" data-i18n="lblName">Farmer Name</label><input type="text" id="fbName" placeholder=" " required /></div>
-            <div class="form-group" style="margin-bottom:12px;"><label for="fbPhone" data-i18n="lblPhone">Mobile Number</label><input type="tel" id="fbPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required /></div>
+            <div class="form-group" style="margin-bottom:12px;"><label for="fbName" data-i18n="lblName">Farmer Name</label><input type="text" id="fbName" placeholder="e.g. Ramesh Reddy" required /></div>
+            <div class="form-group" style="margin-bottom:12px;"><label for="fbPhone" data-i18n="lblPhone">Mobile Number</label><input type="tel" id="fbPhone" placeholder="10-digit mobile number" inputmode="tel" required /></div>
             <div class="form-group" style="margin-bottom:12px;"><label for="fbRating" data-i18n="lblRating">Rating</label><select id="fbRating"><option value="5 - Excellent">5 ★ — Excellent</option><option value="4 - Good">4 ★ — Good</option><option value="3 - Average">3 ★ — Average</option><option value="2 - Needs Improvement">2 ★ — Needs Improvement</option><option value="1 - Poor">1 ★ — Poor</option></select></div>
             <div class="form-group" style="margin-bottom:12px;"><label for="fbMsg" data-i18n="lblFeedback">Your Feedback</label><textarea id="fbMsg" rows="3" placeholder="Write your feedback..." required></textarea></div>
             <button type="submit" class="btn btn-green btn-full" data-i18n="btnSubmitFeedback">Submit Feedback</button>
@@ -1011,8 +1011,8 @@
           <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;" data-i18n="complaintsDesc">Report any issue related to the field agent, drone operator, or helper.</p>
           <form id="complaintForm">
             <div class="form-group" style="margin-bottom:12px;"><label for="cmpRole" data-i18n="lblComplaintRole">Complaint Against</label><select id="cmpRole" required><option value="Agent">Agent</option><option value="Operator">Operator</option><option value="Helper">Helper</option></select></div>
-            <div class="form-group" style="margin-bottom:12px;"><label for="cmpName" data-i18n="lblName">Farmer Name</label><input type="text" id="cmpName" placeholder=" " required /></div>
-            <div class="form-group" style="margin-bottom:12px;"><label for="cmpPhone" data-i18n="lblPhone">Mobile Number</label><input type="tel" id="cmpPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required /></div>
+            <div class="form-group" style="margin-bottom:12px;"><label for="cmpName" data-i18n="lblName">Farmer Name</label><input type="text" id="cmpName" placeholder="e.g. Ramesh Reddy" required /></div>
+            <div class="form-group" style="margin-bottom:12px;"><label for="cmpPhone" data-i18n="lblPhone">Mobile Number</label><input type="tel" id="cmpPhone" placeholder="10-digit mobile number" inputmode="tel" required /></div>
             <div class="form-group" style="margin-bottom:12px;"><label for="cmpStaffName"><span data-i18n="lblStaffName">Staff Name</span> <span class="optional-tag" data-i18n="lblOptional">(Optional)</span></label><input type="text" id="cmpStaffName" placeholder="Agent / Operator / Helper name" /></div>
             <div class="form-group" style="margin-bottom:12px;"><label for="cmpMsg" data-i18n="lblComplaintDetails">Complaint Details</label><textarea id="cmpMsg" rows="3" placeholder="Describe the complaint clearly..." required></textarea></div>
             <button type="submit" class="btn btn-danger btn-full" data-i18n="btnSubmitComplaint">Submit Complaint</button>
@@ -1040,8 +1040,8 @@
           <div id="signedOutView">
             <p style="color:var(--muted);margin-bottom:16px;font-size:0.92rem;" data-i18n="signInDesc">Keep your name, mobile number, and default village handy for quick actions and preferences.</p>
             <form id="loginForm">
-              <div class="form-group" style="margin-bottom:14px;"><label for="loginName" data-i18n="lblFullName">Full Name</label><input type="text" id="loginName" placeholder=" " required /></div>
-              <div class="form-group" style="margin-bottom:14px;"><label for="loginPhone" data-i18n="lblPhone">Mobile Number</label><input type="tel" id="loginPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required /></div>
+              <div class="form-group" style="margin-bottom:14px;"><label for="loginName" data-i18n="lblFullName">Full Name</label><input type="text" id="loginName" placeholder="e.g. Ramesh Reddy" required /></div>
+              <div class="form-group" style="margin-bottom:14px;"><label for="loginPhone" data-i18n="lblPhone">Mobile Number</label><input type="tel" id="loginPhone" placeholder="10-digit mobile number" inputmode="tel" required /></div>
               <div class="form-group" style="margin-bottom:14px;"><label for="loginVillage" data-i18n="lblVillage">Village / Mandal</label><input type="text" id="loginVillage" placeholder="e.g. Vemsoor Mandal, Khammam" required /></div>
               <div class="form-group" style="margin-bottom:18px;"><label data-i18n="lblRole">Role</label><div class="role-pills" id="loginRolePills"><button type="button" class="role-pill-btn active" data-role="Farmer">Farmer</button><button type="button" class="role-pill-btn" data-role="Village Agent">Village Agent</button></div><input type="hidden" id="loginRole" value="Farmer" /></div>
               <button type="submit" class="btn btn-green btn-full" style="height:48px;" data-i18n="btnSignIn">Save My Profile</button>
@@ -1058,7 +1058,7 @@
             <div id="lastBookingBox" class="last-booking-box"><strong data-i18n="lastBookingTitle">Last Booking:</strong> <span id="lastBookingText" data-i18n="noLastBooking">No bookings recorded on this device yet.</span></div>
             <form id="profileSettingsForm">
               <div class="form-group" style="margin-bottom:12px;"><label for="profName" data-i18n="lblFullName">Full Name</label><input type="text" id="profName" required /></div>
-              <div class="form-group" style="margin-bottom:12px;"><label for="profPhone" data-i18n="lblPhone">Mobile Number</label><input type="tel" id="profPhone" pattern="[0-9]{10}" required /></div>
+              <div class="form-group" style="margin-bottom:12px;"><label for="profPhone" data-i18n="lblPhone">Mobile Number</label><input type="tel" id="profPhone" inputmode="tel" required /></div>
               <div class="form-group" style="margin-bottom:12px;"><label for="profVillage" data-i18n="lblDefaultVillage">Default Village / Mandal</label><input type="text" id="profVillage" required /></div>
               <div class="form-group" style="margin-bottom:12px;"><label data-i18n="lblRole">Role</label><div class="role-pills" id="profRolePills"><button type="button" class="role-pill-btn active" data-role="Farmer">Farmer</button><button type="button" class="role-pill-btn" data-role="Village Agent">Village Agent</button></div><input type="hidden" id="profRole" value="Farmer" /></div>
               <div class="form-group" style="margin-bottom:12px;"><label for="profAcres" data-i18n="lblSavedAcres">Default Acres</label><input type="number" id="profAcres" min="0.5" step="0.5" value="0.5" /></div>
@@ -1224,6 +1224,42 @@
     const writeStorage = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
     const removeStorage = k => { try { localStorage.removeItem(k); } catch (_) {} };
 
+    function normalizePhone(raw) {
+      let digits = String(raw || "").replace(/\D/g, "");
+      if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
+      return digits;
+    }
+
+    function validateTenDigitPhone(inputEl) {
+      const clean = normalizePhone(inputEl.value);
+      inputEl.value = clean;
+      if (!/^[6-9]\d{9}$/.test(clean)) {
+        inputEl.focus();
+        showToast(
+          currentLang === "te"
+            ? "దయచేసి సరైన 10 అంకెల మొబైల్ నంబర్ నమోదు చేయండి."
+            : currentLang === "hi"
+            ? "कृपया सही 10 अंकों का मोबाइल नंबर दर्ज करें।"
+            : "Please enter a valid 10-digit Indian mobile number."
+        );
+        return null;
+      }
+      return clean;
+    }
+
+    function openWhatsApp(url) {
+      try {
+        const win = window.open(url, "_blank", "noopener");
+        if (!win) {
+          const a = document.createElement("a");
+          a.href = url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.click();
+        }
+      } catch (_) {}
+    }
+
     function showToast(msg) {
       const t = document.getElementById("toast");
       if (!t) return;
@@ -1233,8 +1269,15 @@
 
     function postToSheet(payload) {
       if (!APPS_SCRIPT_URL) return Promise.resolve();
+      const body = JSON.stringify(payload);
       try {
-        return fetch(APPS_SCRIPT_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).catch(() => {});
+        if (navigator.sendBeacon) {
+          const blob = new Blob([body], { type: "text/plain;charset=utf-8" });
+          navigator.sendBeacon(APPS_SCRIPT_URL, blob);
+        }
+      } catch (_) {}
+      try {
+        return fetch(APPS_SCRIPT_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body }).catch(() => {});
       } catch (_) { return Promise.resolve(); }
     }
 
@@ -1352,6 +1395,20 @@
       return total;
     }
 
+    function prefillBookingFromProfile(force = false) {
+      const saved = readStorage(PROFILE_KEY);
+      if (!saved) return;
+      const nameEl = document.getElementById("farmerName");
+      const phoneEl = document.getElementById("phone");
+      const villageEl = document.getElementById("village");
+      const acresEl = document.getElementById("acres");
+      if (nameEl && (force || !nameEl.value.trim()) && saved.name) nameEl.value = saved.name;
+      if (phoneEl && (force || !phoneEl.value.trim()) && saved.phone) phoneEl.value = normalizePhone(saved.phone);
+      if (villageEl && (force || !villageEl.value.trim()) && saved.village) villageEl.value = saved.village;
+      if (acresEl && saved.acres && (force || Number(acresEl.value) === 0.5)) acresEl.value = Math.max(0.5, Number(saved.acres) || 0.5);
+      updateTotal();
+    }
+
     function captureGPS() {
       const statusEl = document.getElementById("gpsStatus");
       if (!navigator.geolocation) { statusEl.textContent = "GPS is not supported on this browser."; return; }
@@ -1379,6 +1436,7 @@
       currentGpsLatLng = ""; currentMapsLink = ""; lastWhatsAppUrl = "";
       document.getElementById("gpsStatus").textContent = I18N[currentLang].gpsHint;
       selectService("Liquid Spray");
+      prefillBookingFromProfile(true);
       document.getElementById("bookingSuccessCard").classList.remove("show");
       document.getElementById("bookingForm").style.display = "block";
     }
@@ -1393,7 +1451,8 @@
       const bookingDate = document.getElementById("bookingDate").value;
       const crop = document.getElementById("crop").value;
       const farmerName = document.getElementById("farmerName").value.trim();
-      const phone = document.getElementById("phone").value.trim();
+      const phone = validateTenDigitPhone(document.getElementById("phone"));
+      if (!phone) { btn.disabled = false; return; }
       const village = document.getElementById("village").value.trim();
       const agentName = document.getElementById("agentName").value.trim();
       const { min, max } = getBookingWindow();
@@ -1405,7 +1464,7 @@
 
       const msg = `*Apex Drones Spray — New Booking*\nService: ${serviceType}\nAcres: ${acres}\nEstimated Total: ₹${totalPrice}\nDate: ${bookingDate}\nCrop: ${crop}\nFarmer: ${farmerName}\nPhone: ${phone}\nVillage: ${village}` + (agentName ? `\nAgent: ${agentName}` : "") + (currentMapsLink ? `\nGPS Pin: ${currentMapsLink}` : "");
       lastWhatsAppUrl = `https://wa.me/${DISPATCH_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-      window.open(lastWhatsAppUrl, "_blank", "noopener");
+      openWhatsApp(lastWhatsAppUrl);
       document.getElementById("bookingSummaryPill").innerHTML = `<strong>${serviceType}</strong> · ${acres} acre(s) · <strong>₹${totalPrice.toLocaleString("en-IN")}</strong><br>Date: <strong>${bookingDate}</strong> · ${farmerName} (${village})` + (agentName ? ` · Agent: ${agentName}` : "");
       document.getElementById("reopenWaBtn").href = lastWhatsAppUrl;
       document.getElementById("bookingForm").style.display = "none";
@@ -1416,15 +1475,21 @@
 
     function sendCallback(e) {
       e.preventDefault();
-      const name = document.getElementById("cbName").value.trim(), phone = document.getElementById("cbPhone").value.trim(), msg = document.getElementById("cbMsg").value.trim();
+      const name = document.getElementById("cbName").value.trim();
+      const phone = validateTenDigitPhone(document.getElementById("cbPhone"));
+      if (!phone) return;
+      const msg = document.getElementById("cbMsg").value.trim();
       postToSheet({ recordType: "callback", farmerName: name, phone, details: msg });
-      window.open(`https://wa.me/${DISPATCH_WHATSAPP_NUMBER}?text=${encodeURIComponent(`*Apex Drones Spray — Callback Request*\nName: ${name}\nPhone: ${phone}\nMessage: ${msg}`)}`, "_blank", "noopener");
+      openWhatsApp(`https://wa.me/${DISPATCH_WHATSAPP_NUMBER}?text=${encodeURIComponent(`*Apex Drones Spray — Callback Request*\nName: ${name}\nPhone: ${phone}\nMessage: ${msg}`)}`);
       showToast("Opening WhatsApp...");
     }
 
     async function submitFeedback(e) {
       e.preventDefault();
-      const name = document.getElementById("fbName").value.trim(), phone = document.getElementById("fbPhone").value.trim(), rating = document.getElementById("fbRating").value, msg = document.getElementById("fbMsg").value.trim();
+      const name = document.getElementById("fbName").value.trim();
+      const phone = validateTenDigitPhone(document.getElementById("fbPhone"));
+      if (!phone) return;
+      const rating = document.getElementById("fbRating").value, msg = document.getElementById("fbMsg").value.trim();
       await postToSheet({ recordType: "feedback", farmerName: name, phone, rating, details: msg });
       const note = document.getElementById("feedbackStatus");
       note.textContent = currentLang === "te" ? "స్థితి: మీ అభిప్రాయం నమోదు చేయబడింది మరియు మేము తప్పకుండా పరిశీలిస్తాము." : currentLang === "hi" ? "स्थिति: आपकी प्रतिक्रिया दर्ज कर ली गई है और हम इस पर विचार करेंगे।" : "Status: Your feedback has been recorded and we will consider it.";
@@ -1434,7 +1499,10 @@
 
     async function submitComplaint(e) {
       e.preventDefault();
-      const role = document.getElementById("cmpRole").value, name = document.getElementById("cmpName").value.trim(), phone = document.getElementById("cmpPhone").value.trim(), staffName = document.getElementById("cmpStaffName").value.trim(), msg = document.getElementById("cmpMsg").value.trim();
+      const role = document.getElementById("cmpRole").value, name = document.getElementById("cmpName").value.trim();
+      const phone = validateTenDigitPhone(document.getElementById("cmpPhone"));
+      if (!phone) return;
+      const staffName = document.getElementById("cmpStaffName").value.trim(), msg = document.getElementById("cmpMsg").value.trim();
       await postToSheet({ recordType: "complaint", targetRole: role, staffName, farmerName: name, phone, details: msg });
       const note = document.getElementById("complaintStatus");
       note.textContent = currentLang === "te" ? `స్థితి: ${role} పై మీ ఫిర్యాదు నమోదు చేయబడింది మరియు మేము తప్పకుండా పరిశీలిస్తాము.` : currentLang === "hi" ? `स्थिति: ${role} के विरुद्ध आपकी शिकायत दर्ज कर ली गई है और हम इस पर विचार करेंगे।` : `Status: Your complaint against the ${role} has been recorded and we will consider it.";
@@ -1463,25 +1531,30 @@
       document.getElementById("bannerAvatar").textContent = initials; document.getElementById("avatarInitials").textContent = initials;
       document.getElementById("profileDisplayName").textContent = saved.name || "Farmer";
       document.getElementById("profileDisplayMeta").textContent = `${saved.role || "Farmer"} · ${saved.village || ""} · ${saved.phone || ""}`;
-      document.getElementById("profName").value = saved.name || ""; document.getElementById("profPhone").value = saved.phone || "";
+      document.getElementById("profName").value = saved.name || ""; document.getElementById("profPhone").value = normalizePhone(saved.phone || "");
       document.getElementById("profVillage").value = saved.village || ""; document.getElementById("profAcres").value = saved.acres || 0.5;
       document.getElementById("profLang").value = I18N[saved.lang] ? saved.lang : "en"; setRolePill("profRolePills", "profRole", saved.role || "Farmer");
+      prefillBookingFromProfile(false);
       if (saved.lang) applyLanguage(saved.lang);
     }
 
     function signInProfile(e) {
       e.preventDefault();
-      const profile = { name: document.getElementById("loginName").value.trim(), phone: document.getElementById("loginPhone").value.trim(), village: document.getElementById("loginVillage").value.trim(), role: document.getElementById("loginRole").value || "Farmer", acres: 0.5, lang: currentLang };
-      writeStorage(PROFILE_KEY, profile); loadProfile();
+      const phone = validateTenDigitPhone(document.getElementById("loginPhone"));
+      if (!phone) return;
+      const profile = { name: document.getElementById("loginName").value.trim(), phone, village: document.getElementById("loginVillage").value.trim(), role: document.getElementById("loginRole").value || "Farmer", acres: 0.5, lang: currentLang };
+      writeStorage(PROFILE_KEY, profile); prefillBookingFromProfile(true); loadProfile();
       postToSheet({ recordType: "profile", action: "Save Profile", farmerName: profile.name, phone: profile.phone, village: profile.village, role: profile.role, acres: profile.acres, lang: profile.lang });
       showToast("Profile saved!");
     }
 
     function saveProfileSettings(e) {
       e.preventDefault();
+      const phone = validateTenDigitPhone(document.getElementById("profPhone"));
+      if (!phone) return;
       const existing = readStorage(PROFILE_KEY) || {};
-      const updated = { ...existing, name: document.getElementById("profName").value.trim(), phone: document.getElementById("profPhone").value.trim(), village: document.getElementById("profVillage").value.trim(), role: document.getElementById("profRole").value || "Farmer", acres: Math.max(0.5, parseFloat(document.getElementById("profAcres").value) || 0.5), lang: document.getElementById("profLang").value };
-      writeStorage(PROFILE_KEY, updated); loadProfile();
+      const updated = { ...existing, name: document.getElementById("profName").value.trim(), phone, village: document.getElementById("profVillage").value.trim(), role: document.getElementById("profRole").value || "Farmer", acres: Math.max(0.5, parseFloat(document.getElementById("profAcres").value) || 0.5), lang: document.getElementById("profLang").value };
+      writeStorage(PROFILE_KEY, updated); prefillBookingFromProfile(true); loadProfile();
       postToSheet({ recordType: "profile", action: "Update Profile", farmerName: updated.name, phone: updated.phone, village: updated.village, role: updated.role, acres: updated.acres, lang: updated.lang });
       showToast("Settings updated!");
     }
@@ -1637,6 +1710,12 @@
       });
       document.getElementById("serviceType").addEventListener("change", e => selectService(e.target.value));
       document.getElementById("acres").addEventListener("input", updateTotal);
+      document.getElementById("acres").addEventListener("blur", () => {
+        const el = document.getElementById("acres");
+        const val = parseFloat(el.value);
+        if (isNaN(val) || val < 0.5) el.value = 0.5;
+        updateTotal();
+      });
       document.getElementById("acresMinus").addEventListener("click", () => adjustAcres(-0.5));
       document.getElementById("acresPlus").addEventListener("click", () => adjustAcres(0.5));
       document.getElementById("gpsBtn").addEventListener("click", captureGPS);
