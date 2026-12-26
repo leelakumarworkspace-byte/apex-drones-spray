@@ -492,59 +492,123 @@
     .price-tag small { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
 
     /* Forms */
+    .booking-form-card { padding: 28px; }
     .form-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      gap: 18px 20px;
+      align-items: start;
     }
-    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group { display: flex; flex-direction: column; gap: 7px; }
     .form-group.full { grid-column: 1 / -1; }
-    label { font-size: 0.86rem; font-weight: 600; color: var(--forest); }
+    label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--forest-dark);
+      letter-spacing: 0.1px;
+    }
+    .optional-tag {
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    .field-hint {
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
     input, select, textarea {
       width: 100%;
-      padding: 11px 12px;
-      border: 1.5px solid #cbd5ce;
-      border-radius: 9px;
+      height: 48px;
+      padding: 10px 14px;
+      border: 1.5px solid #d5ddd7;
+      border-radius: 12px;
       font-size: 0.96rem;
       font-family: inherit;
-      background: #fff;
+      background-color: #fcfdfc;
       color: var(--text);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    textarea {
+      height: auto;
+      min-height: 92px;
+      resize: vertical;
+    }
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231e4d2b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 40px;
+      cursor: pointer;
+    }
+    input:hover, select:hover, textarea:hover {
+      border-color: #9cb5a1;
+      background-color: #ffffff;
     }
     input:focus, select:focus, textarea:focus {
       outline: none;
+      background-color: #ffffff;
       border-color: var(--leaf);
-      box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.16);
+      box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.14);
     }
 
     .acres-stepper {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
     .acres-stepper button {
-      width: 42px;
-      height: 42px;
-      border-radius: 9px;
-      border: 1.5px solid var(--leaf);
-      background: #f2f9f3;
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      border: 1.5px solid #c9decb;
+      background: #f2f8f3;
       color: var(--forest);
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       font-weight: 700;
       cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
     }
-    .acres-stepper input { text-align: center; font-weight: 700; }
+    .acres-stepper button:hover {
+      background: #e4f2e6;
+      border-color: var(--leaf);
+    }
+    .acres-stepper button:active { transform: scale(0.96); }
+    .acres-stepper input {
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .acres-stepper input::-webkit-outer-spin-button,
+    .acres-stepper input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .acres-stepper input[type="number"] { -moz-appearance: textfield; }
 
     .total-box {
-      background: linear-gradient(135deg, #f2f9f3, #fef9e7);
-      border: 2px solid var(--leaf);
-      border-radius: 12px;
-      padding: 14px 18px;
+      background: linear-gradient(135deg, #f2f9f3 0%, #fef9e7 100%);
+      border: 1.5px solid #b9dbb9;
+      border-radius: 14px;
+      padding: 16px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 16px 0;
+      margin: 22px 0 18px;
     }
-    .total-box strong { font-size: 1.6rem; color: var(--forest); }
+    .total-box span {
+      font-weight: 700;
+      color: var(--forest);
+      font-size: 0.98rem;
+    }
+    .total-box strong {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--forest-dark);
+    }
     .gps-status {
       font-size: 0.84rem;
       color: var(--muted);
@@ -552,6 +616,55 @@
       word-break: break-word;
     }
     .gps-status a { color: var(--leaf); font-weight: 600; }
+
+    /* Booking Success Confirmation Card */
+    .booking-success-card {
+      display: none;
+      text-align: center;
+      padding: 36px 24px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #f2fbf3 0%, #ffffff 100%);
+      border: 2px solid var(--leaf);
+      margin-top: 8px;
+    }
+    .booking-success-card.show { display: block; animation: fadeIn 0.3s ease; }
+    .success-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--leaf);
+      color: #fff;
+      font-size: 2rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 24px rgba(46, 125, 50, 0.25);
+    }
+    .booking-success-card h3 {
+      font-size: 1.45rem;
+      color: var(--forest-dark);
+      margin-bottom: 8px;
+    }
+    .booking-success-card p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 520px;
+      margin: 0 auto 18px;
+    }
+    .booking-summary-pill {
+      display: inline-block;
+      background: #eef6ef;
+      border: 1px solid #c6dfc9;
+      color: var(--forest);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 10px 18px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
 
     /* FAQ Accordion */
     details.faq-item {
@@ -657,6 +770,7 @@
       .hero { grid-template-columns: 1fr; text-align: left; padding: 26px 18px; }
       .hero-visual { display: none; }
       .grid-3, .grid-2, .form-grid, .footer-inner, .contract-card { grid-template-columns: 1fr; }
+      .booking-form-card { padding: 20px 16px; }
     }
   </style>
 </head>
@@ -870,9 +984,10 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card booking-form-card">
         <h2 class="section-title" data-i18n="bookFormTitle">Simple Farm Booking Form</h2>
-        <form id="bookingForm">
+
+        <form id="bookingForm" autocomplete="off">
           <div class="form-grid">
             <div class="form-group">
               <label for="serviceType" data-i18n="lblService">Service Type</label>
@@ -887,15 +1002,16 @@
               <label for="acres" data-i18n="lblAcres">Total Acres</label>
               <div class="acres-stepper">
                 <button type="button" id="acresMinus" aria-label="Decrease acres">−</button>
-                <input type="number" id="acres" min="1" step="0.5" value="2" required />
+                <input type="number" id="acres" min="0.5" step="0.5" value="0.5" required />
                 <button type="button" id="acresPlus" aria-label="Increase acres">+</button>
               </div>
+              <small class="field-hint" data-i18n="acresHint">Starts from 0.5 acre (no upper limit).</small>
             </div>
 
             <div class="form-group">
               <label for="bookingDate" data-i18n="lblDate">Preferred Date</label>
               <input type="date" id="bookingDate" required />
-              <small style="color:var(--muted); font-size:0.78rem;" data-i18n="dateHint">Available from tomorrow up to 10 days from today.</small>
+              <small class="field-hint" data-i18n="dateHint">Accepts 1-day prior booking up to 10 days from today. No past dates.</small>
             </div>
 
             <div class="form-group">
@@ -912,21 +1028,26 @@
 
             <div class="form-group">
               <label for="farmerName" data-i18n="lblName">Farmer Name</label>
-              <input type="text" id="farmerName" placeholder="e.g. Ramesh Reddy" required />
+              <input type="text" id="farmerName" placeholder="e.g. Ramesh Reddy" autocomplete="off" required />
             </div>
 
             <div class="form-group">
               <label for="phone" data-i18n="lblPhone">Mobile Number</label>
-              <input type="tel" id="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required />
+              <input type="tel" id="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" autocomplete="off" required />
             </div>
 
-            <div class="form-group full">
+            <div class="form-group">
               <label for="village" data-i18n="lblVillage">Village / Mandal</label>
-              <input type="text" id="village" placeholder="e.g. Vemsoor Mandal, Khammam" required />
+              <input type="text" id="village" placeholder="e.g. Vemsoor Mandal, Khammam" autocomplete="off" required />
+            </div>
+
+            <div class="form-group">
+              <label for="agentName"><span data-i18n="lblAgent">Agent Name</span> <span class="optional-tag" data-i18n="lblOptional">(Optional)</span></label>
+              <input type="text" id="agentName" placeholder="Enter agent name if referred" autocomplete="off" />
             </div>
 
             <div class="form-group full">
-              <label data-i18n="lblGps">Farm GPS Location (Optional)</label>
+              <label><span data-i18n="lblGps">Farm GPS Location</span> <span class="optional-tag" data-i18n="lblOptional">(Optional)</span></label>
               <button type="button" id="gpsBtn" class="btn btn-outline-green btn-full">
                 📍 <span data-i18n="btnGps">Capture GPS Field Location</span>
               </button>
@@ -936,13 +1057,24 @@
 
           <div class="total-box">
             <span data-i18n="lblTotal">Estimated Total</span>
-            <strong id="totalDisplay">₹600</strong>
+            <strong id="totalDisplay">₹150</strong>
           </div>
 
-          <button type="submit" id="submitBtn" class="btn btn-green btn-full" data-i18n="btnConfirmBooking">
-            Confirm & Book via WhatsApp
+          <button type="submit" id="submitBtn" class="btn btn-green btn-full" style="height:50px; font-size:1rem;" data-i18n="btnConfirmBooking">
+            Confirm &amp; WhatsApp Booking
           </button>
         </form>
+
+        <div id="bookingSuccessCard" class="booking-success-card" role="status" aria-live="polite">
+          <div class="success-badge">✓</div>
+          <h3 data-i18n="bookedTitle">Service Booked Successfully!</h3>
+          <p data-i18n="bookedMsg">Our operator will contact you on your booked date. Kindly confirm the time to get the service.</p>
+          <div id="bookingSummaryPill" class="booking-summary-pill"></div>
+          <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+            <a id="reopenWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-yellow" data-i18n="btnReopenWa">Open WhatsApp Again</a>
+            <button type="button" id="newBookingBtn" class="btn btn-outline-green" data-i18n="btnBookAnother">Book Another Service</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1011,7 +1143,7 @@
       <div class="card" style="max-width:600px;margin:0 auto;">
         <div id="signedOutView">
           <h2 class="section-title" data-i18n="signInTitle">Sign In / Save Farmer Profile</h2>
-          <p style="color:var(--muted);margin-bottom:16px;font-size:0.92rem;" data-i18n="signInDesc">Save your name, phone, and default village on this device to auto-fill future bookings faster.</p>
+          <p style="color:var(--muted);margin-bottom:16px;font-size:0.92rem;" data-i18n="signInDesc">Save your name, phone, and default village on this device for quick reference in Profile Settings.</p>
           <form id="loginForm">
             <div class="form-group" style="margin-bottom:12px;">
               <label for="loginName" data-i18n="lblFullName">Full Name</label>
@@ -1059,7 +1191,7 @@
             </div>
             <div class="form-group" style="margin-bottom:12px;">
               <label for="profAcres" data-i18n="lblSavedAcres">Default Acres</label>
-              <input type="number" id="profAcres" min="1" step="0.5" value="2" />
+              <input type="number" id="profAcres" min="0.5" step="0.5" value="0.5" />
             </div>
             <div class="form-group" style="margin-bottom:16px;">
               <label for="profLang" data-i18n="lblPrefLang">Preferred Language</label>
@@ -1105,7 +1237,7 @@
 
   <script>
     const DISPATCH_WHATSAPP_NUMBER = "919063485377";
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwVyFqS16CIFnAPl5bL1bHHNTwEfb-YG8QjM-F9VcUogZrRyW9clVsVSVN_KPaKeH-_/exec"
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwVyFqS16CIFnAPl5bL1bHHNTwEfb-YG8QjM-F9VcUogZrRyW9clVsVSVN_KPaKeH-_/exec";
     const PROFILE_KEY = "apex_drones_profile";
     const VALID_TABS = ["company", "services", "contact", "profile"];
 
@@ -1177,17 +1309,24 @@
         bookFormTitle: "Simple Farm Booking Form",
         lblService: "Service Type",
         lblAcres: "Total Acres",
+        acresHint: "Starts from 0.5 acre (no upper limit).",
         lblDate: "Preferred Date",
-        dateHint: "Available from tomorrow up to 10 days from today.",
+        dateHint: "Accepts 1-day prior booking up to 10 days from today. No past dates.",
         lblCrop: "Crop Type",
         lblName: "Farmer Name",
         lblPhone: "Mobile Number",
         lblVillage: "Village / Mandal",
-        lblGps: "Farm GPS Location (Optional)",
+        lblAgent: "Agent Name",
+        lblOptional: "(Optional)",
+        lblGps: "Farm GPS Location",
         btnGps: "Capture GPS Field Location",
         gpsHint: "Tap to pin your exact farm coordinates for the drone pilot.",
         lblTotal: "Estimated Total",
-        btnConfirmBooking: "Confirm & Book via WhatsApp",
+        btnConfirmBooking: "Confirm & WhatsApp Booking",
+        bookedTitle: "Service Booked Successfully!",
+        bookedMsg: "Our operator will contact you on your booked date. Kindly confirm the time to get the service.",
+        btnReopenWa: "Open WhatsApp Again",
+        btnBookAnother: "Book Another Service",
         contactCall: "Direct Call",
         btnCallNow: "Call Now",
         contactWhatsapp: "WhatsApp Dispatch",
@@ -1207,7 +1346,7 @@
         faq3Q: "What if it is windy or raining?",
         faq3A: "For safety and spray accuracy, we reschedule free of charge during heavy wind or rain.",
         signInTitle: "Sign In / Save Farmer Profile",
-        signInDesc: "Save your name, phone, and default village on this device to auto-fill future bookings faster.",
+        signInDesc: "Save your name, phone, and default village on this device for quick reference in Profile Settings.",
         lblFullName: "Full Name",
         lblRole: "Role",
         btnSignIn: "Save & Sign In",
@@ -1281,17 +1420,24 @@
         bookFormTitle: "సులభమైన పొలం బుకింగ్ ఫారమ్",
         lblService: "సేవ రకం",
         lblAcres: "మొత్తం ఎకరాలు",
+        acresHint: "కనీసం 0.5 ఎకరం నుండి ప్రారంభం (గరిష్ట పరిమితి లేదు).",
         lblDate: "కావలసిన తేదీ",
         dateHint: "రేపటి నుండి 10 రోజుల లోపు తేదీలు మాత్రమే అందుబాటులో ఉంటాయి.",
         lblCrop: "పంట రకం",
         lblName: "రైతు పేరు",
         lblPhone: "మొబైల్ నంబర్",
         lblVillage: "గ్రామం / మండలం",
-        lblGps: "పొలం GPS లొకేషన్ (ఐచ్ఛికం)",
+        lblAgent: "ఏజెంట్ పేరు",
+        lblOptional: "(ఐచ్ఛికం)",
+        lblGps: "పొలం GPS లొకేషన్",
         btnGps: "GPS లొకేషన్ తీసుకోండి",
         gpsHint: "పైలట్ కోసం మీ పొలం ఖచ్చితమైన లొకేషన్ పిన్ చేయండి.",
         lblTotal: "అంచనా మొత్తం",
         btnConfirmBooking: "నిర్ధారించి వాట్సాప్‌లో బుక్ చేయండి",
+        bookedTitle: "సర్వీస్ బుక్ అయింది!",
+        bookedMsg: "మీరు బుక్ చేసిన తేదీన మా ఆపరేటర్ మిమ్మల్ని సంప్రదిస్తారు. దయచేసి సమయాన్ని నిర్ధారించండి.",
+        btnReopenWa: "మళ్ళీ వాట్సాప్ తెరవండి",
+        btnBookAnother: "మరో సర్వీస్ బుక్ చేయండి",
         contactCall: "డైరెక్ట్ కాల్",
         btnCallNow: "ఇప్పుడే కాల్ చేయండి",
         contactWhatsapp: "వాట్సాప్ డిస్పాచ్",
@@ -1311,7 +1457,7 @@
         faq3Q: "గాలి లేదా వర్షం వస్తే ఏమి జరుగుతుంది?",
         faq3A: "భద్రత మరియు ఖచ్చితత్వం కోసం ఉచితంగా మరో సమయానికి రీషెడ్యూల్ చేస్తాము.",
         signInTitle: "సైన్ ఇన్ / రైతు ప్రొఫైల్",
-        signInDesc: "తదుపరి బుకింగ్‌లు సులభంగా ఉండేలా మీ పేరు, ఫోన్ మరియు గ్రామం ఇక్కడ సేవ్ చేయండి.",
+        signInDesc: "ప్రొఫైల్ సెట్టింగ్స్‌లో త్వరగా చూడటానికి మీ పేరు, ఫోన్ మరియు గ్రామం సేవ్ చేయండి.",
         lblFullName: "పూర్తి పేరు",
         lblRole: "పాత్ర",
         btnSignIn: "సేవ్ చేసి సైన్ ఇన్ అవ్వండి",
@@ -1329,6 +1475,7 @@
     let currentLang = "en";
     let currentGpsLatLng = "";
     let currentMapsLink = "";
+    let lastWhatsAppUrl = "";
 
     function readStorage(key) {
       try {
@@ -1438,8 +1585,9 @@
 
     function adjustAcres(delta) {
       const input = document.getElementById("acres");
-      let val = parseFloat(input.value) || 1;
-      val = Math.max(1, val + delta);
+      let val = parseFloat(input.value);
+      if (isNaN(val)) val = 0.5;
+      val = Math.max(0.5, Math.round((val + delta) * 2) / 2);
       input.value = val;
       updateTotal();
     }
@@ -1447,7 +1595,8 @@
     function updateTotal() {
       const service = document.getElementById("serviceType").value;
       const rate = SERVICE_RATES[service] || 300;
-      const acres = Math.max(0, parseFloat(document.getElementById("acres").value) || 0);
+      const rawAcres = parseFloat(document.getElementById("acres").value);
+      const acres = isNaN(rawAcres) ? 0 : Math.max(0, rawAcres);
       const total = Math.round(rate * acres);
       document.getElementById("totalDisplay").textContent = "₹" + total.toLocaleString("en-IN");
       return total;
@@ -1500,26 +1649,48 @@
       };
     }
 
+    function resetBookingForm() {
+      const { min } = getBookingWindow();
+      document.getElementById("bookingForm").reset();
+      document.getElementById("bookingDate").value = min;
+      document.getElementById("acres").value = "0.5";
+      document.getElementById("agentName").value = "";
+      currentGpsLatLng = "";
+      currentMapsLink = "";
+      lastWhatsAppUrl = "";
+      document.getElementById("gpsStatus").textContent = I18N[currentLang].gpsHint;
+      selectService("Liquid Spray");
+      document.getElementById("bookingSuccessCard").classList.remove("show");
+      document.getElementById("bookingForm").style.display = "block";
+    }
+
     async function submitBooking(e) {
       e.preventDefault();
       const btn = document.getElementById("submitBtn");
       btn.disabled = true;
 
       const serviceType = document.getElementById("serviceType").value;
-      const acres = parseFloat(document.getElementById("acres").value) || 1;
+      const acres = parseFloat(document.getElementById("acres").value);
+      if (isNaN(acres) || acres < 0.5) {
+        showToast(currentLang === "te" ? "కనీసం 0.5 ఎకరం నమోదు చేయండి." : "Please enter at least 0.5 acre.");
+        btn.disabled = false;
+        return;
+      }
+
       const totalPrice = updateTotal();
       const bookingDate = document.getElementById("bookingDate").value;
       const crop = document.getElementById("crop").value;
       const farmerName = document.getElementById("farmerName").value.trim();
       const phone = document.getElementById("phone").value.trim();
       const village = document.getElementById("village").value.trim();
+      const agentName = document.getElementById("agentName").value.trim();
 
       const { min, max } = getBookingWindow();
       if (!bookingDate || bookingDate < min || bookingDate > max) {
         showToast(
           currentLang === "te"
             ? `దయచేసి ${min} నుండి ${max} మధ్య తేదీని ఎంచుకోండి.`
-            : `Please select a date between ${min} and ${max}.`
+            : `Please select a date between ${min} and ${max} (1-day prior up to 10 days).`
         );
         btn.disabled = false;
         return;
@@ -1530,6 +1701,7 @@
         farmerName,
         phone,
         village,
+        agentName,
         crop,
         serviceType,
         acres,
@@ -1537,7 +1709,8 @@
         bookingDate,
         gps: currentGpsLatLng,
         gpsLatLng: currentGpsLatLng,
-        mapsLink: currentMapsLink
+        mapsLink: currentMapsLink,
+        status: "Pending"
       };
 
       await postToSheet(payload);
@@ -1552,11 +1725,21 @@
         `Farmer: ${farmerName}\n` +
         `Phone: ${phone}\n` +
         `Village: ${village}` +
+        (agentName ? `\nAgent: ${agentName}` : "") +
         (currentMapsLink ? `\nGPS Pin: ${currentMapsLink}` : "");
 
-      const waUrl = `https://wa.me/${DISPATCH_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      window.open(waUrl, "_blank", "noopener");
-      showToast("Booking sent to Google Sheet & WhatsApp!");
+      lastWhatsAppUrl = `https://wa.me/${DISPATCH_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(lastWhatsAppUrl, "_blank", "noopener");
+
+      document.getElementById("bookingSummaryPill").innerHTML =
+        `<strong>${serviceType}</strong> · ${acres} acre(s) · <strong>₹${totalPrice.toLocaleString("en-IN")}</strong><br>` +
+        `Date: <strong>${bookingDate}</strong> · ${farmerName} (${village})` +
+        (agentName ? ` · Agent: ${agentName}` : "");
+      document.getElementById("reopenWaBtn").href = lastWhatsAppUrl;
+      document.getElementById("bookingForm").style.display = "none";
+      document.getElementById("bookingSuccessCard").classList.add("show");
+
+      showToast(currentLang === "te" ? "సర్వీస్ బుక్ అయింది!" : "Service booked! Confirmation opened in WhatsApp.");
       btn.disabled = false;
     }
 
@@ -1600,16 +1783,9 @@
       document.getElementById("profName").value = saved.name || "";
       document.getElementById("profPhone").value = saved.phone || "";
       document.getElementById("profVillage").value = saved.village || "";
-      document.getElementById("profAcres").value = saved.acres || 2;
+      document.getElementById("profAcres").value = saved.acres || 0.5;
       document.getElementById("profLang").value = saved.lang || "en";
 
-      document.getElementById("farmerName").value = saved.name || "";
-      document.getElementById("phone").value = saved.phone || "";
-      document.getElementById("village").value = saved.village || "";
-      if (saved.acres) {
-        document.getElementById("acres").value = saved.acres;
-        updateTotal();
-      }
       if (saved.lang) {
         applyLanguage(saved.lang);
       }
@@ -1622,7 +1798,7 @@
         phone: document.getElementById("loginPhone").value.trim(),
         village: document.getElementById("loginVillage").value.trim(),
         role: document.getElementById("loginRole").value,
-        acres: 2,
+        acres: 0.5,
         lang: currentLang
       };
       writeStorage(PROFILE_KEY, profile);
@@ -1646,7 +1822,7 @@
         name: document.getElementById("profName").value.trim(),
         phone: document.getElementById("profPhone").value.trim(),
         village: document.getElementById("profVillage").value.trim(),
-        acres: parseFloat(document.getElementById("profAcres").value) || 2,
+        acres: Math.max(0.5, parseFloat(document.getElementById("profAcres").value) || 0.5),
         lang: document.getElementById("profLang").value
       };
       writeStorage(PROFILE_KEY, updated);
@@ -1722,10 +1898,11 @@
 
       document.getElementById("serviceType").addEventListener("change", e => selectService(e.target.value));
       document.getElementById("acres").addEventListener("input", updateTotal);
-      document.getElementById("acresMinus").addEventListener("click", () => adjustAcres(-1));
-      document.getElementById("acresPlus").addEventListener("click", () => adjustAcres(1));
+      document.getElementById("acresMinus").addEventListener("click", () => adjustAcres(-0.5));
+      document.getElementById("acresPlus").addEventListener("click", () => adjustAcres(0.5));
       document.getElementById("gpsBtn").addEventListener("click", captureGPS);
       document.getElementById("bookingForm").addEventListener("submit", submitBooking);
+      document.getElementById("newBookingBtn").addEventListener("click", resetBookingForm);
       document.getElementById("callbackForm").addEventListener("submit", sendCallback);
       document.getElementById("loginForm").addEventListener("submit", signInProfile);
       document.getElementById("profileSettingsForm").addEventListener("submit", saveProfileSettings);
