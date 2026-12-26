@@ -617,6 +617,24 @@
     }
     .gps-status a { color: var(--leaf); font-weight: 600; }
 
+    /* Status Note (Feedback & Complaints) */
+    .status-note {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #f2fbf3;
+      border: 1.5px solid var(--leaf);
+      color: var(--forest-dark);
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .status-note.show {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
     /* Booking Success Confirmation Card */
     .booking-success-card {
       display: none;
@@ -1136,6 +1154,74 @@
           </details>
         </div>
       </div>
+
+      <div class="grid-2">
+        <!-- Feedback Section -->
+        <div class="card">
+          <h2 class="section-title" data-i18n="feedbackTitle">Feedback</h2>
+          <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;" data-i18n="feedbackDesc">Share your experience with our drone spraying quality, pricing, or scheduling.</p>
+          <form id="feedbackForm">
+            <div class="form-group" style="margin-bottom:12px;">
+              <label for="fbName" data-i18n="lblName">Farmer Name</label>
+              <input type="text" id="fbName" required />
+            </div>
+            <div class="form-group" style="margin-bottom:12px;">
+              <label for="fbPhone" data-i18n="lblPhone">Mobile Number</label>
+              <input type="tel" id="fbPhone" pattern="[0-9]{10}" required />
+            </div>
+            <div class="form-group" style="margin-bottom:12px;">
+              <label for="fbRating" data-i18n="lblRating">Rating</label>
+              <select id="fbRating">
+                <option value="5 - Excellent">5 ★ — Excellent</option>
+                <option value="4 - Good">4 ★ — Good</option>
+                <option value="3 - Average">3 ★ — Average</option>
+                <option value="2 - Needs Improvement">2 ★ — Needs Improvement</option>
+                <option value="1 - Poor">1 ★ — Poor</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:12px;">
+              <label for="fbMsg" data-i18n="lblFeedback">Your Feedback</label>
+              <textarea id="fbMsg" rows="3" placeholder="Write your feedback..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-green btn-full" data-i18n="btnSubmitFeedback">Submit Feedback</button>
+          </form>
+          <div id="feedbackStatus" class="status-note" role="status" aria-live="polite"></div>
+        </div>
+
+        <!-- Complaints Section -->
+        <div class="card">
+          <h2 class="section-title" data-i18n="complaintsTitle">Complaints (Agent, Operator & Helper)</h2>
+          <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;" data-i18n="complaintsDesc">Report any issue related to the field agent, drone operator, or helper.</p>
+          <form id="complaintForm">
+            <div class="form-group" style="margin-bottom:12px;">
+              <label for="cmpRole" data-i18n="lblComplaintRole">Complaint Against</label>
+              <select id="cmpRole" required>
+                <option value="Agent">Agent</option>
+                <option value="Operator">Operator</option>
+                <option value="Helper">Helper</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:12px;">
+              <label for="cmpName" data-i18n="lblName">Farmer Name</label>
+              <input type="text" id="cmpName" required />
+            </div>
+            <div class="form-group" style="margin-bottom:12px;">
+              <label for="cmpPhone" data-i18n="lblPhone">Mobile Number</label>
+              <input type="tel" id="cmpPhone" pattern="[0-9]{10}" required />
+            </div>
+            <div class="form-group" style="margin-bottom:12px;">
+              <label for="cmpStaffName"><span data-i18n="lblStaffName">Staff Name</span> <span class="optional-tag" data-i18n="lblOptional">(Optional)</span></label>
+              <input type="text" id="cmpStaffName" placeholder="Agent / Operator / Helper name" />
+            </div>
+            <div class="form-group" style="margin-bottom:12px;">
+              <label for="cmpMsg" data-i18n="lblComplaintDetails">Complaint Details</label>
+              <textarea id="cmpMsg" rows="3" placeholder="Describe the complaint clearly..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-danger btn-full" data-i18n="btnSubmitComplaint">Submit Complaint</button>
+          </form>
+          <div id="complaintStatus" class="status-note" role="status" aria-live="polite"></div>
+        </div>
+      </div>
     </section>
 
     <!-- TAB 4: PROFILE SETTINGS -->
@@ -1345,6 +1431,17 @@
         faq2A: "Pay directly after spraying via UPI (PhonePe / Google Pay) or cash.",
         faq3Q: "What if it is windy or raining?",
         faq3A: "For safety and spray accuracy, we reschedule free of charge during heavy wind or rain.",
+        feedbackTitle: "Feedback",
+        feedbackDesc: "Share your experience with our drone spraying quality, pricing, or scheduling.",
+        lblRating: "Rating",
+        lblFeedback: "Your Feedback",
+        btnSubmitFeedback: "Submit Feedback",
+        complaintsTitle: "Complaints (Agent, Operator & Helper)",
+        complaintsDesc: "Report any issue related to the field agent, drone operator, or helper.",
+        lblComplaintRole: "Complaint Against",
+        lblStaffName: "Staff Name",
+        lblComplaintDetails: "Complaint Details",
+        btnSubmitComplaint: "Submit Complaint",
         signInTitle: "Sign In / Save Farmer Profile",
         signInDesc: "Save your name, phone, and default village on this device for quick reference in Profile Settings.",
         lblFullName: "Full Name",
@@ -1456,6 +1553,17 @@
         faq2A: "స్ప్రేయింగ్ పూర్తయిన తర్వాత UPI (PhonePe / Google Pay) లేదా నగదు ద్వారా చెల్లించవచ్చు.",
         faq3Q: "గాలి లేదా వర్షం వస్తే ఏమి జరుగుతుంది?",
         faq3A: "భద్రత మరియు ఖచ్చితత్వం కోసం ఉచితంగా మరో సమయానికి రీషెడ్యూల్ చేస్తాము.",
+        feedbackTitle: "అభిప్రాయం (Feedback)",
+        feedbackDesc: "మా డ్రోన్ స్ప్రేయింగ్ నాణ్యత, ధరలు లేదా షెడ్యూలింగ్ గురించి మీ అభిప్రాయాన్ని పంచుకోండి.",
+        lblRating: "రేటింగ్",
+        lblFeedback: "మీ అభిప్రాయం",
+        btnSubmitFeedback: "అభిప్రాయం పంపండి",
+        complaintsTitle: "ఫిర్యాదులు (ఏజెంట్, ఆపరేటర్ & హెల్పర్)",
+        complaintsDesc: "ఫీల్డ్ ఏజెంట్, డ్రోన్ ఆపరేటర్ లేదా హెల్పర్‌కు సంబంధించిన సమస్యను తెలియజేయండి.",
+        lblComplaintRole: "ఎవరిపై ఫిర్యాదు",
+        lblStaffName: "సిబ్బంది పేరు",
+        lblComplaintDetails: "ఫిర్యాదు వివరాలు",
+        btnSubmitComplaint: "ఫిర్యాదు పంపండి",
         signInTitle: "సైన్ ఇన్ / రైతు ప్రొఫైల్",
         signInDesc: "ప్రొఫైల్ సెట్టింగ్స్‌లో త్వరగా చూడటానికి మీ పేరు, ఫోన్ మరియు గ్రామం సేవ్ చేయండి.",
         lblFullName: "పూర్తి పేరు",
@@ -1763,6 +1871,57 @@
       showToast("Opening WhatsApp...");
     }
 
+    async function submitFeedback(e) {
+      e.preventDefault();
+      const name = document.getElementById("fbName").value.trim();
+      const phone = document.getElementById("fbPhone").value.trim();
+      const rating = document.getElementById("fbRating").value;
+      const msg = document.getElementById("fbMsg").value.trim();
+
+      await postToSheet({
+        recordType: "activity",
+        action: "Feedback",
+        details: `${rating} — ${msg}`,
+        farmerName: name,
+        phone,
+        village: ""
+      });
+
+      const note = document.getElementById("feedbackStatus");
+      note.textContent = currentLang === "te"
+        ? "స్థితి: మీ అభిప్రాయం నమోదు చేయబడింది మరియు మేము తప్పకుండా పరిశీలిస్తాము."
+        : "Status: Your feedback has been recorded and we will consider it.";
+      note.classList.add("show");
+      document.getElementById("feedbackForm").reset();
+      showToast(currentLang === "te" ? "అభిప్రాయం నమోదైంది" : "Feedback recorded");
+    }
+
+    async function submitComplaint(e) {
+      e.preventDefault();
+      const role = document.getElementById("cmpRole").value;
+      const name = document.getElementById("cmpName").value.trim();
+      const phone = document.getElementById("cmpPhone").value.trim();
+      const staffName = document.getElementById("cmpStaffName").value.trim();
+      const msg = document.getElementById("cmpMsg").value.trim();
+
+      await postToSheet({
+        recordType: "activity",
+        action: `Complaint (${role})`,
+        details: `${staffName ? "Staff: " + staffName + " | " : ""}${msg}`,
+        farmerName: name,
+        phone,
+        village: ""
+      });
+
+      const note = document.getElementById("complaintStatus");
+      note.textContent = currentLang === "te"
+        ? `స్థితి: ${role} పై మీ ఫిర్యాదు నమోదు చేయబడింది మరియు మేము తప్పకుండా పరిశీలిస్తాము.`
+        : `Status: Your complaint against the ${role} has been recorded and we will consider it.`;
+      note.classList.add("show");
+      document.getElementById("complaintForm").reset();
+      showToast(currentLang === "te" ? "ఫిర్యాదు నమోదైంది" : "Complaint recorded");
+    }
+
     function loadProfile() {
       const saved = readStorage(PROFILE_KEY);
       const outView = document.getElementById("signedOutView");
@@ -1904,6 +2063,8 @@
       document.getElementById("bookingForm").addEventListener("submit", submitBooking);
       document.getElementById("newBookingBtn").addEventListener("click", resetBookingForm);
       document.getElementById("callbackForm").addEventListener("submit", sendCallback);
+      document.getElementById("feedbackForm").addEventListener("submit", submitFeedback);
+      document.getElementById("complaintForm").addEventListener("submit", submitComplaint);
       document.getElementById("loginForm").addEventListener("submit", signInProfile);
       document.getElementById("profileSettingsForm").addEventListener("submit", saveProfileSettings);
       document.getElementById("signOutBtn").addEventListener("click", signOutProfile);
