@@ -1175,7 +1175,7 @@
       }
     };
 
-    let currentLang = "en", currentGpsLatLng = "", currentMapsLink = "", lastWhatsAppUrl = "", currentCropIndex = 0, cropGlideRaf = null;
+    let currentLang = "en", currentGpsLatLng = "", currentMapsLink = "", lastWhatsAppUrl = "", currentCropIndex = 0, cropRealCount = 0, cropGlideRaf = null;
 
     const readStorage = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (_) { return null; } };
     const writeStorage = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
@@ -1363,7 +1363,7 @@
       const role = document.getElementById("cmpRole").value, name = document.getElementById("cmpName").value.trim(), phone = document.getElementById("cmpPhone").value.trim(), staffName = document.getElementById("cmpStaffName").value.trim(), msg = document.getElementById("cmpMsg").value.trim();
       await postToSheet({ recordType: "complaint", targetRole: role, staffName, farmerName: name, phone, details: msg });
       const note = document.getElementById("complaintStatus");
-      note.textContent = currentLang === "te" ? `స్థితి: ${role} పై మీ ఫిర్యాదు నమోదు చేయబడింది మరియు మేము తప్పకుండా పరిశీలిస్తాము.` : `Status: Your complaint against the ${role} has been recorded and we will consider it.`;
+      note.textContent = currentLang === "te" ? `స్థితి: ${role} పై మీ ఫిర్యాదు నమోదు చేయబడింది మరియు మేము తప్పకుండా పరిశీలిస్తాము.` : `Status: Your complaint against the ${role} has been recorded and we will consider it.";
       note.classList.add("show"); document.getElementById("complaintForm").reset();
       showToast(currentLang === "te" ? "ఫిర్యాదు నమోదైంది" : "Complaint recorded");
     }
@@ -1418,50 +1418,132 @@
       removeStorage(PROFILE_KEY); loadProfile(); showToast("Saved profile cleared.");
     }
 
-    function glideTrackTo(track, targetLeft, duration = CROP_GLIDE_MS) {
+    function updateCropDots() {
+      const displayIndex = cropRealCount ? ((currentCropIndex % cropRealCount) + cropRealCount) % cropRealCount : 0;
+      document.querySelectorAll("#cropDots .crop-dot").forEach((dot, i) => dot.classList.toggle("active", i === displayIndex));
+      document.querySelectorAll("[data-crop-slide]").forEach(pill => pill.classList.toggle("active", Number(pill.dataset.cropSlide) === displayIndex));
+    }
+
+    function snapCropTrack(track, domIndex) {
+      if (cropGlideRaf) cancelAnimationFrame(cropGlideRaf);
+      track.classList.add("is-gliding");
+      track.style.scrollSnapType = "none";
+      track.scrollLeft = domIndex * track.clientWidth;
+      void track.offsetWidth;
+      track.style.scrollSnapType = "";
+      track.classList.remove("is-gliding");
+    }
+
+    function glideTrackTo(track, targetLeft, duration = CROP_GLIDE_MS, onDone) {
       if (cropGlideRaf) cancelAnimationFrame(cropGlideRaf);
       const startLeft = track.scrollLeft, distance = targetLeft - startLeft;
-      if (Math.abs(distance) < 2) { track.scrollLeft = targetLeft; return; }
-      const startTime = performance.now(); track.classList.add("is-gliding");
+      if (Math.abs(distance) < 2) {
+        track.scrollLeft = targetLeft;
+        if (onDone) onDone();
+        return;
+      }
+      const startTime = performance.now();
+      track.classList.add("is-gliding");
+      track.style.scrollSnapType = "none";
       const step = now => {
         const t = Math.min(1, (now - startTime) / duration);
         const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
         track.scrollLeft = startLeft + distance * eased;
-        if (t < 1) cropGlideRaf = requestAnimationFrame(step); else { track.classList.remove("is-gliding"); cropGlideRaf = null; }
+        if (t < 1) {
+          cropGlideRaf = requestAnimationFrame(step);
+        } else {
+          track.style.scrollSnapType = "";
+          track.classList.remove("is-gliding");
+          cropGlideRaf = null;
+          if (onDone) onDone();
+        }
       };
       cropGlideRaf = requestAnimationFrame(step);
     }
 
-    function goToCropSlide(index, options = {}) {
+    function goToCropSlide(realIndex, options = {}) {
       const track = document.getElementById("cropTrack");
-      if (!track) return;
-      const total = track.children.length;
-      currentCropIndex = ((index % total) + total) % total;
-      const targetLeft = currentCropIndex * track.clientWidth;
-      if (options.instant) { if (cropGlideRaf) cancelAnimationFrame(cropGlideRaf); track.classList.add("is-gliding"); track.scrollLeft = targetLeft; track.classList.remove("is-gliding"); }
-      else glideTrackTo(track, targetLeft);
-      updateCropDots();
-    }
+      if (!track || !cropRealCount) return;
 
-    function updateCropDots() {
-      document.querySelectorAll("#cropDots .crop-dot").forEach((dot, i) => dot.classList.toggle("active", i === currentCropIndex));
-      document.querySelectorAll("[data-crop-slide]").forEach(pill => pill.classList.toggle("active", Number(pill.dataset.cropSlide) === currentCropIndex));
+      let targetDomIndex = realIndex + 1;
+      let snapAfterDomIndex = null;
+
+      if (realIndex >= cropRealCount) {
+        targetDomIndex = cropRealCount + 1;
+        snapAfterDomIndex = 1;
+        currentCropIndex = 0;
+      } else if (realIndex < 0) {
+        targetDomIndex = 0;
+        snapAfterDomIndex = cropRealCount;
+        currentCropIndex = cropRealCount - 1;
+      } else {
+        currentCropIndex = realIndex;
+      }
+
+      const targetLeft = targetDomIndex * track.clientWidth;
+      if (options.instant) {
+        snapCropTrack(track, snapAfterDomIndex !== null ? snapAfterDomIndex : targetDomIndex);
+      } else {
+        glideTrackTo(track, targetLeft, CROP_GLIDE_MS, () => {
+          if (snapAfterDomIndex !== null) snapCropTrack(track, snapAfterDomIndex);
+        });
+      }
+      updateCropDots();
     }
 
     function initCropCarousel() {
       const carousel = document.getElementById("cropCarousel"), track = document.getElementById("cropTrack"), dotsWrap = document.getElementById("cropDots");
       if (!carousel || !track || !dotsWrap) return;
+
+      const realSlides = Array.from(track.children);
+      cropRealCount = realSlides.length;
+      if (cropRealCount < 2) return;
+
+      const firstClone = realSlides[0].cloneNode(true);
+      const lastClone = realSlides[cropRealCount - 1].cloneNode(true);
+      firstClone.setAttribute("aria-hidden", "true");
+      lastClone.setAttribute("aria-hidden", "true");
+      track.insertBefore(lastClone, realSlides[0]);
+      track.appendChild(firstClone);
+
       dotsWrap.innerHTML = "";
-      Array.from(track.children).forEach((_, i) => {
+      for (let i = 0; i < cropRealCount; i++) {
         const dot = document.createElement("button"); dot.type = "button"; dot.className = "crop-dot" + (i === 0 ? " active" : ""); dot.setAttribute("aria-label", `Crop ${i + 1}`);
         dot.addEventListener("click", () => goToCropSlide(i)); dotsWrap.appendChild(dot);
-      });
+      }
       document.getElementById("cropPrevBtn").addEventListener("click", () => goToCropSlide(currentCropIndex - 1));
       document.getElementById("cropNextBtn").addEventListener("click", () => goToCropSlide(currentCropIndex + 1));
       document.querySelectorAll("[data-crop-slide]").forEach(pill => pill.addEventListener("click", () => goToCropSlide(Number(pill.dataset.cropSlide))));
-      track.addEventListener("touchstart", () => { if (cropGlideRaf) cancelAnimationFrame(cropGlideRaf); track.classList.remove("is-gliding"); }, { passive: true });
+
+      currentCropIndex = 0;
+      snapCropTrack(track, 1);
+
+      track.addEventListener("touchstart", () => {
+        if (cropGlideRaf) cancelAnimationFrame(cropGlideRaf);
+        track.style.scrollSnapType = "";
+        track.classList.remove("is-gliding");
+      }, { passive: true });
+
       let scrollTimer;
-      track.addEventListener("scroll", () => { if (cropGlideRaf) return; clearTimeout(scrollTimer); scrollTimer = setTimeout(() => { if (!track.clientWidth) return; currentCropIndex = Math.round(track.scrollLeft / track.clientWidth); updateCropDots(); }, 90); });
+      track.addEventListener("scroll", () => {
+        if (cropGlideRaf) return;
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+          if (!track.clientWidth) return;
+          const domIdx = Math.round(track.scrollLeft / track.clientWidth);
+          if (domIdx === 0) {
+            currentCropIndex = cropRealCount - 1;
+            snapCropTrack(track, cropRealCount);
+          } else if (domIdx === cropRealCount + 1) {
+            currentCropIndex = 0;
+            snapCropTrack(track, 1);
+          } else {
+            currentCropIndex = domIdx - 1;
+          }
+          updateCropDots();
+        }, 90);
+      });
+
       window.addEventListener("resize", () => goToCropSlide(currentCropIndex, { instant: true }));
       updateCropDots();
     }
