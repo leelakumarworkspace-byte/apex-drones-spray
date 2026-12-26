@@ -452,6 +452,103 @@
       padding: 6px 14px;
       border-radius: 999px;
       border: 1px solid #c6dfc9;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    /* Crops Swipe Carousel */
+    .crop-carousel {
+      position: relative;
+      margin-top: 14px;
+    }
+    .crop-track {
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #f4f7f4;
+    }
+    .crop-track::-webkit-scrollbar { display: none; }
+    .crop-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      scroll-snap-align: start;
+      position: relative;
+      aspect-ratio: 16 / 9;
+      max-height: 440px;
+      overflow: hidden;
+    }
+    .crop-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .crop-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 28px 20px 18px;
+      background: linear-gradient(180deg, rgba(15, 34, 20, 0) 0%, rgba(15, 34, 20, 0.88) 100%);
+      color: #fff;
+    }
+    .crop-caption h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--yellow);
+      margin-bottom: 4px;
+    }
+    .crop-caption p {
+      font-size: 0.92rem;
+      color: #ecfdf5;
+      max-width: 680px;
+    }
+    .crop-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .crop-nav-btns {
+      display: flex;
+      gap: 8px;
+    }
+    .crop-nav-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--leaf);
+      background: #fff;
+      color: var(--forest);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .crop-nav-btn:hover { background: #f0f9f1; }
+    .crop-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .crop-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: none;
+      background: #c7d6ca;
+      cursor: pointer;
+      padding: 0;
+      transition: width 0.2s, background 0.2s;
+    }
+    .crop-dot.active {
+      width: 24px;
+      background: var(--forest);
     }
 
     /* Booking Service Cards */
@@ -1014,15 +1111,67 @@
         </div>
       </div>
 
+      <!-- Crops We Cover Swipe Carousel -->
       <div class="card" style="margin-bottom:26px;">
         <h2 class="section-title" data-i18n="cropsTitle">Crops We Cover</h2>
-        <div class="crops-list">
-          <span class="crop-pill" data-i18n="cropMirchi">Mirchi (Chilli)</span>
-          <span class="crop-pill" data-i18n="cropCotton">Cotton</span>
-          <span class="crop-pill" data-i18n="cropPaddy">Paddy (Rice)</span>
-          <span class="crop-pill" data-i18n="cropCorn">Corn (Maize)</span>
-          <span class="crop-pill" data-i18n="cropSugarcane">Sugarcane</span>
-          <span class="crop-pill" data-i18n="cropPulses">Pulses & Vegetables</span>
+        <div class="crops-list" style="margin-bottom:12px;">
+          <button type="button" class="crop-pill" data-crop-slide="0" data-i18n="cropMirchi">Mirchi (Chilli)</button>
+          <button type="button" class="crop-pill" data-crop-slide="1" data-i18n="cropCotton">Cotton</button>
+          <button type="button" class="crop-pill" data-crop-slide="2" data-i18n="cropCorn">Corn (Maize)</button>
+          <button type="button" class="crop-pill" data-crop-slide="3" data-i18n="cropSugarcane">Sugarcane</button>
+          <button type="button" class="crop-pill" data-crop-slide="4" data-i18n="cropPulses">Pulses & Vegetables</button>
+        </div>
+
+        <div class="crop-carousel" aria-label="Crops we cover gallery">
+          <div id="cropTrack" class="crop-track">
+            <div class="crop-slide">
+              <img src="image_5794fb.jpg" alt="Mirchi (Chilli) Farm Drone Spraying" loading="lazy" />
+              <div class="crop-caption">
+                <h3 data-i18n="cropMirchi">Mirchi (Chilli)</h3>
+                <p data-i18n="cropMirchiDesc">Targeted micro-droplet spraying for thrips, mites, and leaf curl control without damaging standing plants.</p>
+              </div>
+            </div>
+
+            <div class="crop-slide">
+              <img src="image_5794e0.jpg" alt="Cotton Field Drone Spraying" loading="lazy" />
+              <div class="crop-caption">
+                <h3 data-i18n="cropCotton">Cotton</h3>
+                <p data-i18n="cropCottonDesc">Uniform canopy coverage across boll and flowering stages with fast turnaround across large plots.</p>
+              </div>
+            </div>
+
+            <div class="crop-slide">
+              <img src="image_5794db.jpg" alt="Corn (Maize) Field Drone Spraying" loading="lazy" />
+              <div class="crop-caption">
+                <h3 data-i18n="cropCorn">Corn (Maize)</h3>
+                <p data-i18n="cropCornDesc">Aerial nutrient and pesticide application above tall stalks with zero trampling loss.</p>
+              </div>
+            </div>
+
+            <div class="crop-slide">
+              <img src="image_5794c1.jpg" alt="Sugarcane Plantation Drone Spraying" loading="lazy" />
+              <div class="crop-caption">
+                <h3 data-i18n="cropSugarcane">Sugarcane</h3>
+                <p data-i18n="cropSugarcaneDesc">Deep row-to-row mist penetration in dense cane blocks where tractors and workers cannot enter.</p>
+              </div>
+            </div>
+
+            <div class="crop-slide">
+              <img src="image_5794bc.jpg" alt="Pulses and Vegetables Drone Spraying" loading="lazy" />
+              <div class="crop-caption">
+                <h3 data-i18n="cropPulses">Pulses & Vegetables</h3>
+                <p data-i18n="cropPulsesDesc">Gentle, low-drift spraying for trellised beans, leafy greens, and mixed vegetable beds.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="crop-controls">
+            <div class="crop-nav-btns">
+              <button type="button" id="cropPrevBtn" class="crop-nav-btn">← Prev</button>
+              <button type="button" id="cropNextBtn" class="crop-nav-btn">Next →</button>
+            </div>
+            <div id="cropDots" class="crop-dots" role="tablist" aria-label="Crop slide indicators"></div>
+          </div>
         </div>
       </div>
 
@@ -1433,7 +1582,7 @@
 
   <script>
     const DISPATCH_WHATSAPP_NUMBER = "919063485377";
-    APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw2OM-9MTsm3WLzlgLGuHgadWZR4uHuLtgYIxNVQuDmd-1cRWrkQMdLneMeHIEnEJ0t/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw2OM-9MTsm3WLzlgLGuHgadWZR4uHuLtgYIxNVQuDmd-1cRWrkQMdLneMeHIEnEJ0t/exec";
     const PROFILE_KEY = "apex_drones_profile";
     const LAST_BOOKING_KEY = "apex_drones_last_booking";
     const VALID_TABS = ["company", "services", "contact", "profile"];
@@ -1491,10 +1640,14 @@
         cropsTitle: "Crops We Cover",
         cropMirchi: "Mirchi (Chilli)",
         cropCotton: "Cotton",
-        cropPaddy: "Paddy (Rice)",
         cropCorn: "Corn (Maize)",
         cropSugarcane: "Sugarcane",
         cropPulses: "Pulses & Vegetables",
+        cropMirchiDesc: "Targeted micro-droplet spraying for thrips, mites, and leaf curl control without damaging standing plants.",
+        cropCottonDesc: "Uniform canopy coverage across boll and flowering stages with fast turnaround across large plots.",
+        cropCornDesc: "Aerial nutrient and pesticide application above tall stalks with zero trampling loss.",
+        cropSugarcaneDesc: "Deep row-to-row mist penetration in dense cane blocks where tractors and workers cannot enter.",
+        cropPulsesDesc: "Gentle, low-drift spraying for trellised beans, leafy greens, and mixed vegetable beds.",
         servicesHeading: "Choose a Drone Service",
         perAcre: "/ acre",
         srvLiquid: "Liquid Chemical Spraying",
@@ -1618,10 +1771,14 @@
         cropsTitle: "మేము కవర్ చేసే పంటలు",
         cropMirchi: "మిర్చి",
         cropCotton: "పత్తి",
-        cropPaddy: "వరి",
         cropCorn: "మొక్కజొన్న",
         cropSugarcane: "చెరుకు",
         cropPulses: "పప్పుధాన్యాలు & కూరగాయలు",
+        cropMirchiDesc: "మిర్చి మొక్కలు దెబ్బతినకుండా ముడత, తామర పురుగుల నియంత్రణకు ఖచ్చితమైన డ్రోన్ స్ప్రే.",
+        cropCottonDesc: "పత్తి పూత మరియు కాయ దశల్లో సమానమైన పిచికారీతో వేగవంతమైన సేవ.",
+        cropCornDesc: "ఎత్తైన మొక్కజొన్న పైరుపై పంట నష్టం లేకుండా పోషకాలు మరియు మందుల పిచికారీ.",
+        cropSugarcaneDesc: "ట్రాక్టర్లు వెళ్ళలేని దట్టమైన చెరుకు తోటల్లో కూడా లోతైన పిచికారీ.",
+        cropPulsesDesc: "పప్పుధాన్యాలు, తీగ జాతి కూరగాయలు మరియు ఆకుకూరలకు సురక్షితమైన స్ప్రేయింగ్.",
         servicesHeading: "డ్రోన్ సేవను ఎంచుకోండి",
         perAcre: "/ ఎకరాకు",
         srvLiquid: "లిక్విడ్ కెమికల్ స్ప్రేయింగ్",
@@ -1705,6 +1862,7 @@
     let currentGpsLatLng = "";
     let currentMapsLink = "";
     let lastWhatsAppUrl = "";
+    let currentCropIndex = 0;
 
     function readStorage(key) {
       try {
@@ -2164,14 +2322,63 @@
       showToast("Saved profile cleared.");
     }
 
+    function goToCropSlide(index) {
+      const track = document.getElementById("cropTrack");
+      if (!track) return;
+      const total = track.children.length;
+      currentCropIndex = ((index % total) + total) % total;
+      track.scrollTo({ left: currentCropIndex * track.clientWidth, behavior: "smooth" });
+      updateCropDots();
+    }
+
+    function updateCropDots() {
+      document.querySelectorAll("#cropDots .crop-dot").forEach((dot, i) => {
+        dot.classList.toggle("active", i === currentCropIndex);
+      });
+      document.querySelectorAll("[data-crop-slide]").forEach(pill => {
+        const active = Number(pill.dataset.cropSlide) === currentCropIndex;
+        pill.style.background = active ? "var(--forest)" : "#eef5ef";
+        pill.style.color = active ? "#fff" : "var(--forest)";
+      });
+    }
+
+    function initCropCarousel() {
+      const track = document.getElementById("cropTrack");
+      const dotsWrap = document.getElementById("cropDots");
+      if (!track || !dotsWrap) return;
+
+      dotsWrap.innerHTML = "";
+      Array.from(track.children).forEach((_, i) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "crop-dot" + (i === 0 ? " active" : "");
+        dot.setAttribute("aria-label", `Crop ${i + 1}`);
+        dot.addEventListener("click", () => goToCropSlide(i));
+        dotsWrap.appendChild(dot);
+      });
+
+      document.getElementById("cropPrevBtn").addEventListener("click", () => goToCropSlide(currentCropIndex - 1));
+      document.getElementById("cropNextBtn").addEventListener("click", () => goToCropSlide(currentCropIndex + 1));
+
+      document.querySelectorAll("[data-crop-slide]").forEach(pill => {
+        pill.addEventListener("click", () => goToCropSlide(Number(pill.dataset.cropSlide)));
+      });
+
+      let scrollTimer;
+      track.addEventListener("scroll", () => {
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+          if (!track.clientWidth) return;
+          currentCropIndex = Math.round(track.scrollLeft / track.clientWidth);
+          updateCropDots();
+        }, 80);
+      });
+
+      updateCropDots();
+    }
+
     function bindEvents() {
       document.addEventListener("click", e => {
-        const trackEl = e.target.closest("[data-track-click]");
-        if (trackEl) {
-          const [action, details] = trackEl.getAttribute("data-track-click").split("|");
-          logActivity(action || "Click", details || "");
-        }
-
         const roleBtn = e.target.closest(".role-pill-btn[data-role]");
         if (roleBtn) {
           if (roleBtn.closest("#loginRolePills")) {
@@ -2251,6 +2458,7 @@
       document.getElementById("waDirectLink").href = waUrl;
       document.getElementById("profileWaLink").href = waUrl;
       bindEvents();
+      initCropCarousel();
       updateTotal();
       loadProfile();
 
