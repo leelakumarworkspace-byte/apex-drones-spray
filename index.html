@@ -12,7 +12,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Open Graph / Social -->
   <meta property="og:title" content="Apex Drones Spray | Agricultural Drone Spraying Service" />
@@ -93,7 +93,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", "Segoe UI", Roboto, "Noto Sans Telugu", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", "Segoe UI", Roboto, "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif;
       background:
         radial-gradient(900px 420px at 85% -6%, rgba(234, 179, 8, 0.11), transparent 60%),
         radial-gradient(760px 380px at 10% 0%, rgba(46, 125, 50, 0.10), transparent 58%),
@@ -158,11 +158,11 @@
       opacity: 0.92;
     }
 
-    /* Apple-style Smooth Sliding Language Switch */
+    /* Apple-style 3-Way Smooth Sliding Language Switch */
     .lang-toggle {
       position: relative;
       display: inline-grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       align-items: center;
       background: rgba(255, 255, 255, 0.14);
       border: 0.5px solid rgba(255, 255, 255, 0.25);
@@ -177,7 +177,7 @@
       position: absolute;
       top: 3px;
       left: 3px;
-      width: calc(50% - 3px);
+      width: calc((100% - 6px) / 3);
       height: calc(100% - 6px);
       border-radius: 999px;
       background: linear-gradient(180deg, #f6c93a 0%, var(--yellow) 100%);
@@ -188,6 +188,7 @@
     }
     .lang-toggle.is-dragging .lang-thumb { transition: none; }
     .lang-toggle.is-te:not(.is-dragging) { --thumb-x: 100%; }
+    .lang-toggle.is-hi:not(.is-dragging) { --thumb-x: 200%; }
     .lang-toggle button {
       position: relative;
       z-index: 1;
@@ -195,8 +196,8 @@
       background: transparent;
       color: #ecfdf5;
       font-weight: 700;
-      font-size: 0.8rem;
-      padding: 6px 15px;
+      font-size: 0.78rem;
+      padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
       transition: color 0.28s var(--ease-apple), transform 0.18s var(--ease-apple);
@@ -586,6 +587,7 @@
         <span class="lang-thumb" aria-hidden="true"></span>
         <button type="button" id="langEn" class="active" data-lang="en">EN</button>
         <button type="button" id="langTe" data-lang="te">తెలుగు</button>
+        <button type="button" id="langHi" data-lang="hi">हिन्दी</button>
       </div>
     </div>
 
@@ -741,7 +743,7 @@
             <div class="form-group"><label for="acres" data-i18n="lblAcres">Total Acres</label><div class="acres-stepper"><button type="button" id="acresMinus" aria-label="Decrease acres">−</button><input type="number" id="acres" min="0.5" step="0.5" value="0.5" required /><button type="button" id="acresPlus" aria-label="Increase acres">+</button></div><small class="field-hint" data-i18n="acresHint">Starts from 0.5 acre (no upper limit).</small></div>
             <div class="form-group"><label for="bookingDate" data-i18n="lblDate">Preferred Date</label><input type="date" id="bookingDate" required /><small class="field-hint" data-i18n="dateHint">Accepts 1-day prior booking up to 10 days from today. No past dates.</small></div>
             <div class="form-group"><label for="crop" data-i18n="lblCrop">Crop Type</label><select id="crop"><option value="Mirchi (Chilli)">Mirchi (Chilli)</option><option value="Cotton">Cotton</option><option value="Paddy (Rice)">Paddy (Rice)</option><option value="Corn (Maize)">Corn (Maize)</option><option value="Sugarcane">Sugarcane</option><option value="Other">Other</option></select></div>
-            <div class="form-group"><label for="farmerName" data-i18n="lblName">Farmer Name</label><input type="text" id="farmerName" placeholder=" " required /></div>
+            <div class="form-group"><label for="farmerName" data-i18n="lblName">Farmer Name</label><input type="text" id="farmerName" placeholder="e.g. Ramesh Reddy" required /></div>
             <div class="form-group"><label for="phone" data-i18n="lblPhone">Mobile Number</label><input type="tel" id="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required /></div>
             <div class="form-group"><label for="village" data-i18n="lblVillage">Village / Mandal</label><input type="text" id="village" placeholder="e.g. Vemsoor Mandal, Khammam" required /></div>
             <div class="form-group"><label for="agentName"><span data-i18n="lblAgent">Agent Name</span> <span class="optional-tag" data-i18n="lblOptional">(Optional)</span></label><input type="text" id="agentName" placeholder="Enter agent name if referred" /></div>
@@ -775,7 +777,7 @@
         <div class="card">
           <h2 class="section-title" data-i18n="inquiryTitle">Quick Callback Request</h2>
           <form id="callbackForm">
-            <div class="form-group" style="margin-bottom:12px;"><label for="cbName" data-i18n="lblName">Farmer Name</label><input type="text" id="cbName" placeholder=" " required /></div>
+            <div class="form-group" style="margin-bottom:12px;"><label for="cbName" data-i18n="lblName">Farmer Name</label><input type="text" id="cbName" placeholder="e.g. Ramesh Reddy" required /></div>
             <div class="form-group" style="margin-bottom:12px;"><label for="cbPhone" data-i18n="lblPhone">Mobile Number</label><input type="tel" id="cbPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required /></div>
             <div class="form-group" style="margin-bottom:12px;"><label for="cbMsg" data-i18n="lblMsg">Message / Village</label><textarea id="cbMsg" rows="3" placeholder="Tell us your village, crop & acreage..."></textarea></div>
             <button type="submit" class="btn btn-green btn-full" data-i18n="btnCallback">Request Callback on WhatsApp</button>
@@ -796,7 +798,7 @@
           <h2 class="section-title" data-i18n="feedbackTitle">Feedback</h2>
           <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;" data-i18n="feedbackDesc">Share your experience with our drone spraying quality, pricing, or scheduling.</p>
           <form id="feedbackForm">
-            <div class="form-group" style="margin-bottom:12px;"><label for="fbName" data-i18n="lblName">Farmer Name</label><input type="text" id="fbName" placeholder=" " required /></div>
+            <div class="form-group" style="margin-bottom:12px;"><label for="fbName" data-i18n="lblName">Farmer Name</label><input type="text" id="fbName" placeholder="e.g. Ramesh Reddy" required /></div>
             <div class="form-group" style="margin-bottom:12px;"><label for="fbPhone" data-i18n="lblPhone">Mobile Number</label><input type="tel" id="fbPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required /></div>
             <div class="form-group" style="margin-bottom:12px;"><label for="fbRating" data-i18n="lblRating">Rating</label><select id="fbRating"><option value="5 - Excellent">5 ★ — Excellent</option><option value="4 - Good">4 ★ — Good</option><option value="3 - Average">3 ★ — Average</option><option value="2 - Needs Improvement">2 ★ — Needs Improvement</option><option value="1 - Poor">1 ★ — Poor</option></select></div>
             <div class="form-group" style="margin-bottom:12px;"><label for="fbMsg" data-i18n="lblFeedback">Your Feedback</label><textarea id="fbMsg" rows="3" placeholder="Write your feedback..." required></textarea></div>
@@ -810,7 +812,7 @@
           <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;" data-i18n="complaintsDesc">Report any issue related to the field agent, drone operator, or helper.</p>
           <form id="complaintForm">
             <div class="form-group" style="margin-bottom:12px;"><label for="cmpRole" data-i18n="lblComplaintRole">Complaint Against</label><select id="cmpRole" required><option value="Agent">Agent</option><option value="Operator">Operator</option><option value="Helper">Helper</option></select></div>
-            <div class="form-group" style="margin-bottom:12px;"><label for="cmpName" data-i18n="lblName">Farmer Name</label><input type="text" id="cmpName" placeholder=" " required /></div>
+            <div class="form-group" style="margin-bottom:12px;"><label for="cmpName" data-i18n="lblName">Farmer Name</label><input type="text" id="cmpName" placeholder="e.g. Ramesh Reddy" required /></div>
             <div class="form-group" style="margin-bottom:12px;"><label for="cmpPhone" data-i18n="lblPhone">Mobile Number</label><input type="tel" id="cmpPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required /></div>
             <div class="form-group" style="margin-bottom:12px;"><label for="cmpStaffName"><span data-i18n="lblStaffName">Staff Name</span> <span class="optional-tag" data-i18n="lblOptional">(Optional)</span></label><input type="text" id="cmpStaffName" placeholder="Agent / Operator / Helper name" /></div>
             <div class="form-group" style="margin-bottom:12px;"><label for="cmpMsg" data-i18n="lblComplaintDetails">Complaint Details</label><textarea id="cmpMsg" rows="3" placeholder="Describe the complaint clearly..." required></textarea></div>
@@ -839,7 +841,7 @@
           <div id="signedOutView">
             <p style="color:var(--muted);margin-bottom:16px;font-size:0.92rem;" data-i18n="signInDesc">Keep your name, mobile number, and default village handy for quick actions and preferences.</p>
             <form id="loginForm">
-              <div class="form-group" style="margin-bottom:14px;"><label for="loginName" data-i18n="lblFullName">Full Name</label><input type="text" id="loginName" placeholder=" " required /></div>
+              <div class="form-group" style="margin-bottom:14px;"><label for="loginName" data-i18n="lblFullName">Full Name</label><input type="text" id="loginName" placeholder="e.g. Ramesh Reddy" required /></div>
               <div class="form-group" style="margin-bottom:14px;"><label for="loginPhone" data-i18n="lblPhone">Mobile Number</label><input type="tel" id="loginPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required /></div>
               <div class="form-group" style="margin-bottom:14px;"><label for="loginVillage" data-i18n="lblVillage">Village / Mandal</label><input type="text" id="loginVillage" placeholder="e.g. Vemsoor Mandal, Khammam" required /></div>
               <div class="form-group" style="margin-bottom:18px;"><label data-i18n="lblRole">Role</label><div class="role-pills" id="loginRolePills"><button type="button" class="role-pill-btn active" data-role="Farmer">Farmer</button><button type="button" class="role-pill-btn" data-role="Village Agent">Village Agent</button></div><input type="hidden" id="loginRole" value="Farmer" /></div>
@@ -861,7 +863,7 @@
               <div class="form-group" style="margin-bottom:12px;"><label for="profVillage" data-i18n="lblDefaultVillage">Default Village / Mandal</label><input type="text" id="profVillage" required /></div>
               <div class="form-group" style="margin-bottom:12px;"><label data-i18n="lblRole">Role</label><div class="role-pills" id="profRolePills"><button type="button" class="role-pill-btn active" data-role="Farmer">Farmer</button><button type="button" class="role-pill-btn" data-role="Village Agent">Village Agent</button></div><input type="hidden" id="profRole" value="Farmer" /></div>
               <div class="form-group" style="margin-bottom:12px;"><label for="profAcres" data-i18n="lblSavedAcres">Default Acres</label><input type="number" id="profAcres" min="0.5" step="0.5" value="0.5" /></div>
-              <div class="form-group" style="margin-bottom:16px;"><label for="profLang" data-i18n="lblPrefLang">Preferred Language</label><select id="profLang"><option value="en">English</option><option value="te">తెలుగు (Telugu)</option></select></div>
+              <div class="form-group" style="margin-bottom:16px;"><label for="profLang" data-i18n="lblPrefLang">Preferred Language</label><select id="profLang"><option value="en">English</option><option value="te">తెలుగు (Telugu)</option><option value="hi">हिन्दी (Hindi)</option></select></div>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
                 <button type="submit" class="btn btn-green" style="flex:1;" data-i18n="btnSaveSettings">Save Settings</button>
                 <button type="button" id="signOutBtn" class="btn btn-danger" style="flex:1;" data-i18n="btnSignOut">Clear Saved Profile</button>
@@ -892,6 +894,7 @@
     const VALID_TABS = ["company", "services", "contact", "profile"];
     const CROP_GLIDE_MS = 520;
     const SERVICE_RATES = { "Liquid Spray": 300, "Urea Spreading": 250, "Seed Broadcasting": 150 };
+    const LANG_ORDER = ["en", "te", "hi"];
 
     const I18N = {
       en: {
@@ -973,10 +976,51 @@
         signInDesc: "త్వరిత చర్యలు మరియు సెట్టింగ్స్ కోసం మీ పేరు, ఫోన్ మరియు గ్రామం సేవ్ చేయండి.", lblFullName: "పూర్తి పేరు", lblRole: "పాత్ర", btnSignIn: "ప్రొఫైల్ సేవ్ చేయండి", btnQuickBook: "కొత్త స్ప్రే బుక్ చేయండి",
         lastBookingTitle: "చివరి బుకింగ్:", noLastBooking: "ఈ పరికరంలో ఇంకా బుకింగ్ వివరాలు లేవు.", lblDefaultVillage: "గ్రామం / మండలం", lblSavedAcres: "ఎకరాలు", lblPrefLang: "భాష",
         btnSaveSettings: "సెట్టింగ్స్ సేవ్ చేయండి", btnSignOut: "సేవ్ చేసిన ప్రొఫైల్ తొలగించండి", footerAbout: "ఆంధ్రప్రదేశ్ & తెలంగాణ అంతటా వేగవంతమైన, ఖచ్చితమైన వ్యవసాయ డ్రోన్ స్ప్రేయింగ్ సేవలు.", footerLinks: "త్వరిత లింకులు", footerServices: "సేవలు"
+      },
+      hi: {
+        tagline: "सटीक कृषि ड्रोन छिड़काव", tabCompany: "कंपनी जानकारी", tabServices: "बुकिंग", tabContact: "संपर्क करें", tabProfile: "प्रोफ़ाइल सेटिंग्स",
+        heroBadge: "आंध्र प्रदेश व तेलंगाना ड्रोन छिड़काव", heroTitle: "तेज़, एकसमान और किफायती कृषि ड्रोन छिड़काव",
+        heroDesc: "हमारे 20-लीटर हेवी-लिफ्ट स्प्रे ड्रोन से पानी, समय और मज़दूरी बचाएं। कीटनाशक, नैनो यूरिया और बीज प्रसारण सीधे आपके खेत में।",
+        ctaBook: "ड्रोन बुक करें", ctaBookShort: "अभी बुक करें", ctaContact: "कॉल / व्हाट्सएप", ourServicesTitle: "हमारी ड्रोन सेवाएं",
+        contractBadge: "कॉन्ट्रैक्ट से ज़्यादा बचत", contractTitle: "6-महीने और 1-साल के सर्विस कॉन्ट्रैक्ट",
+        contractDesc: "क्या आपको पूरे फसल सीज़न में नियमित छिड़काव चाहिए? लिक्विड केमिकल स्प्रे, यूरिया फैलाने या बीज बुवाई के लिए 6-महीने या 1-साल का कॉन्ट्रैक्ट लें और प्रति एकड़ विशेष छूट व प्राथमिकता पाएं।",
+        contractNote: "इच्छुक हैं? रियायती कॉन्ट्रैक्ट कोटेशन के लिए कॉल, ईमेल या अपने गांव के एजेंट से संपर्क करें।",
+        btnCallContract: "कॉल करें (+91 90634 85377)", btnContactAgent: "एजेंट / व्हाट्सएप", benefitsTitle: "लाभ",
+        benSeedTitle: "बीज फैलाना", benSeed1: "पूरे खेत में एकसमान बीज वितरण जिससे अंकुरण बेहतर होता है।", benSeed2: "कुछ ही मिनटों में कई एकड़ कवर कर मज़दूरी लागत घटाता है।", benSeed3: "गीले या असमान खेतों में मिट्टी को दबाए बिना काम करता है।",
+        benUreaTitle: "यूरिया फैलाना", benUrea1: "दानेदार खाद का समान छिड़काव जिससे कम-ज़्यादा की समस्या नहीं होती।", benUrea2: "खड़ी फसल में चलने से तनों या पत्तियों को नुकसान नहीं होता।", benUrea3: "हाथ से फेंकने की तुलना में बेहतर अवशोषण और कम बर्बादी।",
+        benLiquidTitle: "लिक्विड खाद और छिड़काव", benLiquid1: "पानी की बचत—आमतौर पर प्रति एकड़ लगभग 8–10 लीटर पानी में काम।", benLiquid2: "बारीक बूंदें पत्तियों के दोनों ओर लगकर तेज़ असर करती हैं।", benLiquid3: "किसानों को सीधे रसायन के संपर्क और सांस लेने से बचाता है।",
+        statTank: "हेवी-लिफ्ट टैंक क्षमता", statPrice: "प्रति एकड़ पारदर्शी कीमत", statUniform: "माइक्रो-ड्रॉपलेट", statUniformDesc: "समान कवरेज और कम रासायनिक संपर्क",
+        howTitle: "यह कैसे काम करता है", step1Title: "सेवा और एकड़ चुनें", step1Desc: "लिक्विड स्प्रे, यूरिया फैलाना या बीज बुवाई चुनें और कुल एकड़ दर्ज करें।",
+        step2Title: "खेत की GPS लोकेशन पिन करें", step2Desc: "एक टैप में खेत के निर्देशांक भेजें ताकि पायलट सही प्लॉट पर पहुंचे।",
+        step3Title: "तेज़ हवाई छिड़काव", step3Desc: "आपकी बुकिंग डिस्पैच शीट में सेव होती है और व्हाट्सएप पर कन्फर्म होती है।",
+        cropsTitle: "हमारी कवर की जाने वाली फसलें", cropMirchi: "मिर्ची", cropCotton: "कपास", cropPaddy: "धान (चावल)", cropCorn: "मक्का", cropSugarcane: "गन्ना", cropPulses: "दालें और सब्ज़ियां",
+        cropMirchiDesc: "खड़ी फसल को नुकसान पहुंचाए बिना थ्रिप्स, माइट्स और पत्ती मरोड़ नियंत्रण के लिए सटीक छिड़काव।",
+        cropCottonDesc: "फूल और टिंडे की अवस्था में एकसमान कवरेज और बड़े खेतों में तेज़ सेवा।",
+        cropPaddyDesc: "पानी भरे या गीले धान के खेतों में मिट्टी को दबाए बिना नैनो यूरिया व फफूंदनाशी का तेज़ छिड़काव।",
+        cropCornDesc: "ऊंचे मक्का के पौधों के ऊपर बिना कुचले पोषक तत्व और कीटनाशक का छिड़काव।",
+        cropSugarcaneDesc: "घने गन्ने के खेतों में गहराई तक छिड़काव जहां ट्रैक्टर या मज़दूर नहीं जा सकते।",
+        cropPulsesDesc: "बेल वाली फलियों, पत्तेदार साग और मिश्रित सब्ज़ियों के लिए सुरक्षित कम-ड्रिफ्ट छिड़काव।",
+        servicesHeading: "ड्रोन सेवा चुनें", perAcre: "/ एकड़", srvLiquid: "लिक्विड केमिकल छिड़काव", srvLiquidDesc: "कीटनाशक, फफूंदनाशी और लिक्विड नैनो यूरिया का समान छिड़काव।",
+        srvUrea: "यूरिया फैलाना", srvUreaDesc: "खड़ी फसलों पर दानेदार खाद का मिनटों में समान प्रसारण।", srvSeed: "बीज फैलाना", srvSeedDesc: "कम मज़दूरी में तेज़ हवाई बीज बुवाई।",
+        bookFormTitle: "आसान खेत बुकिंग फ़ॉर्म", lblService: "सेवा का प्रकार", lblAcres: "कुल एकड़", acresHint: "0.5 एकड़ से शुरू (कोई अधिकतम सीमा नहीं)।", lblDate: "पसंदीदा तारीख", dateHint: "आज से 1 दिन बाद से 10 दिन तक की बुकिंग स्वीकार्य।",
+        lblCrop: "फसल का प्रकार", lblName: "किसान का नाम", lblPhone: "मोबाइल नंबर", lblVillage: "गांव / मंडल", lblAgent: "एजेंट का नाम", lblOptional: "(वैकल्पिक)", lblGps: "खेत की GPS लोकेशन", btnGps: "GPS लोकेशन कैप्चर करें",
+        gpsHint: "पायलट के लिए अपने खेत की सटीक लोकेशन पिन करें।", lblTotal: "अनुमानित कुल", btnConfirmBooking: "पुष्टि करें और व्हाट्सएप बुकिंग करें", bookedTitle: "सेवा सफलतापूर्वक बुक हो गई!",
+        bookedMsg: "हमारा ऑपरेटर आपकी बुक की गई तारीख पर संपर्क करेगा। कृपया समय की पुष्टि करें।", btnReopenWa: "व्हाट्सएप फिर खोलें", btnBookAnother: "दूसरी सेवा बुक करें",
+        contactCall: "सीधा कॉल", btnCallNow: "अभी कॉल करें", contactWhatsapp: "व्हाट्सएप डिस्पैच", waSub: "सबसे तेज़ बुकिंग जवाब", btnChatWa: "व्हाट्सएप पर चैट करें", contactEmail: "ईमेल करें", btnSendEmail: "ईमेल भेजें",
+        inquiryTitle: "त्वरित कॉलबैक अनुरोध", lblMsg: "संदेश / गांव", btnCallback: "व्हाट्सएप पर कॉलबैक मांगें", areasTitle: "सेवा क्षेत्र और सामान्य प्रश्न",
+        areasText: "आंध्र प्रदेश और तेलंगाना में सेवा — विजयवाड़ा, वेमसूर, खम्मम, पेनुबली और आसपास के मंडल। समय: सुबह 6:00 – शाम 6:30।",
+        faq1Q: "प्रति एकड़ कितना पानी चाहिए?", faq1A: "फसल की घनाई और दवा के निर्देशों के आधार पर आमतौर पर 8–10 लीटर पानी प्रति एकड़।", faq2Q: "सेवा का भुगतान कैसे करें?", faq2A: "छिड़काव के बाद UPI (PhonePe / Google Pay) या नकद से भुगतान करें।", faq3Q: "तेज़ हवा या बारिश हो तो क्या होगा?", faq3A: "सुरक्षा और सटीकता के लिए हम बिना किसी शुल्क के समय बदल देते हैं।",
+        feedbackTitle: "प्रतिक्रिया (Feedback)", feedbackDesc: "हमारे ड्रोन छिड़काव की गुणवत्ता, कीमत या शेड्यूल पर अपना अनुभव साझा करें।", lblRating: "रेटिंग", lblFeedback: "आपकी प्रतिक्रिया", btnSubmitFeedback: "प्रतिक्रिया भेजें",
+        complaintsTitle: "शिकायतें (एजेंट, ऑपरेटर और हेल्पर)", complaintsDesc: "फील्ड एजेंट, ड्रोन ऑपरेटर या हेल्पर से जुड़ी समस्या दर्ज करें।", lblComplaintRole: "किसके विरुद्ध शिकायत", lblStaffName: "स्टाफ का नाम", lblComplaintDetails: "शिकायत का विवरण", btnSubmitComplaint: "शिकायत दर्ज करें",
+        signInTitle: "मेरी प्रोफ़ाइल सेव करें", profileReassurance: "पासवर्ड की ज़रूरत नहीं — आपके डिवाइस पर सुरक्षित।", localDeviceBadge: "इस डिवाइस पर सेव",
+        signInDesc: "त्वरित कार्रवाई और प्राथमिकताओं के लिए अपना नाम, नंबर और गांव सेव रखें।", lblFullName: "पूरा नाम", lblRole: "भूमिका", btnSignIn: "प्रोफ़ाइल सेव करें", btnQuickBook: "नया स्प्रे बुक करें",
+        lastBookingTitle: "अंतिम बुकिंग:", noLastBooking: "इस डिवाइस पर अभी कोई बुकिंग दर्ज नहीं है।", lblDefaultVillage: "डिफ़ॉल्ट गांव / मंडल", lblSavedAcres: "डिफ़ॉल्ट एकड़", lblPrefLang: "पसंदीदा भाषा",
+        btnSaveSettings: "सेटिंग्स सेव करें", btnSignOut: "सेव प्रोफ़ाइल हटाएं", footerAbout: "आंध्र प्रदेश और तेलंगाना में तेज़, सटीक कृषि ड्रोन छिड़काव सेवाएं।", footerLinks: "त्वरित लिंक", footerServices: "सेवाएं"
       }
     };
 
-    let currentLang = "en", currentGpsLatLng = "", currentMapsLink = "", lastWhatsAppUrl = "", currentCropIndex = 0, cropGlideRaf = null;
+    const LANG_ORDER = ["en", "te", "hi"];
+    let currentLang = "en", currentGpsLatLng = "", currentMapsLink = "", lastWhatsAppUrl = "", currentCropIndex = 0, cropGlideRaf = null, suppressNextLangClick = false;
 
     const readStorage = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (_) { return null; } };
     const writeStorage = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
@@ -1003,11 +1047,21 @@
 
     function applyLanguage(lang) {
       currentLang = I18N[lang] ? lang : "en";
+      const idx = LANG_ORDER.indexOf(currentLang);
       const toggle = document.getElementById("langToggle");
-      if (toggle) { toggle.classList.toggle("is-te", currentLang === "te"); toggle.style.setProperty("--thumb-x", currentLang === "te" ? "100%" : "0%"); }
+      if (toggle) {
+        toggle.classList.toggle("is-te", currentLang === "te");
+        toggle.classList.toggle("is-hi", currentLang === "hi");
+        toggle.style.setProperty("--thumb-x", `${idx * 100}%`);
+      }
       document.getElementById("langEn").classList.toggle("active", currentLang === "en");
       document.getElementById("langTe").classList.toggle("active", currentLang === "te");
-      document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.getAttribute("data-i18n"); if (I18N[currentLang][k]) el.textContent = I18N[currentLang][k]; });
+      document.getElementById("langHi").classList.toggle("active", currentLang === "hi");
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (I18N[currentLang][k]) el.textContent = I18N[currentLang][k];
+      });
     }
 
     function setLanguage(lang) { applyLanguage(lang); logActivity("Language Change", currentLang); }
@@ -1015,35 +1069,59 @@
     function initLangSwipeToggle() {
       const toggle = document.getElementById("langToggle");
       if (!toggle) return;
-      let pointerId = null, startX = 0, didDrag = false, currentRatio = currentLang === "te" ? 1 : 0;
-      const getMaxTravel = () => Math.max(1, toggle.clientWidth / 2 - 6);
+      let activePointerId = null, startX = 0, isDragging = false, startRatio = 0, currentRatio = 0;
+      const getMaxTravel = () => Math.max(1, (toggle.clientWidth - 6) * (2 / 3));
+
       toggle.addEventListener("pointerdown", e => {
         if (e.button !== 0 && e.pointerType === "mouse") return;
-        pointerId = e.pointerId; startX = e.clientX; didDrag = false; currentRatio = currentLang === "te" ? 1 : 0;
-        toggle.setPointerCapture(pointerId);
+        activePointerId = e.pointerId;
+        startX = e.clientX;
+        isDragging = false;
+        startRatio = LANG_ORDER.indexOf(currentLang) / 2;
+        currentRatio = startRatio;
       });
-      toggle.addEventListener("pointermove", e => {
-        if (pointerId !== e.pointerId) return;
+
+      window.addEventListener("pointermove", e => {
+        if (activePointerId !== e.pointerId) return;
         const dx = e.clientX - startX;
-        if (!didDrag && Math.abs(dx) > 6) { didDrag = true; toggle.classList.add("is-dragging"); }
-        if (!didDrag) return;
+        if (!isDragging && Math.abs(dx) > 10) {
+          isDragging = true;
+          toggle.classList.add("is-dragging");
+        }
+        if (!isDragging) return;
         const maxTravel = getMaxTravel();
-        const px = Math.min(maxTravel, Math.max(0, currentRatio * maxTravel + dx));
+        const px = Math.min(maxTravel, Math.max(0, startRatio * maxTravel + dx));
         currentRatio = px / maxTravel;
-        toggle.style.setProperty("--thumb-x", `${(currentRatio * 100).toFixed(1)}%`);
+        toggle.style.setProperty("--thumb-x", `${(currentRatio * 200).toFixed(1)}%`);
       });
-      const finish = e => {
-        if (pointerId !== e.pointerId) return;
-        toggle.releasePointerCapture(pointerId); pointerId = null;
-        if (!didDrag) return;
+
+      const finishDrag = e => {
+        if (activePointerId !== e.pointerId) return;
+        activePointerId = null;
+        if (!isDragging) return;
         toggle.classList.remove("is-dragging");
-        const nextLang = currentRatio >= 0.5 ? "te" : "en";
-        toggle.style.setProperty("--thumb-x", nextLang === "te" ? "100%" : "0%");
+        suppressNextLangClick = true;
+        const nextIdx = Math.min(2, Math.max(0, Math.round(currentRatio * 2)));
+        const nextLang = LANG_ORDER[nextIdx];
+        toggle.style.setProperty("--thumb-x", `${nextIdx * 100}%`);
         if (nextLang !== currentLang) setLanguage(nextLang);
+        setTimeout(() => { suppressNextLangClick = false; }, 50);
       };
-      toggle.addEventListener("pointerup", finish);
-      toggle.addEventListener("pointercancel", finish);
-      toggle.addEventListener("click", e => { if (didDrag) { didDrag = false; return; } const btn = e.target.closest("[data-lang]"); if (btn) setLanguage(btn.dataset.lang); }, true);
+
+      window.addEventListener("pointerup", finishDrag);
+      window.addEventListener("pointercancel", finishDrag);
+
+      toggle.addEventListener("click", e => {
+        if (suppressNextLangClick) {
+          suppressNextLangClick = false;
+          return;
+        }
+        const btn = e.target.closest("button[data-lang]");
+        if (btn) {
+          e.preventDefault();
+          setLanguage(btn.dataset.lang);
+        }
+      });
     }
 
     function switchTab(tabId, options = {}) {
@@ -1115,7 +1193,7 @@
       const btn = document.getElementById("submitBtn"); btn.disabled = true;
       const serviceType = document.getElementById("serviceType").value;
       const acres = parseFloat(document.getElementById("acres").value);
-      if (isNaN(acres) || acres < 0.5) { showToast(currentLang === "te" ? "కనీసం 0.5 ఎకరం నమోదు చేయండి." : "Please enter at least 0.5 acre."); btn.disabled = false; return; }
+      if (isNaN(acres) || acres < 0.5) { showToast(currentLang === "te" ? "కనీసం 0.5 ఎకరం నమోదు చేయండి." : currentLang === "hi" ? "कम से कम 0.5 एकड़ दर्ज करें।" : "Please enter at least 0.5 acre."); btn.disabled = false; return; }
       const totalPrice = updateTotal();
       const bookingDate = document.getElementById("bookingDate").value;
       const crop = document.getElementById("crop").value;
@@ -1137,7 +1215,7 @@
       document.getElementById("reopenWaBtn").href = lastWhatsAppUrl;
       document.getElementById("bookingForm").style.display = "none";
       document.getElementById("bookingSuccessCard").classList.add("show");
-      showToast(currentLang === "te" ? "సర్వీస్ బుక్ అయింది!" : "Service booked! Confirmation opened in WhatsApp.");
+      showToast(currentLang === "te" ? "సర్వీస్ బుక్ అయింది!" : currentLang === "hi" ? "सेवा बुक हो गई!" : "Service booked! Confirmation opened in WhatsApp.");
       btn.disabled = false;
     }
 
@@ -1154,9 +1232,9 @@
       const name = document.getElementById("fbName").value.trim(), phone = document.getElementById("fbPhone").value.trim(), rating = document.getElementById("fbRating").value, msg = document.getElementById("fbMsg").value.trim();
       await postToSheet({ recordType: "feedback", farmerName: name, phone, rating, details: msg });
       const note = document.getElementById("feedbackStatus");
-      note.textContent = currentLang === "te" ? "స్థితి: మీ అభిప్రాయం నమోదు చేయబడింది మరియు మేము తప్పకుండా పరిశీలిస్తాము." : "Status: Your feedback has been recorded and we will consider it.";
+      note.textContent = currentLang === "te" ? "స్థితి: మీ అభిప్రాయం నమోదు చేయబడింది మరియు మేము తప్పకుండా పరిశీలిస్తాము." : currentLang === "hi" ? "स्थिति: आपकी प्रतिक्रिया दर्ज कर ली गई है और हम इस पर विचार करेंगे।" : "Status: Your feedback has been recorded and we will consider it.";
       note.classList.add("show"); document.getElementById("feedbackForm").reset();
-      showToast(currentLang === "te" ? "అభిప్రాయం నమోదైంది" : "Feedback recorded");
+      showToast(currentLang === "te" ? "అభిప్రాయం నమోదైంది" : currentLang === "hi" ? "प्रतिक्रिया दर्ज हुई" : "Feedback recorded");
     }
 
     async function submitComplaint(e) {
@@ -1164,9 +1242,9 @@
       const role = document.getElementById("cmpRole").value, name = document.getElementById("cmpName").value.trim(), phone = document.getElementById("cmpPhone").value.trim(), staffName = document.getElementById("cmpStaffName").value.trim(), msg = document.getElementById("cmpMsg").value.trim();
       await postToSheet({ recordType: "complaint", targetRole: role, staffName, farmerName: name, phone, details: msg });
       const note = document.getElementById("complaintStatus");
-      note.textContent = currentLang === "te" ? `స్థితి: ${role} పై మీ ఫిర్యాదు నమోదు చేయబడింది మరియు మేము తప్పకుండా పరిశీలిస్తాము.` : `Status: Your complaint against the ${role} has been recorded and we will consider it.`;
+      note.textContent = currentLang === "te" ? `స్థితి: ${role} పై మీ ఫిర్యాదు నమోదు చేయబడింది మరియు మేము తప్పకుండా పరిశీలిస్తాము.` : currentLang === "hi" ? `स्थिति: ${role} के विरुद्ध आपकी शिकायत दर्ज कर ली गई है और हम इस पर विचार करेंगे।` : `Status: Your complaint against the ${role} has been recorded and we will consider it.";
       note.classList.add("show"); document.getElementById("complaintForm").reset();
-      showToast(currentLang === "te" ? "ఫిర్యాదు నమోదైంది" : "Complaint recorded");
+      showToast(currentLang === "te" ? "ఫిర్యాదు నమోదైంది" : currentLang === "hi" ? "शिकायत दर्ज हुई" : "Complaint recorded");
     }
 
     function setRolePill(containerId, hiddenInputId, role) {
@@ -1192,7 +1270,7 @@
       document.getElementById("profileDisplayMeta").textContent = `${saved.role || "Farmer"} · ${saved.village || ""} · ${saved.phone || ""}`;
       document.getElementById("profName").value = saved.name || ""; document.getElementById("profPhone").value = saved.phone || "";
       document.getElementById("profVillage").value = saved.village || ""; document.getElementById("profAcres").value = saved.acres || 0.5;
-      document.getElementById("profLang").value = saved.lang || "en"; setRolePill("profRolePills", "profRole", saved.role || "Farmer");
+      document.getElementById("profLang").value = I18N[saved.lang] ? saved.lang : "en"; setRolePill("profRolePills", "profRole", saved.role || "Farmer");
       if (saved.lang) applyLanguage(saved.lang);
     }
 
