@@ -665,7 +665,7 @@
   <!-- Header -->
   <header>
     <div class="header-inner">
-      <div class="brand" onclick="switchTab('company')">
+      <div class="brand" data-tab-target="company">
         <img src="logo.webp" alt="Apex Drones Spray Logo" />
         <div class="brand-text">
           <strong>Apex Drones Spray</strong>
@@ -674,17 +674,17 @@
       </div>
 
       <div class="lang-toggle" role="group" aria-label="Language toggle">
-        <button id="langEn" class="active" onclick="setLanguage('en')">EN</button>
-        <button id="langTe" onclick="setLanguage('te')">తెలుగు</button>
+        <button type="button" id="langEn" class="active" data-lang="en">EN</button>
+        <button type="button" id="langTe" data-lang="te">తెలుగు</button>
       </div>
     </div>
 
     <nav class="tabs-bar" aria-label="Primary navigation">
       <div class="tabs-inner">
-        <button class="tab-btn active" data-tab="company" onclick="switchTab('company')" data-i18n="tabCompany">Company Info</button>
-        <button class="tab-btn" data-tab="services" onclick="switchTab('services')" data-i18n="tabServices">Bookings</button>
-        <button class="tab-btn" data-tab="contact" onclick="switchTab('contact')" data-i18n="tabContact">Contact</button>
-        <button class="tab-btn" data-tab="profile" onclick="switchTab('profile')" data-i18n="tabProfile">Profile Settings</button>
+        <button type="button" class="tab-btn active" data-tab="company" data-i18n="tabCompany">Company Info</button>
+        <button type="button" class="tab-btn" data-tab="services" data-i18n="tabServices">Bookings</button>
+        <button type="button" class="tab-btn" data-tab="contact" data-i18n="tabContact">Contact</button>
+        <button type="button" class="tab-btn" data-tab="profile" data-i18n="tabProfile">Profile Settings</button>
       </div>
     </nav>
   </header>
@@ -698,8 +698,8 @@
           <h1 data-i18n="heroTitle">Fast, Uniform & Affordable Agricultural Drone Spraying</h1>
           <p data-i18n="heroDesc">Save water, time, and labor with our 20-liter heavy-lift spraying drones. Liquid pesticides, nano urea, and seed broadcasting delivered directly to your farm.</p>
           <div class="hero-actions">
-            <button class="btn btn-yellow" onclick="switchTab('services')" data-i18n="ctaBook">Book Drone Service</button>
-            <button class="btn btn-outline" onclick="switchTab('contact')" data-i18n="ctaContact">Call / WhatsApp</button>
+            <button type="button" class="btn btn-yellow" data-tab-target="services" data-i18n="ctaBook">Book Drone Service</button>
+            <button type="button" class="btn btn-outline" data-tab-target="contact" data-i18n="ctaContact">Call / WhatsApp</button>
           </div>
         </div>
         <div class="hero-visual">
@@ -733,7 +733,7 @@
           <div class="showcase-body">
             <h3 data-i18n="srvLiquid">Liquid Chemical Spraying</h3>
             <p data-i18n="srvLiquidDesc">Pesticides, fungicides, and liquid nano urea with uniform micro-droplet coverage.</p>
-            <button class="btn btn-green btn-full" onclick="switchTab('services'); selectService('Liquid Spray', 300);" data-i18n="ctaBookShort">Book Now</button>
+            <button type="button" class="btn btn-green btn-full" data-book-service="Liquid Spray" data-i18n="ctaBookShort">Book Now</button>
           </div>
         </div>
 
@@ -745,7 +745,7 @@
           <div class="showcase-body">
             <h3 data-i18n="srvUrea">Urea Spreading</h3>
             <p data-i18n="srvUreaDesc">Even granular fertilizer broadcasting across standing crops in minutes.</p>
-            <button class="btn btn-green btn-full" onclick="switchTab('services'); selectService('Urea Spreading', 250);" data-i18n="ctaBookShort">Book Now</button>
+            <button type="button" class="btn btn-green btn-full" data-book-service="Urea Spreading" data-i18n="ctaBookShort">Book Now</button>
           </div>
         </div>
 
@@ -757,7 +757,7 @@
           <div class="showcase-body">
             <h3 data-i18n="srvSeed">Seed Spreading</h3>
             <p data-i18n="srvSeedDesc">Rapid aerial seed sowing for uniform germination and low labor cost.</p>
-            <button class="btn btn-green btn-full" onclick="switchTab('services'); selectService('Seed Broadcasting', 150);" data-i18n="ctaBookShort">Book Now</button>
+            <button type="button" class="btn btn-green btn-full" data-book-service="Seed Broadcasting" data-i18n="ctaBookShort">Book Now</button>
           </div>
         </div>
       </div>
@@ -779,9 +779,9 @@
             </p>
           </div>
           <div class="contract-actions">
-            <a href="tel:+919063485377" class="btn btn-green" onclick="logActivity('Contract Click', 'Phone Call (+91 90634 85377)')" data-i18n="btnCallContract">Call (+91 90634 85377)</a>
-            <a href="mailto:contact@apexdronesspray.in?subject=Drone%20Service%20Contract%20Inquiry" class="btn btn-outline-green" onclick="logActivity('Contract Click', 'Email Inquiry')" data-i18n="btnSendEmail">Send Email</a>
-            <button type="button" class="btn btn-yellow" onclick="logActivity('Contract Click', 'Contact Agent / WhatsApp'); switchTab('contact')" data-i18n="btnContactAgent">Contact Agent / WhatsApp</button>
+            <a href="tel:+919063485377" class="btn btn-green" data-track-click="Contract Click|Phone Call (+91 90634 85377)" data-i18n="btnCallContract">Call (+91 90634 85377)</a>
+            <a href="mailto:contact@apexdronesspray.in?subject=Drone%20Service%20Contract%20Inquiry" class="btn btn-outline-green" data-track-click="Contract Click|Email Inquiry" data-i18n="btnSendEmail">Send Email</a>
+            <button type="button" class="btn btn-yellow" data-tab-target="contact" data-track-click="Contract Click|Contact Agent / WhatsApp" data-i18n="btnContactAgent">Contact Agent / WhatsApp</button>
           </div>
         </div>
       </div>
@@ -853,17 +853,17 @@
     <section id="tab-services" class="tab-panel">
       <h2 class="section-title" data-i18n="servicesHeading">Choose a Drone Service</h2>
       <div class="grid-3">
-        <div class="card service-card selected" data-service="Liquid Spray" data-rate="300" onclick="selectService('Liquid Spray', 300)">
+        <div class="card service-card selected" data-service="Liquid Spray" data-rate="300">
           <h3 data-i18n="srvLiquid">Liquid Chemical Spraying</h3>
           <div class="price-tag">₹300 <small data-i18n="perAcre">/ acre</small></div>
           <p data-i18n="srvLiquidDesc">Pesticides, fungicides, and liquid nano urea with uniform micro-droplet coverage.</p>
         </div>
-        <div class="card service-card" data-service="Urea Spreading" data-rate="250" onclick="selectService('Urea Spreading', 250)">
+        <div class="card service-card" data-service="Urea Spreading" data-rate="250">
           <h3 data-i18n="srvUrea">Urea Spreading</h3>
           <div class="price-tag">₹250 <small data-i18n="perAcre">/ acre</small></div>
           <p data-i18n="srvUreaDesc">Even granular fertilizer broadcasting across standing crops in minutes.</p>
         </div>
-        <div class="card service-card" data-service="Seed Broadcasting" data-rate="150" onclick="selectService('Seed Broadcasting', 150)">
+        <div class="card service-card" data-service="Seed Broadcasting" data-rate="150">
           <h3 data-i18n="srvSeed">Seed Spreading</h3>
           <div class="price-tag">₹150 <small data-i18n="perAcre">/ acre</small></div>
           <p data-i18n="srvSeedDesc">Rapid aerial seed sowing for uniform germination and low labor cost.</p>
@@ -872,11 +872,11 @@
 
       <div class="card">
         <h2 class="section-title" data-i18n="bookFormTitle">Simple Farm Booking Form</h2>
-        <form id="bookingForm" onsubmit="submitBooking(event)">
+        <form id="bookingForm">
           <div class="form-grid">
             <div class="form-group">
               <label for="serviceType" data-i18n="lblService">Service Type</label>
-              <select id="serviceType" onchange="syncServiceFromDropdown()">
+              <select id="serviceType">
                 <option value="Liquid Spray" data-rate="300">Liquid Chemical Spraying — ₹300 / acre</option>
                 <option value="Urea Spreading" data-rate="250">Urea Spreading — ₹250 / acre</option>
                 <option value="Seed Broadcasting" data-rate="150">Seed Spreading — ₹150 / acre</option>
@@ -886,9 +886,9 @@
             <div class="form-group">
               <label for="acres" data-i18n="lblAcres">Total Acres</label>
               <div class="acres-stepper">
-                <button type="button" onclick="adjustAcres(-1)" aria-label="Decrease acres">−</button>
-                <input type="number" id="acres" min="1" step="0.5" value="2" required oninput="updateTotal()" />
-                <button type="button" onclick="adjustAcres(1)" aria-label="Increase acres">+</button>
+                <button type="button" id="acresMinus" aria-label="Decrease acres">−</button>
+                <input type="number" id="acres" min="1" step="0.5" value="2" required />
+                <button type="button" id="acresPlus" aria-label="Increase acres">+</button>
               </div>
             </div>
 
@@ -927,7 +927,7 @@
 
             <div class="form-group full">
               <label data-i18n="lblGps">Farm GPS Location (Optional)</label>
-              <button type="button" class="btn btn-outline-green btn-full" onclick="captureGPS()">
+              <button type="button" id="gpsBtn" class="btn btn-outline-green btn-full">
                 📍 <span data-i18n="btnGps">Capture GPS Field Location</span>
               </button>
               <div id="gpsStatus" class="gps-status" data-i18n="gpsHint">Tap to pin your exact farm coordinates for the drone pilot.</div>
@@ -952,24 +952,24 @@
         <div class="card">
           <h3 data-i18n="contactCall">Direct Call</h3>
           <p style="margin:8px 0;color:var(--muted);">+91 90634 85377</p>
-          <a href="tel:+919063485377" class="btn btn-green btn-full" onclick="logActivity('Contact Click', 'Direct Call')" data-i18n="btnCallNow">Call Now</a>
+          <a href="tel:+919063485377" class="btn btn-green btn-full" data-track-click="Contact Click|Direct Call" data-i18n="btnCallNow">Call Now</a>
         </div>
         <div class="card">
           <h3 data-i18n="contactWhatsapp">WhatsApp Dispatch</h3>
           <p style="margin:8px 0;color:var(--muted);" data-i18n="waSub">Fastest booking response</p>
-          <a id="waDirectLink" href="https://wa.me/919063485377" target="_blank" rel="noopener" class="btn btn-yellow btn-full" onclick="logActivity('Contact Click', 'WhatsApp Dispatch')" data-i18n="btnChatWa">Chat on WhatsApp</a>
+          <a id="waDirectLink" href="https://wa.me/919063485377" target="_blank" rel="noopener" class="btn btn-yellow btn-full" data-track-click="Contact Click|WhatsApp Dispatch" data-i18n="btnChatWa">Chat on WhatsApp</a>
         </div>
         <div class="card">
           <h3 data-i18n="contactEmail">Email Us</h3>
           <p style="margin:8px 0;color:var(--muted);">contact@apexdronesspray.in</p>
-          <a href="mailto:contact@apexdronesspray.in" class="btn btn-outline-green btn-full" onclick="logActivity('Contact Click', 'Email')" data-i18n="btnSendEmail">Send Email</a>
+          <a href="mailto:contact@apexdronesspray.in" class="btn btn-outline-green btn-full" data-track-click="Contact Click|Email" data-i18n="btnSendEmail">Send Email</a>
         </div>
       </div>
 
       <div class="grid-2">
         <div class="card">
           <h2 class="section-title" data-i18n="inquiryTitle">Quick Callback Request</h2>
-          <form onsubmit="sendCallback(event)">
+          <form id="callbackForm">
             <div class="form-group" style="margin-bottom:12px;">
               <label for="cbName" data-i18n="lblName">Farmer Name</label>
               <input type="text" id="cbName" required />
@@ -1012,7 +1012,7 @@
         <div id="signedOutView">
           <h2 class="section-title" data-i18n="signInTitle">Sign In / Save Farmer Profile</h2>
           <p style="color:var(--muted);margin-bottom:16px;font-size:0.92rem;" data-i18n="signInDesc">Save your name, phone, and default village on this device to auto-fill future bookings faster.</p>
-          <form onsubmit="signInProfile(event)">
+          <form id="loginForm">
             <div class="form-group" style="margin-bottom:12px;">
               <label for="loginName" data-i18n="lblFullName">Full Name</label>
               <input type="text" id="loginName" required />
@@ -1044,7 +1044,7 @@
               <span id="profileDisplayRole" style="font-size:0.84rem;color:var(--muted);">Farmer</span>
             </div>
           </div>
-          <form onsubmit="saveProfileSettings(event)">
+          <form id="profileSettingsForm">
             <div class="form-group" style="margin-bottom:12px;">
               <label for="profName" data-i18n="lblFullName">Full Name</label>
               <input type="text" id="profName" required />
@@ -1070,7 +1070,7 @@
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
               <button type="submit" class="btn btn-green" style="flex:1;" data-i18n="btnSaveSettings">Save Settings</button>
-              <button type="button" class="btn btn-danger" style="flex:1;" onclick="signOutProfile()" data-i18n="btnSignOut">Sign Out</button>
+              <button type="button" id="signOutBtn" class="btn btn-danger" style="flex:1;" data-i18n="btnSignOut">Sign Out</button>
             </div>
           </form>
         </div>
@@ -1086,16 +1086,16 @@
       </div>
       <div>
         <h4 data-i18n="footerLinks">Quick Links</h4>
-        <button class="footer-link" onclick="switchTab('company')" data-i18n="tabCompany">Company Info</button>
-        <button class="footer-link" onclick="switchTab('services')" data-i18n="tabServices">Bookings</button>
-        <button class="footer-link" onclick="switchTab('contact')" data-i18n="tabContact">Contact</button>
-        <button class="footer-link" onclick="switchTab('profile')" data-i18n="tabProfile">Profile Settings</button>
+        <button type="button" class="footer-link" data-tab-target="company" data-i18n="tabCompany">Company Info</button>
+        <button type="button" class="footer-link" data-tab-target="services" data-i18n="tabServices">Bookings</button>
+        <button type="button" class="footer-link" data-tab-target="contact" data-i18n="tabContact">Contact</button>
+        <button type="button" class="footer-link" data-tab-target="profile" data-i18n="tabProfile">Profile Settings</button>
       </div>
       <div>
         <h4 data-i18n="footerServices">Services</h4>
-        <button class="footer-link" onclick="switchTab('services');selectService('Liquid Spray',300)">Liquid Chemical Spraying — ₹300/acre</button>
-        <button class="footer-link" onclick="switchTab('services');selectService('Urea Spreading',250)">Urea Spreading — ₹250/acre</button>
-        <button class="footer-link" onclick="switchTab('services');selectService('Seed Broadcasting',150)">Seed Spreading — ₹150/acre</button>
+        <button type="button" class="footer-link" data-book-service="Liquid Spray">Liquid Chemical Spraying — ₹300/acre</button>
+        <button type="button" class="footer-link" data-book-service="Urea Spreading">Urea Spreading — ₹250/acre</button>
+        <button type="button" class="footer-link" data-book-service="Seed Broadcasting">Seed Spreading — ₹150/acre</button>
       </div>
     </div>
     <div class="copyright">© 2026 Apex Drones Spray · apexdronesspray.in</div>
@@ -1105,8 +1105,9 @@
 
   <script>
     const DISPATCH_WHATSAPP_NUMBER = "919063485377";
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzppb0cxKsgpNSvxn3o5X_oRgDaozRswIrNvyGb2thgfXQBCZ-u049dv-R_Yw7OZcUx/exec"; = "PASTE_YOUR_NEW_EXEC_URL_HERE";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzppb0cxKsgpNSvxn3o5X_oRgDaozRswIrNvyGb2thgfXQBCZ-u049dv-R_Yw7OZcUx/exec";
     const PROFILE_KEY = "apex_drones_profile";
+    const VALID_TABS = ["company", "services", "contact", "profile"];
 
     const SERVICE_RATES = {
       "Liquid Spray": 300,
@@ -1329,8 +1330,29 @@
     let currentGpsLatLng = "";
     let currentMapsLink = "";
 
+    function readStorage(key) {
+      try {
+        return JSON.parse(localStorage.getItem(key) || "null");
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function writeStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (_) {}
+    }
+
+    function removeStorage(key) {
+      try {
+        localStorage.removeItem(key);
+      } catch (_) {}
+    }
+
     function showToast(msg) {
       const t = document.getElementById("toast");
+      if (!t) return;
       t.textContent = msg;
       t.classList.add("show");
       setTimeout(() => t.classList.remove("show"), 3000);
@@ -1340,19 +1362,21 @@
       if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("PASTE_YOUR_NEW_EXEC_URL_HERE")) {
         return Promise.resolve();
       }
-      return fetch(APPS_SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        keepalive: true,
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      }).catch(err => {
-        console.warn("Sheet sync failed.", err);
-      });
+      try {
+        return fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          keepalive: true,
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
+      } catch (_) {
+        return Promise.resolve();
+      }
     }
 
     function logActivity(action, details = "") {
-      const saved = JSON.parse(localStorage.getItem(PROFILE_KEY) || "null") || {};
+      const saved = readStorage(PROFILE_KEY) || {};
       postToSheet({
         recordType: "activity",
         action,
@@ -1363,40 +1387,53 @@
       });
     }
 
-    function setLanguage(lang) {
-      currentLang = lang;
-      document.getElementById("langEn").classList.toggle("active", lang === "en");
-      document.getElementById("langTe").classList.toggle("active", lang === "te");
+    function applyLanguage(lang) {
+      currentLang = I18N[lang] ? lang : "en";
+      document.getElementById("langEn").classList.toggle("active", currentLang === "en");
+      document.getElementById("langTe").classList.toggle("active", currentLang === "te");
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");
-        if (I18N[lang][key]) el.textContent = I18N[lang][key];
+        if (I18N[currentLang][key]) el.textContent = I18N[currentLang][key];
       });
-      logActivity("Language Change", lang);
     }
 
-    function switchTab(tabId) {
+    function setLanguage(lang) {
+      applyLanguage(lang);
+      logActivity("Language Change", currentLang);
+    }
+
+    function switchTab(tabId, options = {}) {
+      const targetTab = VALID_TABS.includes(tabId) ? tabId : "company";
+
       document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.tab === tabId);
+        btn.classList.toggle("active", btn.dataset.tab === targetTab);
       });
       document.querySelectorAll(".tab-panel").forEach(panel => {
-        panel.classList.toggle("active", panel.id === "tab-" + tabId);
+        panel.classList.toggle("active", panel.id === "tab-" + targetTab);
       });
-      window.location.hash = tabId;
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      logActivity("Tab Switch", tabId);
+
+      try {
+        history.replaceState(null, "", "#" + targetTab);
+      } catch (_) {
+        window.location.hash = targetTab;
+      }
+
+      if (!options.silentScroll) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      if (!options.skipLog) {
+        logActivity("Tab Switch", targetTab);
+      }
     }
 
-    function selectService(serviceName, rate) {
+    function selectService(serviceName) {
+      const rate = SERVICE_RATES[serviceName] ? serviceName : "Liquid Spray";
       document.querySelectorAll(".service-card").forEach(card => {
-        card.classList.toggle("selected", card.dataset.service === serviceName);
+        card.classList.toggle("selected", card.dataset.service === rate);
       });
-      document.getElementById("serviceType").value = serviceName;
+      const selectEl = document.getElementById("serviceType");
+      if (selectEl) selectEl.value = rate;
       updateTotal();
-    }
-
-    function syncServiceFromDropdown() {
-      const val = document.getElementById("serviceType").value;
-      selectService(val, SERVICE_RATES[val]);
     }
 
     function adjustAcres(delta) {
@@ -1518,7 +1555,7 @@
         (currentMapsLink ? `\nGPS Pin: ${currentMapsLink}` : "");
 
       const waUrl = `https://wa.me/${DISPATCH_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      window.open(waUrl, "_blank");
+      window.open(waUrl, "_blank", "noopener");
       showToast("Booking sent to Google Sheet & WhatsApp!");
       btn.disabled = false;
     }
@@ -1539,12 +1576,12 @@
       });
 
       const text = `*Apex Drones Spray — Callback Request*\nName: ${name}\nPhone: ${phone}\nMessage: ${msg}`;
-      window.open(`https://wa.me/${DISPATCH_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
+      window.open(`https://wa.me/${DISPATCH_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
       showToast("Opening WhatsApp...");
     }
 
     function loadProfile() {
-      const saved = JSON.parse(localStorage.getItem(PROFILE_KEY) || "null");
+      const saved = readStorage(PROFILE_KEY);
       const outView = document.getElementById("signedOutView");
       const inView = document.getElementById("signedInView");
 
@@ -1556,9 +1593,9 @@
 
       outView.style.display = "none";
       inView.style.display = "block";
-      const initials = (saved.name || "AD").split(" ").map(p => p[0]).join("").slice(0, 2).toUpperCase();
+      const initials = (saved.name || "AD").split(" ").filter(Boolean).map(p => p[0]).join("").slice(0, 2).toUpperCase() || "AD";
       document.getElementById("avatarInitials").textContent = initials;
-      document.getElementById("profileDisplayName").textContent = saved.name;
+      document.getElementById("profileDisplayName").textContent = saved.name || "Farmer";
       document.getElementById("profileDisplayRole").textContent = saved.role || "Farmer";
       document.getElementById("profName").value = saved.name || "";
       document.getElementById("profPhone").value = saved.phone || "";
@@ -1574,13 +1611,7 @@
         updateTotal();
       }
       if (saved.lang) {
-        currentLang = saved.lang;
-        document.getElementById("langEn").classList.toggle("active", currentLang === "en");
-        document.getElementById("langTe").classList.toggle("active", currentLang === "te");
-        document.querySelectorAll("[data-i18n]").forEach(el => {
-          const key = el.getAttribute("data-i18n");
-          if (I18N[currentLang][key]) el.textContent = I18N[currentLang][key];
-        });
+        applyLanguage(saved.lang);
       }
     }
 
@@ -1594,7 +1625,7 @@
         acres: 2,
         lang: currentLang
       };
-      localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+      writeStorage(PROFILE_KEY, profile);
       loadProfile();
       postToSheet({
         recordType: "activity",
@@ -1609,7 +1640,7 @@
 
     function saveProfileSettings(e) {
       e.preventDefault();
-      const existing = JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}");
+      const existing = readStorage(PROFILE_KEY) || {};
       const updated = {
         ...existing,
         name: document.getElementById("profName").value.trim(),
@@ -1618,7 +1649,7 @@
         acres: parseFloat(document.getElementById("profAcres").value) || 2,
         lang: document.getElementById("profLang").value
       };
-      localStorage.setItem(PROFILE_KEY, JSON.stringify(updated));
+      writeStorage(PROFILE_KEY, updated);
       loadProfile();
       postToSheet({
         recordType: "activity",
@@ -1632,7 +1663,7 @@
     }
 
     function signOutProfile() {
-      const saved = JSON.parse(localStorage.getItem(PROFILE_KEY) || "null") || {};
+      const saved = readStorage(PROFILE_KEY) || {};
       postToSheet({
         recordType: "activity",
         action: "Profile Sign Out",
@@ -1641,9 +1672,71 @@
         phone: saved.phone || "",
         village: saved.village || ""
       });
-      localStorage.removeItem(PROFILE_KEY);
+      removeStorage(PROFILE_KEY);
       loadProfile();
       showToast("Signed out.");
+    }
+
+    function bindEvents() {
+      document.addEventListener("click", e => {
+        const trackEl = e.target.closest("[data-track-click]");
+        if (trackEl) {
+          const [action, details] = trackEl.getAttribute("data-track-click").split("|");
+          logActivity(action || "Click", details || "");
+        }
+
+        const tabBtn = e.target.closest(".tab-btn[data-tab]");
+        if (tabBtn) {
+          e.preventDefault();
+          switchTab(tabBtn.dataset.tab);
+          return;
+        }
+
+        const targetEl = e.target.closest("[data-tab-target]");
+        if (targetEl) {
+          e.preventDefault();
+          switchTab(targetEl.getAttribute("data-tab-target"));
+          return;
+        }
+
+        const serviceEl = e.target.closest("[data-book-service]");
+        if (serviceEl) {
+          e.preventDefault();
+          const svc = serviceEl.getAttribute("data-book-service");
+          switchTab("services");
+          selectService(svc);
+          return;
+        }
+
+        const cardEl = e.target.closest(".service-card[data-service]");
+        if (cardEl) {
+          selectService(cardEl.dataset.service);
+          return;
+        }
+
+        const langBtn = e.target.closest("[data-lang]");
+        if (langBtn) {
+          setLanguage(langBtn.dataset.lang);
+        }
+      });
+
+      document.getElementById("serviceType").addEventListener("change", e => selectService(e.target.value));
+      document.getElementById("acres").addEventListener("input", updateTotal);
+      document.getElementById("acresMinus").addEventListener("click", () => adjustAcres(-1));
+      document.getElementById("acresPlus").addEventListener("click", () => adjustAcres(1));
+      document.getElementById("gpsBtn").addEventListener("click", captureGPS);
+      document.getElementById("bookingForm").addEventListener("submit", submitBooking);
+      document.getElementById("callbackForm").addEventListener("submit", sendCallback);
+      document.getElementById("loginForm").addEventListener("submit", signInProfile);
+      document.getElementById("profileSettingsForm").addEventListener("submit", saveProfileSettings);
+      document.getElementById("signOutBtn").addEventListener("click", signOutProfile);
+
+      window.addEventListener("hashchange", () => {
+        const hash = window.location.hash.replace("#", "");
+        if (VALID_TABS.includes(hash)) {
+          switchTab(hash, { skipLog: true, silentScroll: true });
+        }
+      });
     }
 
     (function init() {
@@ -1654,19 +1747,13 @@
       dateInput.value = min;
 
       document.getElementById("waDirectLink").href = `https://wa.me/${DISPATCH_WHATSAPP_NUMBER}`;
+      bindEvents();
       updateTotal();
       loadProfile();
 
       const hash = window.location.hash.replace("#", "");
-      const initialTab = ["company", "services", "contact", "profile"].includes(hash) ? hash : "company";
-      if (initialTab !== "company") {
-        document.querySelectorAll(".tab-btn").forEach(btn => {
-          btn.classList.toggle("active", btn.dataset.tab === initialTab);
-        });
-        document.querySelectorAll(".tab-panel").forEach(panel => {
-          panel.classList.toggle("active", panel.id === "tab-" + initialTab);
-        });
-      }
+      const initialTab = VALID_TABS.includes(hash) ? hash : "company";
+      switchTab(initialTab, { skipLog: true, silentScroll: true });
       logActivity("Page View", initialTab);
     })();
   </script>
