@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Apex Drones Spray | Agricultural Drone Spraying Service in Andhra Pradesh & Telangana</title>
   <meta name="description" content="Book fast, precision agricultural drone spraying with Apex Drones Spray. Liquid Spray (₹300/acre), Urea Spreading (₹250/acre), Seed Broadcasting (₹150/acre), and 6-month & 1-year service contracts across Andhra Pradesh & Telangana." />
   <meta name="keywords" content="agricultural drone spraying, liquid spray, urea spreading, seed broadcasting, nano urea drone, drone service contract, Vijayawada, Khammam, Vemsoor, Andhra Pradesh, Telangana, Apex Drones Spray" />
@@ -60,35 +60,63 @@
       --yellow: #e09f1f;
       --yellow-dark: #c2840e;
       --bg: #fbf7f2;
-      --card: #ffffff;
+      --card: rgba(255, 255, 255, 0.88);
+      --card-solid: #ffffff;
       --text: #231f1c;
       --muted: #635950;
-      --border: #e8dfd5;
+      --border: rgba(59, 77, 43, 0.14);
       --danger: #c62828;
-      --radius: 16px;
-      --shadow: 0 6px 22px rgba(35, 31, 28, 0.07);
+      --header-glass: rgba(38, 51, 27, 0.82);
+      --surface-soft: #f5eee6;
+      --field-bg: rgba(254, 252, 249, 0.92);
+      --radius: 20px;
+      --radius-sm: 12px;
+      --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+      --shadow: 0 10px 30px rgba(35, 31, 28, 0.06), 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141712;
+        --card: rgba(31, 37, 28, 0.84);
+        --card-solid: #1f251c;
+        --text: #f5efe6;
+        --muted: #c2b6a8;
+        --border: rgba(235, 222, 206, 0.14);
+        --header-glass: rgba(20, 23, 18, 0.78);
+        --surface-soft: rgba(79, 102, 58, 0.22);
+        --field-bg: rgba(20, 24, 18, 0.72);
+        --shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
+      }
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Telugu", sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", "Segoe UI", Roboto, "Noto Sans Telugu", sans-serif;
+      background:
+        radial-gradient(900px 420px at 85% -6%, rgba(224, 159, 31, 0.12), transparent 60%),
+        radial-gradient(760px 380px at 10% 0%, rgba(156, 74, 39, 0.10), transparent 58%),
+        var(--bg);
       color: var(--text);
       line-height: 1.55;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Header */
+    /* Frosted Adaptive Header */
     header {
-      background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest) 100%);
+      background: var(--header-glass);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
       color: #fff;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 3px 14px rgba(38, 51, 27, 0.25);
+      border-bottom: 0.5px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
     }
     .header-inner {
       max-width: 1120px;
@@ -111,22 +139,23 @@
     .brand img {
       height: 44px;
       width: auto;
-      border-radius: 8px;
+      border-radius: 11px;
       object-fit: contain;
       background: #fff;
       padding: 2px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
     }
     .brand-text strong {
       display: block;
       font-size: 1.15rem;
-      letter-spacing: 0.4px;
+      letter-spacing: -0.01em;
       color: var(--yellow);
-      line-height: 1.1;
+      line-height: 1.12;
     }
     .brand-text span {
       font-size: 0.74rem;
       color: #f6ede0;
-      letter-spacing: 0.2px;
+      opacity: 0.9;
     }
 
     /* Apple-style Smooth Sliding Language Switch */
@@ -136,7 +165,7 @@
       grid-template-columns: 1fr 1fr;
       align-items: center;
       background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.26);
+      border: 0.5px solid rgba(255, 255, 255, 0.25);
       border-radius: 999px;
       padding: 3px;
       user-select: none;
@@ -152,17 +181,13 @@
       height: calc(100% - 6px);
       border-radius: 999px;
       background: linear-gradient(180deg, #f3be49 0%, var(--yellow) 100%);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28), 0 0 0 0.5px rgba(255, 255, 255, 0.35) inset;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.26), 0 0 0 0.5px rgba(255, 255, 255, 0.4) inset;
       transform: translateX(var(--thumb-x, 0%));
-      transition: transform 0.42s cubic-bezier(0.32, 0.72, 0, 1);
+      transition: transform 0.44s var(--ease-apple);
       pointer-events: none;
     }
-    .lang-toggle.is-dragging .lang-thumb {
-      transition: none;
-    }
-    .lang-toggle.is-te:not(.is-dragging) {
-      --thumb-x: 100%;
-    }
+    .lang-toggle.is-dragging .lang-thumb { transition: none; }
+    .lang-toggle.is-te:not(.is-dragging) { --thumb-x: 100%; }
     .lang-toggle button {
       position: relative;
       z-index: 1;
@@ -174,25 +199,23 @@
       padding: 6px 15px;
       border-radius: 999px;
       cursor: pointer;
-      transition: color 0.28s cubic-bezier(0.32, 0.72, 0, 1), transform 0.2s ease;
+      transition: color 0.28s var(--ease-apple), transform 0.18s var(--ease-apple);
       white-space: nowrap;
     }
-    .lang-toggle button:active {
-      transform: scale(0.96);
-    }
-    .lang-toggle button.active {
-      color: var(--forest-dark);
-    }
+    .lang-toggle button:active { transform: scale(0.96); }
+    .lang-toggle button.active { color: var(--forest-dark); }
 
-    /* Navigation Tabs */
+    /* Segmented Navigation Tabs */
     nav.tabs-bar {
-      background: rgba(0, 0, 0, 0.18);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(0, 0, 0, 0.14);
+      border-top: 0.5px solid rgba(255, 255, 255, 0.08);
     }
     .tabs-inner {
       max-width: 1120px;
       margin: 0 auto;
       display: flex;
+      gap: 4px;
+      padding: 6px 12px;
       overflow-x: auto;
       scrollbar-width: none;
     }
@@ -202,20 +225,21 @@
       min-width: 110px;
       background: transparent;
       border: none;
-      border-bottom: 3px solid transparent;
+      border-radius: 10px;
       color: #efe5d8;
       font-weight: 600;
-      font-size: 0.88rem;
-      padding: 12px 10px;
+      font-size: 0.87rem;
+      padding: 9px 12px;
       cursor: pointer;
       white-space: nowrap;
-      transition: 0.2s;
+      transition: background 0.28s var(--ease-apple), color 0.28s var(--ease-apple), transform 0.18s var(--ease-apple);
     }
-    .tab-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+    .tab-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+    .tab-btn:active { transform: scale(0.97); }
     .tab-btn.active {
-      color: var(--yellow);
-      border-bottom-color: var(--yellow);
-      background: rgba(224, 159, 31, 0.12);
+      color: var(--forest-dark);
+      background: var(--yellow);
+      box-shadow: 0 2px 10px rgba(224, 159, 31, 0.28);
     }
 
     /* Main Content */
@@ -223,20 +247,24 @@
       max-width: 1120px;
       width: 100%;
       margin: 0 auto;
-      padding: 24px 16px 48px;
+      padding: 24px 16px 52px;
       flex: 1;
     }
-    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+    .tab-panel { display: none; animation: appleReveal 0.36s var(--ease-apple); }
     .tab-panel.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes appleReveal {
+      from { opacity: 0; transform: translateY(10px) scale(0.992); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
 
     /* Hero */
     .hero {
-      background: linear-gradient(135deg, var(--forest) 0%, var(--forest-mid) 100%);
+      background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest) 56%, var(--forest-mid) 100%);
       color: #fff;
       border-radius: var(--radius);
-      padding: 36px 28px;
+      padding: 38px 30px;
       box-shadow: var(--shadow);
+      border: 0.5px solid rgba(255, 255, 255, 0.14);
       margin-bottom: 24px;
       display: grid;
       grid-template-columns: 1.35fr 0.65fr;
@@ -255,25 +283,22 @@
       margin-bottom: 12px;
     }
     .hero h1 {
-      font-size: clamp(1.7rem, 3.6vw, 2.5rem);
-      line-height: 1.18;
+      font-size: clamp(1.7rem, 3.6vw, 2.55rem);
+      line-height: 1.14;
+      letter-spacing: -0.02em;
       margin-bottom: 12px;
       font-weight: 800;
     }
     .hero p { color: #f5ece1; font-size: 1rem; margin-bottom: 22px; max-width: 560px; }
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .hero-visual {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
+    .hero-visual { display: flex; justify-content: center; align-items: center; }
     .hero-visual img {
       width: 220px;
       max-width: 100%;
       height: auto;
-      border-radius: 24px;
+      border-radius: 26px;
       object-fit: contain;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.34);
       background: #fff;
       padding: 8px;
     }
@@ -285,24 +310,25 @@
       justify-content: center;
       gap: 8px;
       padding: 11px 20px;
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
       font-weight: 700;
       font-size: 0.94rem;
       border: none;
       cursor: pointer;
       text-decoration: none;
       font-family: inherit;
-      transition: transform 0.15s, opacity 0.2s, background 0.2s;
+      transition: transform 0.22s var(--ease-apple), box-shadow 0.25s var(--ease-apple), background 0.25s var(--ease-apple);
     }
-    .btn:active { transform: scale(0.98); }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: scale(0.97); }
     .btn-yellow { background: var(--yellow); color: var(--forest-dark); }
     .btn-yellow:hover { background: var(--yellow-dark); }
     .btn-green { background: var(--forest); color: #fff; }
-    .btn-green:hover { background: var(--forest-dark); }
-    .btn-outline { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.65); }
-    .btn-outline:hover { background: rgba(255,255,255,0.12); }
-    .btn-outline-green { background: #fff; color: var(--forest); border: 2px solid var(--leaf); }
-    .btn-outline-green:hover { background: #fdf6f1; }
+    .btn-green:hover { background: var(--forest-mid); }
+    .btn-outline { background: rgba(255, 255, 255, 0.08); color: #fff; border: 1.5px solid rgba(255,255,255,0.58); }
+    .btn-outline:hover { background: rgba(255,255,255,0.16); }
+    .btn-outline-green { background: var(--card-solid); color: var(--forest); border: 1.5px solid var(--leaf); }
+    .btn-outline-green:hover { background: var(--surface-soft); }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-danger:hover { background: #9e1b1b; }
     .btn-full { width: 100%; }
@@ -311,94 +337,54 @@
     .section-title {
       font-size: 1.35rem;
       font-weight: 800;
+      letter-spacing: -0.015em;
       color: var(--forest);
       margin-bottom: 14px;
       display: flex;
       align-items: center;
       gap: 8px;
     }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-bottom: 26px;
+    @media (prefers-color-scheme: dark) {
+      .section-title { color: #e8decb; }
     }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-      margin-bottom: 26px;
-    }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 26px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 26px; }
     .card {
       background: var(--card);
+      backdrop-filter: saturate(150%) blur(14px);
+      -webkit-backdrop-filter: saturate(150%) blur(14px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 20px;
       box-shadow: var(--shadow);
+      transition: transform 0.3s var(--ease-apple), box-shadow 0.3s var(--ease-apple);
     }
-    .stat-card {
-      text-align: center;
-      border-top: 4px solid var(--yellow);
-    }
-    .stat-card strong {
-      display: block;
-      font-size: 1.55rem;
-      color: var(--forest);
-      margin-bottom: 4px;
-    }
+    .stat-card { text-align: center; border-top: 4px solid var(--yellow); }
+    .stat-card strong { display: block; font-size: 1.55rem; color: var(--forest); margin-bottom: 4px; }
+    @media (prefers-color-scheme: dark) { .stat-card strong { color: var(--yellow); } }
     .stat-card span { color: var(--muted); font-size: 0.88rem; }
 
-    /* Service Image Showcase Cards (Company Info) */
-    .showcase-card {
-      padding: 0;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .showcase-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 28px rgba(59, 77, 43, 0.14);
-    }
-    .showcase-img-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #efeae2;
-      overflow: hidden;
-    }
-    .showcase-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    /* Service Showcase */
+    .showcase-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+    .showcase-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(35, 31, 28, 0.12); }
+    .showcase-img-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--surface-soft); overflow: hidden; }
+    .showcase-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.55s var(--ease-apple); }
+    .showcase-card:hover .showcase-img-wrap img { transform: scale(1.03); }
     .showcase-price-badge {
-      position: absolute;
-      bottom: 10px;
-      right: 10px;
-      background: var(--yellow);
-      color: var(--forest-dark);
-      font-weight: 800;
-      font-size: 0.82rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      position: absolute; bottom: 10px; right: 10px;
+      background: var(--yellow); color: var(--forest-dark);
+      font-weight: 800; font-size: 0.82rem; padding: 4px 10px; border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
     }
-    .showcase-body {
-      padding: 16px 18px 18px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 8px;
-    }
+    .showcase-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
     .showcase-body h3 { color: var(--forest); font-size: 1.08rem; }
+    @media (prefers-color-scheme: dark) { .showcase-body h3 { color: #f3e9d8; } }
     .showcase-body p { color: var(--muted); font-size: 0.9rem; flex: 1; }
 
-    /* Service Contracts Banner Card */
+    /* Contracts */
     .contract-card {
-      background: linear-gradient(135deg, #f7f4ec 0%, #fdf6e7 100%);
-      border: 2px solid var(--yellow);
+      background: linear-gradient(135deg, var(--card-solid) 0%, var(--surface-soft) 100%);
+      border: 1.5px solid var(--yellow);
       border-radius: var(--radius);
       overflow: hidden;
       box-shadow: var(--shadow);
@@ -407,591 +393,167 @@
       grid-template-columns: 0.95fr 1.05fr;
       align-items: stretch;
     }
-    .contract-img-wrap {
-      position: relative;
-      min-height: 240px;
-      background: #efeae2;
-    }
-    .contract-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .contract-badge {
-      display: inline-block;
-      background: var(--yellow);
-      color: var(--forest-dark);
-      font-weight: 800;
-      font-size: 0.78rem;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    .contract-body {
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 10px;
-    }
-    .contract-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 6px;
-    }
-    .contract-actions .btn {
-      flex: 1;
-      min-width: 150px;
-      font-size: 0.88rem;
-      padding: 10px 14px;
-    }
+    .contract-img-wrap { position: relative; min-height: 240px; background: var(--surface-soft); }
+    .contract-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .contract-badge { display: inline-block; background: var(--yellow); color: var(--forest-dark); font-weight: 800; font-size: 0.78rem; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
+    .contract-body { padding: 24px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+    .contract-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+    .contract-actions .btn { flex: 1; min-width: 150px; font-size: 0.88rem; padding: 10px 14px; }
 
-    /* Benefits List */
-    .benefit-list {
-      padding-left: 18px;
-      color: var(--muted);
-      font-size: 0.9rem;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .step-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--yellow);
-      color: var(--forest-dark);
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-    .crops-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
-    }
+    .benefit-list { padding-left: 18px; color: var(--muted); font-size: 0.9rem; display: flex; flex-direction: column; gap: 6px; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--yellow); color: var(--forest-dark); font-weight: 800; margin-bottom: 10px; }
+    .crops-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
     .crop-pill {
-      background: #f5eee6;
-      color: var(--forest);
-      font-weight: 600;
-      font-size: 0.88rem;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid #dfd2c3;
-      cursor: pointer;
-      font-family: inherit;
-      transition: background 0.25s ease, color 0.25s ease;
+      background: var(--surface-soft); color: var(--forest); font-weight: 600; font-size: 0.88rem;
+      padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border);
+      cursor: pointer; font-family: inherit; transition: background 0.25s var(--ease-apple), color 0.25s var(--ease-apple);
     }
+    @media (prefers-color-scheme: dark) { .crop-pill { color: #efe5d8; } }
 
     /* Crops Swipe Carousel */
-    .crop-carousel {
-      position: relative;
-      margin-top: 14px;
-    }
+    .crop-carousel { position: relative; margin-top: 14px; }
     .crop-track {
-      display: flex;
-      gap: 0;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: #f3ede5;
+      display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+      scroll-behavior: smooth; scrollbar-width: none;
+      border-radius: 16px; border: 1px solid var(--border); background: var(--surface-soft);
     }
-    .crop-track.is-gliding {
-      scroll-behavior: auto;
-    }
+    .crop-track.is-gliding { scroll-behavior: auto; }
     .crop-track::-webkit-scrollbar { display: none; }
-    .crop-slide {
-      flex: 0 0 100%;
-      width: 100%;
-      scroll-snap-align: start;
-      position: relative;
-      aspect-ratio: 16 / 9;
-      max-height: 440px;
-      overflow: hidden;
-    }
-    .crop-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .crop-slide { flex: 0 0 100%; width: 100%; scroll-snap-align: start; position: relative; aspect-ratio: 16 / 9; max-height: 440px; overflow: hidden; }
+    .crop-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .crop-caption {
-      position: absolute;
-      inset: auto 0 0 0;
-      padding: 28px 20px 18px;
-      background: linear-gradient(180deg, rgba(38, 51, 27, 0) 0%, rgba(38, 51, 27, 0.9) 100%);
-      color: #fff;
+      position: absolute; inset: auto 0 0 0; padding: 28px 20px 18px;
+      background: linear-gradient(180deg, rgba(20, 23, 18, 0) 0%, rgba(20, 23, 18, 0.9) 100%); color: #fff;
     }
-    .crop-caption h3 {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--yellow);
-      margin-bottom: 4px;
-    }
-    .crop-caption p {
-      font-size: 0.92rem;
-      color: #fbf7f2;
-      max-width: 680px;
-    }
-    .crop-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 12px;
-      flex-wrap: wrap;
-    }
-    .crop-nav-btns {
-      display: flex;
-      gap: 8px;
-    }
+    .crop-caption h3 { font-size: 1.2rem; font-weight: 800; color: var(--yellow); margin-bottom: 4px; }
+    .crop-caption p { font-size: 0.92rem; color: #fbf7f2; max-width: 680px; }
+    .crop-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+    .crop-nav-btns { display: flex; gap: 8px; }
     .crop-nav-btn {
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: 1.5px solid var(--leaf);
-      background: #fff;
-      color: var(--forest);
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-      font-family: inherit;
+      padding: 8px 14px; border-radius: 10px; border: 1.5px solid var(--leaf);
+      background: var(--card-solid); color: var(--forest); font-weight: 700; font-size: 0.86rem; cursor: pointer; font-family: inherit;
     }
-    .crop-nav-btn:hover { background: #fdf6f1; }
-    .crop-dots {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-    .crop-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      border: none;
-      background: #d6c9bc;
-      cursor: pointer;
-      padding: 0;
-      transition: width 0.35s ease, background 0.35s ease;
-    }
-    .crop-dot.active {
-      width: 24px;
-      background: var(--forest);
-    }
+    .crop-dots { display: flex; align-items: center; gap: 7px; }
+    .crop-dot { width: 10px; height: 10px; border-radius: 999px; border: none; background: #cbbba9; cursor: pointer; padding: 0; transition: width 0.35s var(--ease-apple), background 0.35s var(--ease-apple); }
+    .crop-dot.active { width: 24px; background: var(--leaf); }
 
-    /* Booking Service Cards */
-    .service-card {
-      cursor: pointer;
-      border: 2px solid var(--border);
-      transition: 0.2s;
-      position: relative;
-    }
+    /* Booking Cards & Forms */
+    .service-card { cursor: pointer; border: 1.5px solid var(--border); position: relative; }
     .service-card:hover { border-color: var(--leaf-light); transform: translateY(-2px); }
-    .service-card.selected {
-      border-color: var(--leaf);
-      background: #fdf6f1;
-      box-shadow: 0 6px 20px rgba(156, 74, 39, 0.14);
-    }
+    .service-card.selected { border-color: var(--leaf); background: var(--surface-soft); box-shadow: 0 8px 22px rgba(156, 74, 39, 0.16); }
     .service-card.selected::after {
-      content: "✓";
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: var(--leaf);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.85rem;
+      content: "✓"; position: absolute; top: 12px; right: 12px; width: 26px; height: 26px; border-radius: 50%;
+      background: var(--leaf); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem;
     }
-    .price-tag {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--forest);
-      margin: 8px 0 6px;
-    }
+    .price-tag { font-size: 1.5rem; font-weight: 800; color: var(--forest); margin: 8px 0 6px; }
+    @media (prefers-color-scheme: dark) { .price-tag { color: var(--yellow); } }
     .price-tag small { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
 
-    /* Forms */
     .booking-form-card { padding: 28px; }
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px 20px;
-      align-items: start;
-    }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 20px; align-items: start; }
     .form-group { display: flex; flex-direction: column; gap: 7px; }
     .form-group.full { grid-column: 1 / -1; }
-    label {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--forest-dark);
-      letter-spacing: 0.1px;
-    }
-    .optional-tag {
-      font-weight: 500;
-      color: var(--muted);
-      font-size: 0.8rem;
-    }
-    .field-hint {
-      color: var(--muted);
-      font-size: 0.78rem;
-      line-height: 1.35;
-    }
+    label { font-size: 0.86rem; font-weight: 700; color: var(--forest-dark); }
+    @media (prefers-color-scheme: dark) { label { color: #ede2d2; } }
+    .optional-tag { font-weight: 500; color: var(--muted); font-size: 0.8rem; }
+    .field-hint { color: var(--muted); font-size: 0.78rem; line-height: 1.35; }
     input, select, textarea {
-      width: 100%;
-      height: 48px;
-      padding: 10px 14px;
-      border: 1.5px solid #dfd5ca;
-      border-radius: 12px;
-      font-size: 0.96rem;
-      font-family: inherit;
-      background-color: #fefcfa;
-      color: var(--text);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-      -webkit-appearance: none;
-      appearance: none;
+      width: 100%; height: 48px; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+      font-size: 0.96rem; font-family: inherit; background-color: var(--field-bg); color: var(--text);
+      transition: border-color 0.22s var(--ease-apple), box-shadow 0.22s var(--ease-apple), background-color 0.22s var(--ease-apple);
+      -webkit-appearance: none; appearance: none;
     }
-    textarea {
-      height: auto;
-      min-height: 92px;
-      resize: vertical;
-    }
+    textarea { height: auto; min-height: 92px; resize: vertical; }
     select {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%233b4d2b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 14px center;
-      padding-right: 40px;
-      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239c4a27' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px; cursor: pointer;
     }
-    input:hover, select:hover, textarea:hover {
-      border-color: #c2a796;
-      background-color: #ffffff;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      background-color: #ffffff;
-      border-color: var(--leaf);
-      box-shadow: 0 0 0 4px rgba(156, 74, 39, 0.16);
-    }
+    input:focus, select:focus, textarea:focus { outline: none; background-color: var(--card-solid); border-color: var(--leaf); box-shadow: 0 0 0 4px rgba(156, 74, 39, 0.16); }
 
-    .acres-stepper {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .acres-stepper { display: flex; align-items: center; gap: 10px; }
     .acres-stepper button {
-      width: 48px;
-      height: 48px;
-      flex-shrink: 0;
-      border-radius: 12px;
-      border: 1.5px solid #dfd5ca;
-      background: #f7f2eb;
-      color: var(--forest);
-      font-size: 1.35rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+      width: 48px; height: 48px; flex-shrink: 0; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--text);
+      font-size: 1.35rem; font-weight: 700; cursor: pointer;
     }
-    .acres-stepper button:hover {
-      background: #efe6da;
-      border-color: var(--leaf);
-    }
-    .acres-stepper button:active { transform: scale(0.96); }
-    .acres-stepper input {
-      text-align: center;
-      font-weight: 700;
-      font-size: 1.05rem;
-    }
-    .acres-stepper input::-webkit-outer-spin-button,
-    .acres-stepper input::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
+    .acres-stepper input { text-align: center; font-weight: 700; font-size: 1.05rem; }
+    .acres-stepper input::-webkit-outer-spin-button, .acres-stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
     .acres-stepper input[type="number"] { -moz-appearance: textfield; }
 
     .total-box {
-      background: linear-gradient(135deg, #f7f4ec 0%, #fdf6e7 100%);
-      border: 1.5px solid #decbb3;
-      border-radius: 14px;
-      padding: 16px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 22px 0 18px;
+      background: linear-gradient(135deg, var(--surface-soft) 0%, rgba(224, 159, 31, 0.14) 100%);
+      border: 1.5px solid rgba(224, 159, 31, 0.45); border-radius: 14px;
+      padding: 16px 22px; display: flex; align-items: center; justify-content: space-between; margin: 22px 0 18px;
     }
-    .total-box span {
-      font-weight: 700;
-      color: var(--forest);
-      font-size: 0.98rem;
-    }
-    .total-box strong {
-      font-size: 1.75rem;
-      font-weight: 800;
-      color: var(--forest-dark);
-    }
-    .gps-status {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-top: 6px;
-      word-break: break-word;
-    }
+    .total-box span { font-weight: 700; color: var(--text); font-size: 0.98rem; }
+    .total-box strong { font-size: 1.75rem; font-weight: 800; color: var(--leaf); }
+    .gps-status { font-size: 0.84rem; color: var(--muted); margin-top: 6px; word-break: break-word; }
     .gps-status a { color: var(--leaf); font-weight: 600; }
 
-    /* Status Note (Feedback & Complaints) */
     .status-note {
-      display: none;
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: #fdf6ec;
-      border: 1.5px solid var(--yellow-dark);
-      color: var(--forest-dark);
-      font-size: 0.9rem;
-      font-weight: 600;
-      line-height: 1.45;
+      display: none; margin-top: 14px; padding: 12px 14px; border-radius: var(--radius-sm);
+      background: var(--surface-soft); border: 1.5px solid var(--yellow-dark); color: var(--text); font-size: 0.9rem; font-weight: 600;
     }
-    .status-note.show {
-      display: block;
-      animation: fadeIn 0.25s ease;
-    }
+    .status-note.show { display: block; animation: appleReveal 0.25s var(--ease-apple); }
 
-    /* Booking Success Confirmation Card */
     .booking-success-card {
-      display: none;
-      text-align: center;
-      padding: 36px 24px;
-      border-radius: 16px;
-      background: linear-gradient(180deg, #fdf6ec 0%, #ffffff 100%);
-      border: 2px solid var(--leaf);
-      margin-top: 8px;
+      display: none; text-align: center; padding: 36px 24px; border-radius: var(--radius);
+      background: var(--card-solid); border: 2px solid var(--leaf); margin-top: 8px;
     }
-    .booking-success-card.show { display: block; animation: fadeIn 0.3s ease; }
+    .booking-success-card.show { display: block; animation: appleReveal 0.32s var(--ease-apple); }
     .success-badge {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background: var(--leaf);
-      color: #fff;
-      font-size: 2rem;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
-      box-shadow: 0 10px 24px rgba(156, 74, 39, 0.25);
+      width: 68px; height: 68px; border-radius: 50%; background: var(--leaf); color: #fff;
+      font-size: 2rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 14px;
     }
-    .booking-success-card h3 {
-      font-size: 1.45rem;
-      color: var(--forest-dark);
-      margin-bottom: 8px;
-    }
-    .booking-success-card p {
-      color: var(--muted);
-      font-size: 0.98rem;
-      max-width: 520px;
-      margin: 0 auto 18px;
-    }
+    .booking-success-card h3 { font-size: 1.45rem; color: var(--text); margin-bottom: 8px; }
+    .booking-success-card p { color: var(--muted); font-size: 0.98rem; max-width: 520px; margin: 0 auto 18px; }
     .booking-summary-pill {
-      display: inline-block;
-      background: #f5eee6;
-      border: 1px solid #dfd2c3;
-      color: var(--forest);
-      font-weight: 600;
-      font-size: 0.88rem;
-      padding: 10px 18px;
-      border-radius: 12px;
-      margin-bottom: 20px;
-      line-height: 1.5;
+      display: inline-block; background: var(--surface-soft); border: 1px solid var(--border);
+      color: var(--text); font-weight: 600; font-size: 0.88rem; padding: 10px 18px; border-radius: var(--radius-sm); margin-bottom: 20px;
     }
 
-    /* FAQ Accordion */
-    details.faq-item {
-      background: #faf7f2;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 16px;
-      margin-bottom: 10px;
-    }
-    details.faq-item summary {
-      font-weight: 700;
-      color: var(--forest);
-      cursor: pointer;
-    }
-    details.faq-item p {
-      margin-top: 8px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
+    details.faq-item { background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 16px; margin-bottom: 10px; }
+    details.faq-item summary { font-weight: 700; color: var(--text); cursor: pointer; }
+    details.faq-item p { margin-top: 8px; color: var(--muted); font-size: 0.92rem; }
 
-    /* Profile Upgrades */
-    .profile-card {
-      max-width: 660px;
-      margin: 0 auto;
-      padding: 0;
-      overflow: hidden;
-    }
+    /* Profile */
+    .profile-card { max-width: 660px; margin: 0 auto; padding: 0; overflow: hidden; }
     .profile-banner {
-      background: linear-gradient(135deg, #f7f4ec 0%, #fdf6e7 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 22px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
+      background: linear-gradient(135deg, var(--surface-soft) 0%, rgba(224, 159, 31, 0.14) 100%);
+      border-bottom: 1px solid var(--border); padding: 22px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
     }
-    .profile-banner-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .profile-pill-badge {
-      background: #ffffff;
-      border: 1px solid #dfd2c3;
-      color: var(--forest);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 999px;
-    }
-    .profile-body {
-      padding: 24px;
-    }
-    .role-pills {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
+    .profile-banner-left { display: flex; align-items: center; gap: 14px; }
+    .profile-pill-badge { background: var(--card-solid); border: 1px solid var(--border); color: var(--text); font-size: 0.78rem; font-weight: 700; padding: 5px 11px; border-radius: 999px; }
+    .profile-body { padding: 24px; }
+    .role-pills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .role-pill-btn {
-      height: 46px;
-      border-radius: 12px;
-      border: 1.5px solid #dfd5ca;
-      background: #fefcfa;
-      color: var(--forest-dark);
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: 0.18s;
-      font-family: inherit;
+      height: 46px; border-radius: var(--radius-sm); border: 1.5px solid var(--border);
+      background: var(--field-bg); color: var(--text); font-weight: 700; font-size: 0.92rem; cursor: pointer; font-family: inherit;
     }
-    .role-pill-btn:hover { border-color: var(--leaf); background: #fdf6f1; }
-    .role-pill-btn.active {
-      border-color: var(--leaf);
-      background: #f7ece5;
-      color: var(--forest-dark);
-      box-shadow: 0 0 0 3px rgba(156, 74, 39, 0.16);
-    }
-    .profile-header {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-    .avatar {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: var(--forest);
-      color: var(--yellow);
-      font-weight: 800;
-      font-size: 1.3rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .profile-quick-actions {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .profile-quick-actions .btn {
-      font-size: 0.85rem;
-      padding: 10px 12px;
-    }
-    .last-booking-box {
-      background: #faf7f2;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-    .last-booking-box strong { color: var(--forest-dark); }
+    .role-pill-btn.active { border-color: var(--leaf); background: rgba(156, 74, 39, 0.14); box-shadow: 0 0 0 3px rgba(156, 74, 39, 0.16); }
+    .profile-header { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .avatar { width: 56px; height: 56px; border-radius: 50%; background: var(--forest); color: var(--yellow); font-weight: 800; font-size: 1.3rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .profile-quick-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+    .profile-quick-actions .btn { font-size: 0.85rem; padding: 10px 12px; }
+    .last-booking-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 16px; margin-bottom: 18px; font-size: 0.88rem; color: var(--muted); }
+    .last-booking-box strong { color: var(--text); }
 
-    /* Toast */
     .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
+      position: fixed; bottom: calc(20px + env(safe-area-inset-bottom)); left: 50%;
       transform: translateX(-50%) translateY(100px);
-      background: var(--forest-dark);
-      color: #fff;
-      padding: 12px 22px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
-      z-index: 999;
-      opacity: 0;
-      transition: 0.3s ease;
+      background: var(--header-glass); backdrop-filter: blur(16px); color: #fff;
+      padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 0.9rem;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28); z-index: 999; opacity: 0; transition: 0.32s var(--ease-apple);
     }
     .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-    /* Footer */
-    footer {
-      background: var(--forest-dark);
-      color: #f5ece1;
-      padding: 30px 16px 20px;
-      margin-top: auto;
-    }
-    .footer-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr;
-      gap: 20px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid rgba(255,255,255,0.14);
-    }
+    footer { background: var(--forest-dark); color: #f5ece1; padding: 30px 16px calc(20px + env(safe-area-inset-bottom)); margin-top: auto; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 20px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.14); }
     .footer-inner h4 { color: var(--yellow); margin-bottom: 8px; font-size: 0.95rem; }
-    .footer-inner a, .footer-link {
-      display: block;
-      color: #f5ece1;
-      text-decoration: none;
-      font-size: 0.88rem;
-      margin-bottom: 5px;
-      background: none;
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      text-align: left;
-      font-family: inherit;
-    }
+    .footer-inner a, .footer-link { display: block; color: #f5ece1; text-decoration: none; font-size: 0.88rem; margin-bottom: 5px; background: none; border: none; padding: 0; cursor: pointer; text-align: left; font-family: inherit; }
     .footer-inner a:hover, .footer-link:hover { color: var(--yellow); }
-    .copyright {
-      max-width: 1120px;
-      margin: 14px auto 0;
-      text-align: center;
-      font-size: 0.82rem;
-      color: #e6d7c3;
-    }
+    .copyright { max-width: 1120px; margin: 14px auto 0; text-align: center; font-size: 0.82rem; color: #e6d7c3; }
 
     @media (max-width: 768px) {
       .hero { grid-template-columns: 1fr; text-align: left; padding: 26px 18px; }
@@ -1050,21 +612,11 @@
       </article>
 
       <div class="grid-3">
-        <div class="card stat-card">
-          <strong>20 L</strong>
-          <span data-i18n="statTank">Heavy-Lift Spray Tank Capacity</span>
-        </div>
-        <div class="card stat-card">
-          <strong>₹150 – ₹300</strong>
-          <span data-i18n="statPrice">Transparent Pricing Per Acre</span>
-        </div>
-        <div class="card stat-card">
-          <strong data-i18n="statUniform">Micro-Droplet</strong>
-          <span data-i18n="statUniformDesc">Even Coverage & Less Chemical Contact</span>
-        </div>
+        <div class="card stat-card"><strong>20 L</strong><span data-i18n="statTank">Heavy-Lift Spray Tank Capacity</span></div>
+        <div class="card stat-card"><strong>₹150 – ₹300</strong><span data-i18n="statPrice">Transparent Pricing Per Acre</span></div>
+        <div class="card stat-card"><strong data-i18n="statUniform">Micro-Droplet</strong><span data-i18n="statUniformDesc">Even Coverage & Less Chemical Contact</span></div>
       </div>
 
-      <!-- Services Photo Showcase -->
       <h2 class="section-title" data-i18n="ourServicesTitle">Our Drone Services</h2>
       <div class="grid-3">
         <div class="card showcase-card">
@@ -1104,21 +656,14 @@
         </div>
       </div>
 
-      <!-- 6-Month & 1-Year Service Contracts Showcase Card -->
       <div class="contract-card">
-        <div class="contract-img-wrap">
-          <img src="service-contract.png" alt="6-Month and 1-Year Drone Service Contracts" loading="lazy" />
-        </div>
+        <div class="contract-img-wrap"><img src="service-contract.png" alt="6-Month and 1-Year Drone Service Contracts" loading="lazy" /></div>
         <div class="contract-body">
           <div>
             <span class="contract-badge" data-i18n="contractBadge">Save More with Contracts</span>
             <h2 class="section-title" style="margin-bottom:8px;" data-i18n="contractTitle">6-Month & 1-Year Service Contracts</h2>
-            <p style="color:var(--muted); font-size:0.95rem; margin-bottom:10px;" data-i18n="contractDesc">
-              Need regular spraying across the crop season? Choose a 6-month or 1-year service contract for Liquid Chemical Spraying, Urea Spreading, or Seed Spreading and enjoy special price reductions per acre along with priority scheduling.
-            </p>
-            <p style="color:var(--forest); font-weight:600; font-size:0.9rem;" data-i18n="contractNote">
-              Interested? Contact us via phone call, email, or through our village agent to get your discounted contract quote.
-            </p>
+            <p style="color:var(--muted); font-size:0.95rem; margin-bottom:10px;" data-i18n="contractDesc">Need regular spraying across the crop season? Choose a 6-month or 1-year service contract for Liquid Chemical Spraying, Urea Spreading, or Seed Spreading and enjoy special price reductions per acre along with priority scheduling.</p>
+            <p style="color:var(--text); font-weight:600; font-size:0.9rem;" data-i18n="contractNote">Interested? Contact us via phone call, email, or through our village agent to get your discounted contract quote.</p>
           </div>
           <div class="contract-actions">
             <a href="tel:+919063485377" class="btn btn-green" data-i18n="btnCallContract">Call (+91 90634 85377)</a>
@@ -1130,24 +675,11 @@
 
       <h2 class="section-title" data-i18n="howTitle">How It Works</h2>
       <div class="grid-3">
-        <div class="card">
-          <div class="step-num">1</div>
-          <h3 data-i18n="step1Title">Select Service & Acres</h3>
-          <p data-i18n="step1Desc">Pick Liquid Spray, Urea Spreading, or Seed Broadcasting and enter your total acreage.</p>
-        </div>
-        <div class="card">
-          <div class="step-num">2</div>
-          <h3 data-i18n="step2Title">Pin Farm GPS Location</h3>
-          <p data-i18n="step2Desc">Tap once to capture your field coordinates so our pilot reaches the exact plot easily.</p>
-        </div>
-        <div class="card">
-          <div class="step-num">3</div>
-          <h3 data-i18n="step3Title">Fast Aerial Spraying</h3>
-          <p data-i18n="step3Desc">Your booking saves to our dispatch sheet and confirms directly on WhatsApp.</p>
-        </div>
+        <div class="card"><div class="step-num">1</div><h3 data-i18n="step1Title">Select Service & Acres</h3><p data-i18n="step1Desc">Pick Liquid Spray, Urea Spreading, or Seed Broadcasting and enter your total acreage.</p></div>
+        <div class="card"><div class="step-num">2</div><h3 data-i18n="step2Title">Pin Farm GPS Location</h3><p data-i18n="step2Desc">Tap once to capture your field coordinates so our pilot reaches the exact plot easily.</p></div>
+        <div class="card"><div class="step-num">3</div><h3 data-i18n="step3Title">Fast Aerial Spraying</h3><p data-i18n="step3Desc">Your booking saves to our dispatch sheet and confirms directly on WhatsApp.</p></div>
       </div>
 
-      <!-- Crops We Cover Swipe Carousel -->
       <div class="card" style="margin-bottom:26px;">
         <h2 class="section-title" data-i18n="cropsTitle">Crops We Cover</h2>
         <div class="crops-list" style="margin-bottom:12px;">
@@ -1161,55 +693,13 @@
 
         <div class="crop-carousel" id="cropCarousel" aria-label="Crops we cover gallery">
           <div id="cropTrack" class="crop-track">
-            <div class="crop-slide">
-              <img src="image_5794fb.jpg" alt="Mirchi (Chilli) Farm Drone Spraying" loading="lazy" />
-              <div class="crop-caption">
-                <h3 data-i18n="cropMirchi">Mirchi (Chilli)</h3>
-                <p data-i18n="cropMirchiDesc">Targeted micro-droplet spraying for thrips, mites, and leaf curl control without damaging standing plants.</p>
-              </div>
-            </div>
-
-            <div class="crop-slide">
-              <img src="image_5794e0.jpg" alt="Cotton Field Drone Spraying" loading="lazy" />
-              <div class="crop-caption">
-                <h3 data-i18n="cropCotton">Cotton</h3>
-                <p data-i18n="cropCottonDesc">Uniform canopy coverage across boll and flowering stages with fast turnaround across large plots.</p>
-              </div>
-            </div>
-
-            <div class="crop-slide">
-              <img src="urea-spread.png" alt="Paddy (Rice) Field Drone Spraying" loading="lazy" />
-              <div class="crop-caption">
-                <h3 data-i18n="cropPaddy">Paddy (Rice)</h3>
-                <p data-i18n="cropPaddyDesc">Fast foliar nano urea, fungicide, and broadcast coverage over flooded or wet paddy fields with zero soil compaction.</p>
-              </div>
-            </div>
-
-            <div class="crop-slide">
-              <img src="image_5794db.jpg" alt="Corn (Maize) Field Drone Spraying" loading="lazy" />
-              <div class="crop-caption">
-                <h3 data-i18n="cropCorn">Corn (Maize)</h3>
-                <p data-i18n="cropCornDesc">Aerial nutrient and pesticide application above tall stalks with zero trampling loss.</p>
-              </div>
-            </div>
-
-            <div class="crop-slide">
-              <img src="image_5794c1.jpg" alt="Sugarcane Plantation Drone Spraying" loading="lazy" />
-              <div class="crop-caption">
-                <h3 data-i18n="cropSugarcane">Sugarcane</h3>
-                <p data-i18n="cropSugarcaneDesc">Deep row-to-row mist penetration in dense cane blocks where tractors and workers cannot enter.</p>
-              </div>
-            </div>
-
-            <div class="crop-slide">
-              <img src="image_5794bc.jpg" alt="Pulses and Vegetables Drone Spraying" loading="lazy" />
-              <div class="crop-caption">
-                <h3 data-i18n="cropPulses">Pulses & Vegetables</h3>
-                <p data-i18n="cropPulsesDesc">Gentle, low-drift spraying for trellised beans, leafy greens, and mixed vegetable beds.</p>
-              </div>
-            </div>
+            <div class="crop-slide"><img src="image_5794fb.jpg" alt="Mirchi (Chilli) Farm Drone Spraying" loading="lazy" /><div class="crop-caption"><h3 data-i18n="cropMirchi">Mirchi (Chilli)</h3><p data-i18n="cropMirchiDesc">Targeted micro-droplet spraying for thrips, mites, and leaf curl control without damaging standing plants.</p></div></div>
+            <div class="crop-slide"><img src="image_5794e0.jpg" alt="Cotton Field Drone Spraying" loading="lazy" /><div class="crop-caption"><h3 data-i18n="cropCotton">Cotton</h3><p data-i18n="cropCottonDesc">Uniform canopy coverage across boll and flowering stages with fast turnaround across large plots.</p></div></div>
+            <div class="crop-slide"><img src="urea-spread.png" alt="Paddy (Rice) Field Drone Spraying" loading="lazy" /><div class="crop-caption"><h3 data-i18n="cropPaddy">Paddy (Rice)</h3><p data-i18n="cropPaddyDesc">Fast foliar nano urea, fungicide, and broadcast coverage over flooded or wet paddy fields with zero soil compaction.</p></div></div>
+            <div class="crop-slide"><img src="image_5794db.jpg" alt="Corn (Maize) Field Drone Spraying" loading="lazy" /><div class="crop-caption"><h3 data-i18n="cropCorn">Corn (Maize)</h3><p data-i18n="cropCornDesc">Aerial nutrient and pesticide application above tall stalks with zero trampling loss.</p></div></div>
+            <div class="crop-slide"><img src="image_5794c1.jpg" alt="Sugarcane Plantation Drone Spraying" loading="lazy" /><div class="crop-caption"><h3 data-i18n="cropSugarcane">Sugarcane</h3><p data-i18n="cropSugarcaneDesc">Deep row-to-row mist penetration in dense cane blocks where tractors and workers cannot enter.</p></div></div>
+            <div class="crop-slide"><img src="image_5794bc.jpg" alt="Pulses and Vegetables Drone Spraying" loading="lazy" /><div class="crop-caption"><h3 data-i18n="cropPulses">Pulses & Vegetables</h3><p data-i18n="cropPulsesDesc">Gentle, low-drift spraying for trellised beans, leafy greens, and mixed vegetable beds.</p></div></div>
           </div>
-
           <div class="crop-controls">
             <div class="crop-nav-btns">
               <button type="button" id="cropPrevBtn" class="crop-nav-btn">← Prev</button>
@@ -1220,35 +710,11 @@
         </div>
       </div>
 
-      <!-- Benefits of Drone Spraying -->
       <h2 class="section-title" data-i18n="benefitsTitle">Benefits</h2>
       <div class="grid-3">
-        <div class="card" style="border-top: 4px solid var(--leaf);">
-          <h3 style="color:var(--forest); margin-bottom:8px;" data-i18n="benSeedTitle">Seed Spreading</h3>
-          <ul class="benefit-list">
-            <li data-i18n="benSeed1">Uniform seed distribution across the entire field for even germination.</li>
-            <li data-i18n="benSeed2">Covers acres in minutes, significantly lowering manual labor costs.</li>
-            <li data-i18n="benSeed3">Reaches wet, muddy, or uneven plots without compacting the soil.</li>
-          </ul>
-        </div>
-
-        <div class="card" style="border-top: 4px solid var(--yellow);">
-          <h3 style="color:var(--forest); margin-bottom:8px;" data-i18n="benUreaTitle">Urea Spreading</h3>
-          <ul class="benefit-list">
-            <li data-i18n="benUrea1">Even granular broadcasting avoids over- or under-fertilized patches.</li>
-            <li data-i18n="benUrea2">No crop trampling or stem damage inside tall standing crops.</li>
-            <li data-i18n="benUrea3">Better nutrient uptake and less wastage compared to hand throwing.</li>
-          </ul>
-        </div>
-
-        <div class="card" style="border-top: 4px solid var(--forest);">
-          <h3 style="color:var(--forest); margin-bottom:8px;" data-i18n="benLiquidTitle">Liquid Fertilizer & Spray</h3>
-          <ul class="benefit-list">
-            <li data-i18n="benLiquid1">Saves water—typically uses roughly 8–10 L per acre instead of heavy knapsack loads.</li>
-            <li data-i18n="benLiquid2">Fine micro-droplets coat both leaf surfaces for faster absorption.</li>
-            <li data-i18n="benLiquid3">Keeps farmers away from direct chemical inhalation and skin contact.</li>
-          </ul>
-        </div>
+        <div class="card" style="border-top: 4px solid var(--leaf);"><h3 style="margin-bottom:8px;" data-i18n="benSeedTitle">Seed Spreading</h3><ul class="benefit-list"><li data-i18n="benSeed1">Uniform seed distribution across the entire field for even germination.</li><li data-i18n="benSeed2">Covers acres in minutes, significantly lowering manual labor costs.</li><li data-i18n="benSeed3">Reaches wet, muddy, or uneven plots without compacting the soil.</li></ul></div>
+        <div class="card" style="border-top: 4px solid var(--yellow);"><h3 style="margin-bottom:8px;" data-i18n="benUreaTitle">Urea Spreading</h3><ul class="benefit-list"><li data-i18n="benUrea1">Even granular broadcasting avoids over- or under-fertilized patches.</li><li data-i18n="benUrea2">No crop trampling or stem damage inside tall standing crops.</li><li data-i18n="benUrea3">Better nutrient uptake and less wastage compared to hand throwing.</li></ul></div>
+        <div class="card" style="border-top: 4px solid var(--forest);"><h3 style="margin-bottom:8px;" data-i18n="benLiquidTitle">Liquid Fertilizer & Spray</h3><ul class="benefit-list"><li data-i18n="benLiquid1">Saves water—typically uses roughly 8–10 L per acre instead of heavy knapsack loads.</li><li data-i18n="benLiquid2">Fine micro-droplets coat both leaf surfaces for faster absorption.</li><li data-i18n="benLiquid3">Keeps farmers away from direct chemical inhalation and skin contact.</li></ul></div>
       </div>
     </section>
 
@@ -1256,104 +722,28 @@
     <section id="tab-services" class="tab-panel">
       <h2 class="section-title" data-i18n="servicesHeading">Choose a Drone Service</h2>
       <div class="grid-3">
-        <div class="card service-card selected" data-service="Liquid Spray" data-rate="300">
-          <h3 data-i18n="srvLiquid">Liquid Chemical Spraying</h3>
-          <div class="price-tag">₹300 <small data-i18n="perAcre">/ acre</small></div>
-          <p data-i18n="srvLiquidDesc">Pesticides, fungicides, and liquid nano urea with uniform micro-droplet coverage.</p>
-        </div>
-        <div class="card service-card" data-service="Urea Spreading" data-rate="250">
-          <h3 data-i18n="srvUrea">Urea Spreading</h3>
-          <div class="price-tag">₹250 <small data-i18n="perAcre">/ acre</small></div>
-          <p data-i18n="srvUreaDesc">Even granular fertilizer broadcasting across standing crops in minutes.</p>
-        </div>
-        <div class="card service-card" data-service="Seed Broadcasting" data-rate="150">
-          <h3 data-i18n="srvSeed">Seed Spreading</h3>
-          <div class="price-tag">₹150 <small data-i18n="perAcre">/ acre</small></div>
-          <p data-i18n="srvSeedDesc">Rapid aerial seed sowing for uniform germination and low labor cost.</p>
-        </div>
+        <div class="card service-card selected" data-service="Liquid Spray" data-rate="300"><h3 data-i18n="srvLiquid">Liquid Chemical Spraying</h3><div class="price-tag">₹300 <small data-i18n="perAcre">/ acre</small></div><p data-i18n="srvLiquidDesc">Pesticides, fungicides, and liquid nano urea with uniform micro-droplet coverage.</p></div>
+        <div class="card service-card" data-service="Urea Spreading" data-rate="250"><h3 data-i18n="srvUrea">Urea Spreading</h3><div class="price-tag">₹250 <small data-i18n="perAcre">/ acre</small></div><p data-i18n="srvUreaDesc">Even granular fertilizer broadcasting across standing crops in minutes.</p></div>
+        <div class="card service-card" data-service="Seed Broadcasting" data-rate="150"><h3 data-i18n="srvSeed">Seed Spreading</h3><div class="price-tag">₹150 <small data-i18n="perAcre">/ acre</small></div><p data-i18n="srvSeedDesc">Rapid aerial seed sowing for uniform germination and low labor cost.</p></div>
       </div>
 
       <div class="card booking-form-card">
         <h2 class="section-title" data-i18n="bookFormTitle">Simple Farm Booking Form</h2>
-
         <form id="bookingForm" autocomplete="off">
           <div class="form-grid">
-            <div class="form-group">
-              <label for="serviceType" data-i18n="lblService">Service Type</label>
-              <select id="serviceType">
-                <option value="Liquid Spray" data-rate="300">Liquid Chemical Spraying — ₹300 / acre</option>
-                <option value="Urea Spreading" data-rate="250">Urea Spreading — ₹250 / acre</option>
-                <option value="Seed Broadcasting" data-rate="150">Seed Spreading — ₹150 / acre</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="acres" data-i18n="lblAcres">Total Acres</label>
-              <div class="acres-stepper">
-                <button type="button" id="acresMinus" aria-label="Decrease acres">−</button>
-                <input type="number" id="acres" min="0.5" step="0.5" value="0.5" required />
-                <button type="button" id="acresPlus" aria-label="Increase acres">+</button>
-              </div>
-              <small class="field-hint" data-i18n="acresHint">Starts from 0.5 acre (no upper limit).</small>
-            </div>
-
-            <div class="form-group">
-              <label for="bookingDate" data-i18n="lblDate">Preferred Date</label>
-              <input type="date" id="bookingDate" required />
-              <small class="field-hint" data-i18n="dateHint">Accepts 1-day prior booking up to 10 days from today. No past dates.</small>
-            </div>
-
-            <div class="form-group">
-              <label for="crop" data-i18n="lblCrop">Crop Type</label>
-              <select id="crop">
-                <option value="Mirchi (Chilli)">Mirchi (Chilli)</option>
-                <option value="Cotton">Cotton</option>
-                <option value="Paddy (Rice)">Paddy (Rice)</option>
-                <option value="Corn (Maize)">Corn (Maize)</option>
-                <option value="Sugarcane">Sugarcane</option>
-                <option value="Other">Other</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="farmerName" data-i18n="lblName">Farmer Name</label>
-              <input type="text" id="farmerName" placeholder="e.g. Ramesh Reddy" autocomplete="off" required />
-            </div>
-
-            <div class="form-group">
-              <label for="phone" data-i18n="lblPhone">Mobile Number</label>
-              <input type="tel" id="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" autocomplete="off" required />
-            </div>
-
-            <div class="form-group">
-              <label for="village" data-i18n="lblVillage">Village / Mandal</label>
-              <input type="text" id="village" placeholder="e.g. Vemsoor Mandal, Khammam" autocomplete="off" required />
-            </div>
-
-            <div class="form-group">
-              <label for="agentName"><span data-i18n="lblAgent">Agent Name</span> <span class="optional-tag" data-i18n="lblOptional">(Optional)</span></label>
-              <input type="text" id="agentName" placeholder="Enter agent name if referred" autocomplete="off" />
-            </div>
-
-            <div class="form-group full">
-              <label><span data-i18n="lblGps">Farm GPS Location</span> <span class="optional-tag" data-i18n="lblOptional">(Optional)</span></label>
-              <button type="button" id="gpsBtn" class="btn btn-outline-green btn-full">
-                📍 <span data-i18n="btnGps">Capture GPS Field Location</span>
-              </button>
-              <div id="gpsStatus" class="gps-status" data-i18n="gpsHint">Tap to pin your exact farm coordinates for the drone pilot.</div>
-            </div>
+            <div class="form-group"><label for="serviceType" data-i18n="lblService">Service Type</label><select id="serviceType"><option value="Liquid Spray" data-rate="300">Liquid Chemical Spraying — ₹300 / acre</option><option value="Urea Spreading" data-rate="250">Urea Spreading — ₹250 / acre</option><option value="Seed Broadcasting" data-rate="150">Seed Spreading — ₹150 / acre</option></select></div>
+            <div class="form-group"><label for="acres" data-i18n="lblAcres">Total Acres</label><div class="acres-stepper"><button type="button" id="acresMinus" aria-label="Decrease acres">−</button><input type="number" id="acres" min="0.5" step="0.5" value="0.5" required /><button type="button" id="acresPlus" aria-label="Increase acres">+</button></div><small class="field-hint" data-i18n="acresHint">Starts from 0.5 acre (no upper limit).</small></div>
+            <div class="form-group"><label for="bookingDate" data-i18n="lblDate">Preferred Date</label><input type="date" id="bookingDate" required /><small class="field-hint" data-i18n="dateHint">Accepts 1-day prior booking up to 10 days from today. No past dates.</small></div>
+            <div class="form-group"><label for="crop" data-i18n="lblCrop">Crop Type</label><select id="crop"><option value="Mirchi (Chilli)">Mirchi (Chilli)</option><option value="Cotton">Cotton</option><option value="Paddy (Rice)">Paddy (Rice)</option><option value="Corn (Maize)">Corn (Maize)</option><option value="Sugarcane">Sugarcane</option><option value="Other">Other</option></select></div>
+            <div class="form-group"><label for="farmerName" data-i18n="lblName">Farmer Name</label><input type="text" id="farmerName" placeholder="e.g. Ramesh Reddy" required /></div>
+            <div class="form-group"><label for="phone" data-i18n="lblPhone">Mobile Number</label><input type="tel" id="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required /></div>
+            <div class="form-group"><label for="village" data-i18n="lblVillage">Village / Mandal</label><input type="text" id="village" placeholder="e.g. Vemsoor Mandal, Khammam" required /></div>
+            <div class="form-group"><label for="agentName"><span data-i18n="lblAgent">Agent Name</span> <span class="optional-tag" data-i18n="lblOptional">(Optional)</span></label><input type="text" id="agentName" placeholder="Enter agent name if referred" /></div>
+            <div class="form-group full"><label><span data-i18n="lblGps">Farm GPS Location</span> <span class="optional-tag" data-i18n="lblOptional">(Optional)</span></label><button type="button" id="gpsBtn" class="btn btn-outline-green btn-full">📍 <span data-i18n="btnGps">Capture GPS Field Location</span></button><div id="gpsStatus" class="gps-status" data-i18n="gpsHint">Tap to pin your exact farm coordinates for the drone pilot.</div></div>
           </div>
-
-          <div class="total-box">
-            <span data-i18n="lblTotal">Estimated Total</span>
-            <strong id="totalDisplay">₹150</strong>
-          </div>
-
-          <button type="submit" id="submitBtn" class="btn btn-green btn-full" style="height:50px; font-size:1rem;" data-i18n="btnConfirmBooking">
-            Confirm &amp; WhatsApp Booking
-          </button>
+          <div class="total-box"><span data-i18n="lblTotal">Estimated Total</span><strong id="totalDisplay">₹150</strong></div>
+          <button type="submit" id="submitBtn" class="btn btn-green btn-full" style="height:50px; font-size:1rem;" data-i18n="btnConfirmBooking">Confirm &amp; WhatsApp Booking</button>
         </form>
-
         <div id="bookingSuccessCard" class="booking-success-card" role="status" aria-live="polite">
           <div class="success-badge">✓</div>
           <h3 data-i18n="bookedTitle">Service Booked Successfully!</h3>
@@ -1370,39 +760,18 @@
     <!-- TAB 3: CONTACT -->
     <section id="tab-contact" class="tab-panel">
       <div class="grid-3">
-        <div class="card">
-          <h3 data-i18n="contactCall">Direct Call</h3>
-          <p style="margin:8px 0;color:var(--muted);">+91 90634 85377</p>
-          <a href="tel:+919063485377" class="btn btn-green btn-full" data-i18n="btnCallNow">Call Now</a>
-        </div>
-        <div class="card">
-          <h3 data-i18n="contactWhatsapp">WhatsApp Dispatch</h3>
-          <p style="margin:8px 0;color:var(--muted);" data-i18n="waSub">Fastest booking response</p>
-          <a id="waDirectLink" href="https://wa.me/919063485377" target="_blank" rel="noopener" class="btn btn-yellow btn-full" data-i18n="btnChatWa">Chat on WhatsApp</a>
-        </div>
-        <div class="card">
-          <h3 data-i18n="contactEmail">Email Us</h3>
-          <p style="margin:8px 0;color:var(--muted);">contact@apexdronesspray.in</p>
-          <a href="mailto:contact@apexdronesspray.in" class="btn btn-outline-green btn-full" data-i18n="btnSendEmail">Send Email</a>
-        </div>
+        <div class="card"><h3 data-i18n="contactCall">Direct Call</h3><p style="margin:8px 0;color:var(--muted);">+91 90634 85377</p><a href="tel:+919063485377" class="btn btn-green btn-full" data-i18n="btnCallNow">Call Now</a></div>
+        <div class="card"><h3 data-i18n="contactWhatsapp">WhatsApp Dispatch</h3><p style="margin:8px 0;color:var(--muted);" data-i18n="waSub">Fastest booking response</p><a id="waDirectLink" href="https://wa.me/919063485377" target="_blank" rel="noopener" class="btn btn-yellow btn-full" data-i18n="btnChatWa">Chat on WhatsApp</a></div>
+        <div class="card"><h3 data-i18n="contactEmail">Email Us</h3><p style="margin:8px 0;color:var(--muted);">contact@apexdronesspray.in</p><a href="mailto:contact@apexdronesspray.in" class="btn btn-outline-green btn-full" data-i18n="btnSendEmail">Send Email</a></div>
       </div>
 
       <div class="grid-2">
         <div class="card">
           <h2 class="section-title" data-i18n="inquiryTitle">Quick Callback Request</h2>
           <form id="callbackForm">
-            <div class="form-group" style="margin-bottom:12px;">
-              <label for="cbName" data-i18n="lblName">Farmer Name</label>
-              <input type="text" id="cbName" placeholder="e.g. Ramesh Reddy" required />
-            </div>
-            <div class="form-group" style="margin-bottom:12px;">
-              <label for="cbPhone" data-i18n="lblPhone">Mobile Number</label>
-              <input type="tel" id="cbPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required />
-            </div>
-            <div class="form-group" style="margin-bottom:12px;">
-              <label for="cbMsg" data-i18n="lblMsg">Message / Village</label>
-              <textarea id="cbMsg" rows="3" placeholder="Tell us your village, crop & acreage..."></textarea>
-            </div>
+            <div class="form-group" style="margin-bottom:12px;"><label for="cbName" data-i18n="lblName">Farmer Name</label><input type="text" id="cbName" placeholder="e.g. Ramesh Reddy" required /></div>
+            <div class="form-group" style="margin-bottom:12px;"><label for="cbPhone" data-i18n="lblPhone">Mobile Number</label><input type="tel" id="cbPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required /></div>
+            <div class="form-group" style="margin-bottom:12px;"><label for="cbMsg" data-i18n="lblMsg">Message / Village</label><textarea id="cbMsg" rows="3" placeholder="Tell us your village, crop & acreage..."></textarea></div>
             <button type="submit" class="btn btn-green btn-full" data-i18n="btnCallback">Request Callback on WhatsApp</button>
           </form>
         </div>
@@ -1410,84 +779,35 @@
         <div class="card">
           <h2 class="section-title" data-i18n="areasTitle">Service Areas & FAQ</h2>
           <p style="margin-bottom:14px;color:var(--muted);" data-i18n="areasText">Serving farmers across Andhra Pradesh & Telangana — Vijayawada, Vemsoor, Khammam, Penuballi, and nearby mandals. Operating hours: 6:00 AM – 6:30 PM daily.</p>
-
-          <details class="faq-item" open>
-            <summary data-i18n="faq1Q">How much water is needed per acre?</summary>
-            <p data-i18n="faq1A">Typically around 8–10 liters of water per acre depending on crop density and chemical instructions.</p>
-          </details>
-          <details class="faq-item">
-            <summary data-i18n="faq2Q">How do I pay for the service?</summary>
-            <p data-i18n="faq2A">Pay directly after spraying via UPI (PhonePe / Google Pay) or cash.</p>
-          </details>
-          <details class="faq-item">
-            <summary data-i18n="faq3Q">What if it is windy or raining?</summary>
-            <p data-i18n="faq3A">For safety and spray accuracy, we reschedule free of charge during heavy wind or rain.</p>
-          </details>
+          <details class="faq-item" open><summary data-i18n="faq1Q">How much water is needed per acre?</summary><p data-i18n="faq1A">Typically around 8–10 liters of water per acre depending on crop density and chemical instructions.</p></details>
+          <details class="faq-item"><summary data-i18n="faq2Q">How do I pay for the service?</summary><p data-i18n="faq2A">Pay directly after spraying via UPI (PhonePe / Google Pay) or cash.</p></details>
+          <details class="faq-item"><summary data-i18n="faq3Q">What if it is windy or raining?</summary><p data-i18n="faq3A">For safety and spray accuracy, we reschedule free of charge during heavy wind or rain.</p></details>
         </div>
       </div>
 
       <div class="grid-2">
-        <!-- Feedback Section -->
         <div class="card">
           <h2 class="section-title" data-i18n="feedbackTitle">Feedback</h2>
           <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;" data-i18n="feedbackDesc">Share your experience with our drone spraying quality, pricing, or scheduling.</p>
           <form id="feedbackForm">
-            <div class="form-group" style="margin-bottom:12px;">
-              <label for="fbName" data-i18n="lblName">Farmer Name</label>
-              <input type="text" id="fbName" placeholder="e.g. Ramesh Reddy" required />
-            </div>
-            <div class="form-group" style="margin-bottom:12px;">
-              <label for="fbPhone" data-i18n="lblPhone">Mobile Number</label>
-              <input type="tel" id="fbPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required />
-            </div>
-            <div class="form-group" style="margin-bottom:12px;">
-              <label for="fbRating" data-i18n="lblRating">Rating</label>
-              <select id="fbRating">
-                <option value="5 - Excellent">5 ★ — Excellent</option>
-                <option value="4 - Good">4 ★ — Good</option>
-                <option value="3 - Average">3 ★ — Average</option>
-                <option value="2 - Needs Improvement">2 ★ — Needs Improvement</option>
-                <option value="1 - Poor">1 ★ — Poor</option>
-              </select>
-            </div>
-            <div class="form-group" style="margin-bottom:12px;">
-              <label for="fbMsg" data-i18n="lblFeedback">Your Feedback</label>
-              <textarea id="fbMsg" rows="3" placeholder="Write your feedback..." required></textarea>
-            </div>
+            <div class="form-group" style="margin-bottom:12px;"><label for="fbName" data-i18n="lblName">Farmer Name</label><input type="text" id="fbName" placeholder="e.g. Ramesh Reddy" required /></div>
+            <div class="form-group" style="margin-bottom:12px;"><label for="fbPhone" data-i18n="lblPhone">Mobile Number</label><input type="tel" id="fbPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required /></div>
+            <div class="form-group" style="margin-bottom:12px;"><label for="fbRating" data-i18n="lblRating">Rating</label><select id="fbRating"><option value="5 - Excellent">5 ★ — Excellent</option><option value="4 - Good">4 ★ — Good</option><option value="3 - Average">3 ★ — Average</option><option value="2 - Needs Improvement">2 ★ — Needs Improvement</option><option value="1 - Poor">1 ★ — Poor</option></select></div>
+            <div class="form-group" style="margin-bottom:12px;"><label for="fbMsg" data-i18n="lblFeedback">Your Feedback</label><textarea id="fbMsg" rows="3" placeholder="Write your feedback..." required></textarea></div>
             <button type="submit" class="btn btn-green btn-full" data-i18n="btnSubmitFeedback">Submit Feedback</button>
           </form>
           <div id="feedbackStatus" class="status-note" role="status" aria-live="polite"></div>
         </div>
 
-        <!-- Complaints Section -->
         <div class="card">
           <h2 class="section-title" data-i18n="complaintsTitle">Complaints (Agent, Operator & Helper)</h2>
           <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;" data-i18n="complaintsDesc">Report any issue related to the field agent, drone operator, or helper.</p>
           <form id="complaintForm">
-            <div class="form-group" style="margin-bottom:12px;">
-              <label for="cmpRole" data-i18n="lblComplaintRole">Complaint Against</label>
-              <select id="cmpRole" required>
-                <option value="Agent">Agent</option>
-                <option value="Operator">Operator</option>
-                <option value="Helper">Helper</option>
-              </select>
-            </div>
-            <div class="form-group" style="margin-bottom:12px;">
-              <label for="cmpName" data-i18n="lblName">Farmer Name</label>
-              <input type="text" id="cmpName" placeholder="e.g. Ramesh Reddy" required />
-            </div>
-            <div class="form-group" style="margin-bottom:12px;">
-              <label for="cmpPhone" data-i18n="lblPhone">Mobile Number</label>
-              <input type="tel" id="cmpPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required />
-            </div>
-            <div class="form-group" style="margin-bottom:12px;">
-              <label for="cmpStaffName"><span data-i18n="lblStaffName">Staff Name</span> <span class="optional-tag" data-i18n="lblOptional">(Optional)</span></label>
-              <input type="text" id="cmpStaffName" placeholder="Agent / Operator / Helper name" />
-            </div>
-            <div class="form-group" style="margin-bottom:12px;">
-              <label for="cmpMsg" data-i18n="lblComplaintDetails">Complaint Details</label>
-              <textarea id="cmpMsg" rows="3" placeholder="Describe the complaint clearly..." required></textarea>
-            </div>
+            <div class="form-group" style="margin-bottom:12px;"><label for="cmpRole" data-i18n="lblComplaintRole">Complaint Against</label><select id="cmpRole" required><option value="Agent">Agent</option><option value="Operator">Operator</option><option value="Helper">Helper</option></select></div>
+            <div class="form-group" style="margin-bottom:12px;"><label for="cmpName" data-i18n="lblName">Farmer Name</label><input type="text" id="cmpName" placeholder="e.g. Ramesh Reddy" required /></div>
+            <div class="form-group" style="margin-bottom:12px;"><label for="cmpPhone" data-i18n="lblPhone">Mobile Number</label><input type="tel" id="cmpPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required /></div>
+            <div class="form-group" style="margin-bottom:12px;"><label for="cmpStaffName"><span data-i18n="lblStaffName">Staff Name</span> <span class="optional-tag" data-i18n="lblOptional">(Optional)</span></label><input type="text" id="cmpStaffName" placeholder="Agent / Operator / Helper name" /></div>
+            <div class="form-group" style="margin-bottom:12px;"><label for="cmpMsg" data-i18n="lblComplaintDetails">Complaint Details</label><textarea id="cmpMsg" rows="3" placeholder="Describe the complaint clearly..." required></textarea></div>
             <button type="submit" class="btn btn-danger btn-full" data-i18n="btnSubmitComplaint">Submit Complaint</button>
           </form>
           <div id="complaintStatus" class="status-note" role="status" aria-live="polite"></div>
@@ -1513,82 +833,29 @@
           <div id="signedOutView">
             <p style="color:var(--muted);margin-bottom:16px;font-size:0.92rem;" data-i18n="signInDesc">Keep your name, mobile number, and default village handy for quick actions and preferences.</p>
             <form id="loginForm">
-              <div class="form-group" style="margin-bottom:14px;">
-                <label for="loginName" data-i18n="lblFullName">Full Name</label>
-                <input type="text" id="loginName" placeholder="e.g. Ramesh Reddy" required />
-              </div>
-              <div class="form-group" style="margin-bottom:14px;">
-                <label for="loginPhone" data-i18n="lblPhone">Mobile Number</label>
-                <input type="tel" id="loginPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required />
-              </div>
-              <div class="form-group" style="margin-bottom:14px;">
-                <label for="loginVillage" data-i18n="lblVillage">Village / Mandal</label>
-                <input type="text" id="loginVillage" placeholder="e.g. Vemsoor Mandal, Khammam" required />
-              </div>
-              <div class="form-group" style="margin-bottom:18px;">
-                <label data-i18n="lblRole">Role</label>
-                <div class="role-pills" id="loginRolePills">
-                  <button type="button" class="role-pill-btn active" data-role="Farmer">Farmer</button>
-                  <button type="button" class="role-pill-btn" data-role="Village Agent">Village Agent</button>
-                </div>
-                <input type="hidden" id="loginRole" value="Farmer" />
-              </div>
+              <div class="form-group" style="margin-bottom:14px;"><label for="loginName" data-i18n="lblFullName">Full Name</label><input type="text" id="loginName" placeholder="e.g. Ramesh Reddy" required /></div>
+              <div class="form-group" style="margin-bottom:14px;"><label for="loginPhone" data-i18n="lblPhone">Mobile Number</label><input type="tel" id="loginPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required /></div>
+              <div class="form-group" style="margin-bottom:14px;"><label for="loginVillage" data-i18n="lblVillage">Village / Mandal</label><input type="text" id="loginVillage" placeholder="e.g. Vemsoor Mandal, Khammam" required /></div>
+              <div class="form-group" style="margin-bottom:18px;"><label data-i18n="lblRole">Role</label><div class="role-pills" id="loginRolePills"><button type="button" class="role-pill-btn active" data-role="Farmer">Farmer</button><button type="button" class="role-pill-btn" data-role="Village Agent">Village Agent</button></div><input type="hidden" id="loginRole" value="Farmer" /></div>
               <button type="submit" class="btn btn-green btn-full" style="height:48px;" data-i18n="btnSignIn">Save My Profile</button>
             </form>
           </div>
 
           <div id="signedInView" style="display:none;">
-            <div class="profile-header">
-              <div id="avatarInitials" class="avatar">AD</div>
-              <div>
-                <h3 id="profileDisplayName" style="color:var(--forest);">Farmer</h3>
-                <span id="profileDisplayMeta" style="font-size:0.86rem;color:var(--muted);">Farmer · Vijayawada</span>
-              </div>
-            </div>
-
+            <div class="profile-header"><div id="avatarInitials" class="avatar">AD</div><div><h3 id="profileDisplayName">Farmer</h3><span id="profileDisplayMeta" style="font-size:0.86rem;color:var(--muted);">Farmer · Vijayawada</span></div></div>
             <div class="profile-quick-actions">
               <button type="button" id="quickBookBtn" class="btn btn-yellow" data-i18n="btnQuickBook">Book New Spray</button>
               <a href="tel:+919063485377" class="btn btn-green" data-i18n="btnCallNow">Call Dispatch</a>
               <a id="profileWaLink" href="https://wa.me/919063485377" target="_blank" rel="noopener" class="btn btn-outline-green" data-i18n="btnChatWa">WhatsApp</a>
             </div>
-
-            <div id="lastBookingBox" class="last-booking-box">
-              <strong data-i18n="lastBookingTitle">Last Booking:</strong>
-              <span id="lastBookingText" data-i18n="noLastBooking">No bookings recorded on this device yet.</span>
-            </div>
-
+            <div id="lastBookingBox" class="last-booking-box"><strong data-i18n="lastBookingTitle">Last Booking:</strong> <span id="lastBookingText" data-i18n="noLastBooking">No bookings recorded on this device yet.</span></div>
             <form id="profileSettingsForm">
-              <div class="form-group" style="margin-bottom:12px;">
-                <label for="profName" data-i18n="lblFullName">Full Name</label>
-                <input type="text" id="profName" required />
-              </div>
-              <div class="form-group" style="margin-bottom:12px;">
-                <label for="profPhone" data-i18n="lblPhone">Mobile Number</label>
-                <input type="tel" id="profPhone" pattern="[0-9]{10}" required />
-              </div>
-              <div class="form-group" style="margin-bottom:12px;">
-                <label for="profVillage" data-i18n="lblDefaultVillage">Default Village / Mandal</label>
-                <input type="text" id="profVillage" required />
-              </div>
-              <div class="form-group" style="margin-bottom:12px;">
-                <label data-i18n="lblRole">Role</label>
-                <div class="role-pills" id="profRolePills">
-                  <button type="button" class="role-pill-btn active" data-role="Farmer">Farmer</button>
-                  <button type="button" class="role-pill-btn" data-role="Village Agent">Village Agent</button>
-                </div>
-                <input type="hidden" id="profRole" value="Farmer" />
-              </div>
-              <div class="form-group" style="margin-bottom:12px;">
-                <label for="profAcres" data-i18n="lblSavedAcres">Default Acres</label>
-                <input type="number" id="profAcres" min="0.5" step="0.5" value="0.5" />
-              </div>
-              <div class="form-group" style="margin-bottom:16px;">
-                <label for="profLang" data-i18n="lblPrefLang">Preferred Language</label>
-                <select id="profLang">
-                  <option value="en">English</option>
-                  <option value="te">తెలుగు (Telugu)</option>
-                </select>
-              </div>
+              <div class="form-group" style="margin-bottom:12px;"><label for="profName" data-i18n="lblFullName">Full Name</label><input type="text" id="profName" required /></div>
+              <div class="form-group" style="margin-bottom:12px;"><label for="profPhone" data-i18n="lblPhone">Mobile Number</label><input type="tel" id="profPhone" pattern="[0-9]{10}" required /></div>
+              <div class="form-group" style="margin-bottom:12px;"><label for="profVillage" data-i18n="lblDefaultVillage">Default Village / Mandal</label><input type="text" id="profVillage" required /></div>
+              <div class="form-group" style="margin-bottom:12px;"><label data-i18n="lblRole">Role</label><div class="role-pills" id="profRolePills"><button type="button" class="role-pill-btn active" data-role="Farmer">Farmer</button><button type="button" class="role-pill-btn" data-role="Village Agent">Village Agent</button></div><input type="hidden" id="profRole" value="Farmer" /></div>
+              <div class="form-group" style="margin-bottom:12px;"><label for="profAcres" data-i18n="lblSavedAcres">Default Acres</label><input type="number" id="profAcres" min="0.5" step="0.5" value="0.5" /></div>
+              <div class="form-group" style="margin-bottom:16px;"><label for="profLang" data-i18n="lblPrefLang">Preferred Language</label><select id="profLang"><option value="en">English</option><option value="te">తెలుగు (Telugu)</option></select></div>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
                 <button type="submit" class="btn btn-green" style="flex:1;" data-i18n="btnSaveSettings">Save Settings</button>
                 <button type="button" id="signOutBtn" class="btn btn-danger" style="flex:1;" data-i18n="btnSignOut">Clear Saved Profile</button>
@@ -1602,23 +869,9 @@
 
   <footer>
     <div class="footer-inner">
-      <div>
-        <h4 style="font-size:1.1rem;">Apex Drones Spray</h4>
-        <p style="font-size:0.86rem;max-width:340px;" data-i18n="footerAbout">Fast, precision agricultural drone spraying across Andhra Pradesh & Telangana. Book in seconds with GPS field pinning.</p>
-      </div>
-      <div>
-        <h4 data-i18n="footerLinks">Quick Links</h4>
-        <button type="button" class="footer-link" data-tab-target="company" data-i18n="tabCompany">Company Info</button>
-        <button type="button" class="footer-link" data-tab-target="services" data-i18n="tabServices">Bookings</button>
-        <button type="button" class="footer-link" data-tab-target="contact" data-i18n="tabContact">Contact</button>
-        <button type="button" class="footer-link" data-tab-target="profile" data-i18n="tabProfile">Profile Settings</button>
-      </div>
-      <div>
-        <h4 data-i18n="footerServices">Services</h4>
-        <button type="button" class="footer-link" data-book-service="Liquid Spray">Liquid Chemical Spraying — ₹300/acre</button>
-        <button type="button" class="footer-link" data-book-service="Urea Spreading">Urea Spreading — ₹250/acre</button>
-        <button type="button" class="footer-link" data-book-service="Seed Broadcasting">Seed Spreading — ₹150/acre</button>
-      </div>
+      <div><h4 style="font-size:1.1rem;">Apex Drones Spray</h4><p style="font-size:0.86rem;max-width:340px;" data-i18n="footerAbout">Fast, precision agricultural drone spraying across Andhra Pradesh & Telangana. Book in seconds with GPS field pinning.</p></div>
+      <div><h4 data-i18n="footerLinks">Quick Links</h4><button type="button" class="footer-link" data-tab-target="company" data-i18n="tabCompany">Company Info</button><button type="button" class="footer-link" data-tab-target="services" data-i18n="tabServices">Bookings</button><button type="button" class="footer-link" data-tab-target="contact" data-i18n="tabContact">Contact</button><button type="button" class="footer-link" data-tab-target="profile" data-i18n="tabProfile">Profile Settings</button></div>
+      <div><h4 data-i18n="footerServices">Services</h4><button type="button" class="footer-link" data-book-service="Liquid Spray">Liquid Chemical Spraying — ₹300/acre</button><button type="button" class="footer-link" data-book-service="Urea Spreading">Urea Spreading — ₹250/acre</button><button type="button" class="footer-link" data-book-service="Seed Broadcasting">Seed Spreading — ₹150/acre</button></div>
     </div>
     <div class="copyright">© 2026 Apex Drones Spray · apexdronesspray.in</div>
   </footer>
@@ -1633,458 +886,174 @@
     const VALID_TABS = ["company", "services", "contact", "profile"];
     const CROP_AUTO_MS = 6500;
     const CROP_GLIDE_MS = 950;
-
-    const SERVICE_RATES = {
-      "Liquid Spray": 300,
-      "Urea Spreading": 250,
-      "Seed Broadcasting": 150
-    };
+    const SERVICE_RATES = { "Liquid Spray": 300, "Urea Spreading": 250, "Seed Broadcasting": 150 };
 
     const I18N = {
       en: {
-        tagline: "Precision Agricultural Spraying",
-        tabCompany: "Company Info",
-        tabServices: "Bookings",
-        tabContact: "Contact",
-        tabProfile: "Profile Settings",
-        heroBadge: "AP & Telangana Drone Spraying",
-        heroTitle: "Fast, Uniform & Affordable Agricultural Drone Spraying",
+        tagline: "Precision Agricultural Spraying", tabCompany: "Company Info", tabServices: "Bookings", tabContact: "Contact", tabProfile: "Profile Settings",
+        heroBadge: "AP & Telangana Drone Spraying", heroTitle: "Fast, Uniform & Affordable Agricultural Drone Spraying",
         heroDesc: "Save water, time, and labor with our 20-liter heavy-lift spraying drones. Liquid pesticides, nano urea, and seed broadcasting delivered directly to your farm.",
-        ctaBook: "Book Drone Service",
-        ctaBookShort: "Book Now",
-        ctaContact: "Call / WhatsApp",
-        ourServicesTitle: "Our Drone Services",
-        contractBadge: "Save More with Contracts",
-        contractTitle: "6-Month & 1-Year Service Contracts",
+        ctaBook: "Book Drone Service", ctaBookShort: "Book Now", ctaContact: "Call / WhatsApp", ourServicesTitle: "Our Drone Services",
+        contractBadge: "Save More with Contracts", contractTitle: "6-Month & 1-Year Service Contracts",
         contractDesc: "Need regular spraying across the crop season? Choose a 6-month or 1-year service contract for Liquid Chemical Spraying, Urea Spreading, or Seed Spreading and enjoy special price reductions per acre along with priority scheduling.",
         contractNote: "Interested? Contact us via phone call, email, or through our village agent to get your discounted contract quote.",
-        btnCallContract: "Call (+91 90634 85377)",
-        btnContactAgent: "Contact Agent / WhatsApp",
-        benefitsTitle: "Benefits",
-        benSeedTitle: "Seed Spreading",
-        benSeed1: "Uniform seed distribution across the entire field for even germination.",
-        benSeed2: "Covers acres in minutes, significantly lowering manual labor costs.",
-        benSeed3: "Reaches wet, muddy, or uneven plots without compacting the soil.",
-        benUreaTitle: "Urea Spreading",
-        benUrea1: "Even granular broadcasting avoids over- or under-fertilized patches.",
-        benUrea2: "No crop trampling or stem damage inside tall standing crops.",
-        benUrea3: "Better nutrient uptake and less wastage compared to hand throwing.",
-        benLiquidTitle: "Liquid Fertilizer & Spray",
-        benLiquid1: "Saves water—typically uses roughly 8–10 L per acre instead of heavy knapsack loads.",
-        benLiquid2: "Fine micro-droplets coat both leaf surfaces for faster absorption.",
-        benLiquid3: "Keeps farmers away from direct chemical inhalation and skin contact.",
-        statTank: "Heavy-Lift Spray Tank Capacity",
-        statPrice: "Transparent Pricing Per Acre",
-        statUniform: "Micro-Droplet",
-        statUniformDesc: "Even Coverage & Less Chemical Contact",
-        howTitle: "How It Works",
-        step1Title: "Select Service & Acres",
-        step1Desc: "Pick Liquid Spray, Urea Spreading, or Seed Broadcasting and enter your total acreage.",
-        step2Title: "Pin Farm GPS Location",
-        step2Desc: "Tap once to capture your field coordinates so our pilot reaches the exact plot easily.",
-        step3Title: "Fast Aerial Spraying",
-        step3Desc: "Your booking saves to our dispatch sheet and confirms directly on WhatsApp.",
-        cropsTitle: "Crops We Cover",
-        cropMirchi: "Mirchi (Chilli)",
-        cropCotton: "Cotton",
-        cropPaddy: "Paddy (Rice)",
-        cropCorn: "Corn (Maize)",
-        cropSugarcane: "Sugarcane",
-        cropPulses: "Pulses & Vegetables",
+        btnCallContract: "Call (+91 90634 85377)", btnContactAgent: "Contact Agent / WhatsApp", benefitsTitle: "Benefits",
+        benSeedTitle: "Seed Spreading", benSeed1: "Uniform seed distribution across the entire field for even germination.", benSeed2: "Covers acres in minutes, significantly lowering manual labor costs.", benSeed3: "Reaches wet, muddy, or uneven plots without compacting the soil.",
+        benUreaTitle: "Urea Spreading", benUrea1: "Even granular broadcasting avoids over- or under-fertilized patches.", benUrea2: "No crop trampling or stem damage inside tall standing crops.", benUrea3: "Better nutrient uptake and less wastage compared to hand throwing.",
+        benLiquidTitle: "Liquid Fertilizer & Spray", benLiquid1: "Saves water—typically uses roughly 8–10 L per acre instead of heavy knapsack loads.", benLiquid2: "Fine micro-droplets coat both leaf surfaces for faster absorption.", benLiquid3: "Keeps farmers away from direct chemical inhalation and skin contact.",
+        statTank: "Heavy-Lift Spray Tank Capacity", statPrice: "Transparent Pricing Per Acre", statUniform: "Micro-Droplet", statUniformDesc: "Even Coverage & Less Chemical Contact",
+        howTitle: "How It Works", step1Title: "Select Service & Acres", step1Desc: "Pick Liquid Spray, Urea Spreading, or Seed Broadcasting and enter your total acreage.",
+        step2Title: "Pin Farm GPS Location", step2Desc: "Tap once to capture your field coordinates so our pilot reaches the exact plot easily.",
+        step3Title: "Fast Aerial Spraying", step3Desc: "Your booking saves to our dispatch sheet and confirms directly on WhatsApp.",
+        cropsTitle: "Crops We Cover", cropMirchi: "Mirchi (Chilli)", cropCotton: "Cotton", cropPaddy: "Paddy (Rice)", cropCorn: "Corn (Maize)", cropSugarcane: "Sugarcane", cropPulses: "Pulses & Vegetables",
         cropMirchiDesc: "Targeted micro-droplet spraying for thrips, mites, and leaf curl control without damaging standing plants.",
         cropCottonDesc: "Uniform canopy coverage across boll and flowering stages with fast turnaround across large plots.",
         cropPaddyDesc: "Fast foliar nano urea, fungicide, and broadcast coverage over flooded or wet paddy fields with zero soil compaction.",
         cropCornDesc: "Aerial nutrient and pesticide application above tall stalks with zero trampling loss.",
         cropSugarcaneDesc: "Deep row-to-row mist penetration in dense cane blocks where tractors and workers cannot enter.",
         cropPulsesDesc: "Gentle, low-drift spraying for trellised beans, leafy greens, and mixed vegetable beds.",
-        servicesHeading: "Choose a Drone Service",
-        perAcre: "/ acre",
-        srvLiquid: "Liquid Chemical Spraying",
-        srvLiquidDesc: "Pesticides, fungicides, and liquid nano urea with uniform micro-droplet coverage.",
-        srvUrea: "Urea Spreading",
-        srvUreaDesc: "Even granular fertilizer broadcasting across standing crops in minutes.",
-        srvSeed: "Seed Spreading",
-        srvSeedDesc: "Rapid aerial seed sowing for uniform germination and low labor cost.",
-        bookFormTitle: "Simple Farm Booking Form",
-        lblService: "Service Type",
-        lblAcres: "Total Acres",
-        acresHint: "Starts from 0.5 acre (no upper limit).",
-        lblDate: "Preferred Date",
-        dateHint: "Accepts 1-day prior booking up to 10 days from today. No past dates.",
-        lblCrop: "Crop Type",
-        lblName: "Farmer Name",
-        lblPhone: "Mobile Number",
-        lblVillage: "Village / Mandal",
-        lblAgent: "Agent Name",
-        lblOptional: "(Optional)",
-        lblGps: "Farm GPS Location",
-        btnGps: "Capture GPS Field Location",
-        gpsHint: "Tap to pin your exact farm coordinates for the drone pilot.",
-        lblTotal: "Estimated Total",
-        btnConfirmBooking: "Confirm & WhatsApp Booking",
-        bookedTitle: "Service Booked Successfully!",
-        bookedMsg: "Our operator will contact you on your booked date. Kindly confirm the time to get the service.",
-        btnReopenWa: "Open WhatsApp Again",
-        btnBookAnother: "Book Another Service",
-        contactCall: "Direct Call",
-        btnCallNow: "Call Now",
-        contactWhatsapp: "WhatsApp Dispatch",
-        waSub: "Fastest booking response",
-        btnChatWa: "Chat on WhatsApp",
-        contactEmail: "Email Us",
-        btnSendEmail: "Send Email",
-        inquiryTitle: "Quick Callback Request",
-        lblMsg: "Message / Village",
-        btnCallback: "Request Callback on WhatsApp",
-        areasTitle: "Service Areas & FAQ",
+        servicesHeading: "Choose a Drone Service", perAcre: "/ acre", srvLiquid: "Liquid Chemical Spraying", srvLiquidDesc: "Pesticides, fungicides, and liquid nano urea with uniform micro-droplet coverage.",
+        srvUrea: "Urea Spreading", srvUreaDesc: "Even granular fertilizer broadcasting across standing crops in minutes.", srvSeed: "Seed Spreading", srvSeedDesc: "Rapid aerial seed sowing for uniform germination and low labor cost.",
+        bookFormTitle: "Simple Farm Booking Form", lblService: "Service Type", lblAcres: "Total Acres", acresHint: "Starts from 0.5 acre (no upper limit).", lblDate: "Preferred Date", dateHint: "Accepts 1-day prior booking up to 10 days from today. No past dates.",
+        lblCrop: "Crop Type", lblName: "Farmer Name", lblPhone: "Mobile Number", lblVillage: "Village / Mandal", lblAgent: "Agent Name", lblOptional: "(Optional)", lblGps: "Farm GPS Location", btnGps: "Capture GPS Field Location",
+        gpsHint: "Tap to pin your exact farm coordinates for the drone pilot.", lblTotal: "Estimated Total", btnConfirmBooking: "Confirm & WhatsApp Booking", bookedTitle: "Service Booked Successfully!",
+        bookedMsg: "Our operator will contact you on your booked date. Kindly confirm the time to get the service.", btnReopenWa: "Open WhatsApp Again", btnBookAnother: "Book Another Service",
+        contactCall: "Direct Call", btnCallNow: "Call Now", contactWhatsapp: "WhatsApp Dispatch", waSub: "Fastest booking response", btnChatWa: "Chat on WhatsApp", contactEmail: "Email Us", btnSendEmail: "Send Email",
+        inquiryTitle: "Quick Callback Request", lblMsg: "Message / Village", btnCallback: "Request Callback on WhatsApp", areasTitle: "Service Areas & FAQ",
         areasText: "Serving farmers across Andhra Pradesh & Telangana — Vijayawada, Vemsoor, Khammam, Penuballi, and nearby mandals. Operating hours: 6:00 AM – 6:30 PM daily.",
-        faq1Q: "How much water is needed per acre?",
-        faq1A: "Typically around 8–10 liters of water per acre depending on crop density and chemical instructions.",
-        faq2Q: "How do I pay for the service?",
-        faq2A: "Pay directly after spraying via UPI (PhonePe / Google Pay) or cash.",
-        faq3Q: "What if it is windy or raining?",
-        faq3A: "For safety and spray accuracy, we reschedule free of charge during heavy wind or rain.",
-        feedbackTitle: "Feedback",
-        feedbackDesc: "Share your experience with our drone spraying quality, pricing, or scheduling.",
-        lblRating: "Rating",
-        lblFeedback: "Your Feedback",
-        btnSubmitFeedback: "Submit Feedback",
-        complaintsTitle: "Complaints (Agent, Operator & Helper)",
-        complaintsDesc: "Report any issue related to the field agent, drone operator, or helper.",
-        lblComplaintRole: "Complaint Against",
-        lblStaffName: "Staff Name",
-        lblComplaintDetails: "Complaint Details",
-        btnSubmitComplaint: "Submit Complaint",
-        signInTitle: "Save My Farmer Profile",
-        profileReassurance: "No password needed — stored privately on your device.",
-        localDeviceBadge: "Saved on this device",
-        signInDesc: "Keep your name, mobile number, and default village handy for quick actions and preferences.",
-        lblFullName: "Full Name",
-        lblRole: "Role",
-        btnSignIn: "Save My Profile",
-        btnQuickBook: "Book New Spray",
-        lastBookingTitle: "Last Booking:",
-        noLastBooking: "No bookings recorded on this device yet.",
-        lblDefaultVillage: "Default Village / Mandal",
-        lblSavedAcres: "Default Acres",
-        lblPrefLang: "Preferred Language",
-        btnSaveSettings: "Save Settings",
-        btnSignOut: "Clear Saved Profile",
-        footerAbout: "Fast, precision agricultural drone spraying across Andhra Pradesh & Telangana. Book in seconds with GPS field pinning.",
-        footerLinks: "Quick Links",
-        footerServices: "Services"
+        faq1Q: "How much water is needed per acre?", faq1A: "Typically around 8–10 liters of water per acre depending on crop density and chemical instructions.", faq2Q: "How do I pay for the service?", faq2A: "Pay directly after spraying via UPI (PhonePe / Google Pay) or cash.", faq3Q: "What if it is windy or raining?", faq3A: "For safety and spray accuracy, we reschedule free of charge during heavy wind or rain.",
+        feedbackTitle: "Feedback", feedbackDesc: "Share your experience with our drone spraying quality, pricing, or scheduling.", lblRating: "Rating", lblFeedback: "Your Feedback", btnSubmitFeedback: "Submit Feedback",
+        complaintsTitle: "Complaints (Agent, Operator & Helper)", complaintsDesc: "Report any issue related to the field agent, drone operator, or helper.", lblComplaintRole: "Complaint Against", lblStaffName: "Staff Name", lblComplaintDetails: "Complaint Details", btnSubmitComplaint: "Submit Complaint",
+        signInTitle: "Save My Farmer Profile", profileReassurance: "No password needed — stored privately on your device.", localDeviceBadge: "Saved on this device",
+        signInDesc: "Keep your name, mobile number, and default village handy for quick actions and preferences.", lblFullName: "Full Name", lblRole: "Role", btnSignIn: "Save My Profile", btnQuickBook: "Book New Spray",
+        lastBookingTitle: "Last Booking:", noLastBooking: "No bookings recorded on this device yet.", lblDefaultVillage: "Default Village / Mandal", lblSavedAcres: "Default Acres", lblPrefLang: "Preferred Language",
+        btnSaveSettings: "Save Settings", btnSignOut: "Clear Saved Profile", footerAbout: "Fast, precision agricultural drone spraying across Andhra Pradesh & Telangana. Book in seconds with GPS field pinning.", footerLinks: "Quick Links", footerServices: "Services"
       },
       te: {
-        tagline: "ఖచ్చితమైన వ్యవసాయ డ్రోన్ స్ప్రేయింగ్",
-        tabCompany: "కంపెనీ వివరాలు",
-        tabServices: "బుకింగ్స్",
-        tabContact: "సంప్రదించండి",
-        tabProfile: "ప్రొఫైల్ సెట్టింగ్స్",
-        heroBadge: "ఏపీ & తెలంగాణ డ్రోన్ స్ప్రేయింగ్",
-        heroTitle: "వేగవంతమైన, సమానమైన మరియు సరసమైన డ్రోన్ స్ప్రేయింగ్",
+        tagline: "ఖచ్చితమైన వ్యవసాయ డ్రోన్ స్ప్రేయింగ్", tabCompany: "కంపెనీ వివరాలు", tabServices: "బుకింగ్స్", tabContact: "సంప్రదించండి", tabProfile: "ప్రొఫైల్ సెట్టింగ్స్",
+        heroBadge: "ఏపీ & తెలంగాణ డ్రోన్ స్ప్రేయింగ్", heroTitle: "వేగవంతమైన, సమానమైన మరియు సరసమైన డ్రోన్ స్ప్రేయింగ్",
         heroDesc: "మా 20 లీటర్ల హెవీ-లిఫ్ట్ డ్రోన్‌లతో నీరు, సమయం మరియు కూలీ ఖర్చును ఆదా చేయండి. పురుగుమందులు, నానో యూరియా మరియు విత్తనాలు చల్లడం నేరుగా మీ పొలంలో.",
-        ctaBook: "డ్రోన్ బుక్ చేయండి",
-        ctaBookShort: "బుక్ చేయండి",
-        ctaContact: "కాల్ / వాట్సాప్",
-        ourServicesTitle: "మా డ్రోన్ సేవలు",
-        contractBadge: "కాంట్రాక్ట్‌తో ఎక్కువ ఆదా",
-        contractTitle: "6-నెలలు & 1-సంవత్సరం సర్వీస్ కాంట్రాక్టులు",
+        ctaBook: "డ్రోన్ బుక్ చేయండి", ctaBookShort: "బుక్ చేయండి", ctaContact: "కాల్ / వాట్సాప్", ourServicesTitle: "మా డ్రోన్ సేవలు",
+        contractBadge: "కాంట్రాక్ట్‌తో ఎక్కువ ఆదా", contractTitle: "6-నెలలు & 1-సంవత్సరం సర్వీస్ కాంట్రాక్టులు",
         contractDesc: "పంట సీజన్ మొత్తం తరచుగా స్ప్రేయింగ్ అవసరమా? లిక్విడ్ కెమికల్ స్ప్రేయింగ్, యూరియా చల్లడం లేదా విత్తనాలు చల్లడం కోసం 6-నెలలు లేదా 1-సంవత్సరం కాంట్రాక్ట్ తీసుకుని ఎకరాకు ప్రత్యేక ధర తగ్గింపు మరియు ప్రాధాన్యత సేవలను పొందండి.",
         contractNote: "ఆసక్తి ఉందా? ప్రత్యేక కాంట్రాక్ట్ ధర కోసం ఫోన్ కాల్, ఈమెయిల్ లేదా మా ఏజెంట్ ద్వారా మమ్మల్ని సంప్రదించండి.",
-        btnCallContract: "కాల్ (+91 90634 85377)",
-        btnContactAgent: "ఏజెంట్ / వాట్సాప్",
-        benefitsTitle: "ప్రయోజనాలు",
-        benSeedTitle: "విత్తనాలు చల్లడం",
-        benSeed1: "పొలం అంతటా విత్తనాలు సమానంగా పడటం వల్ల మొలక బాగా వస్తుంది.",
-        benSeed2: "తక్కువ సమయంలో ఎక్కువ ఎకరాలు పూర్తి చేసి కూలీ ఖర్చును ఆదా చేస్తుంది.",
-        benSeed3: "బురద లేదా ఎత్తుపల్లాల పొలాల్లో కూడా మట్టి గట్టిపడకుండా చల్లవచ్చు.",
-        benUreaTitle: "యూరియా చల్లడం",
-        benUrea1: "గుళికల ఎరువులు సమానంగా పడి ఎక్కడా ఎక్కువ-తక్కువ కాకుండా ఉంటుంది.",
-        benUrea2: "ఎత్తైన పంటల్లోకి వెళ్ళనవసరం లేకపోవడంతో పంట దెబ్బతినదు.",
-        benUrea3: "చేతితో చల్లడం కంటే ఎరువు వృథా తగ్గి పంటకు బాగా అందుతుంది.",
-        benLiquidTitle: "లిక్విడ్ ఎరువులు & స్ప్రే",
-        benLiquid1: "నీటి ఆదా — ఎకరాకు కేవలం 8–10 లీటర్ల నీరు మాత్రమే సరిపోతుంది.",
-        benLiquid2: "మైక్రో-డ్రాప్లెట్లు ఆకుల పైకి, కిందికి సమానంగా పడి త్వరగా పనిచేస్తాయి.",
-        benLiquid3: "రసాయనాల వాసన మరియు చర్మానికి తగలకుండా రైతులకు పూర్తి భద్రత.",
-        statTank: "హెవీ-లిఫ్ట్ ట్యాంక్ సామర్థ్యం",
-        statPrice: "ఎకరాకు స్పష్టమైన ధర",
-        statUniform: "మైక్రో-డ్రాప్లెట్",
-        statUniformDesc: "సమానమైన పిచికారీ & రసాయన భద్రత",
-        howTitle: "ఎలా పనిచేస్తుంది",
-        step1Title: "సేవ & ఎకరాలు ఎంచుకోండి",
-        step1Desc: "లిక్విడ్ స్ప్రే, యూరియా చల్లడం లేదా విత్తనాలు చల్లడం ఎంచుకుని ఎకరాలు నమోదు చేయండి.",
-        step2Title: "పొలం GPS పిన్ చేయండి",
-        step2Desc: "ఒక్క ట్యాప్‌తో మీ పొలం లొకేషన్ పంపితే పైలట్ నేరుగా చేరుకుంటారు.",
-        step3Title: "వేగవంతమైన డ్రోన్ స్ప్రే",
-        step3Desc: "మీ బుకింగ్ మా షీట్‌లో సేవ్ అయ్యి వెంటనే వాట్సాప్‌లో నిర్ధారించబడుతుంది.",
-        cropsTitle: "మేము కవర్ చేసే పంటలు",
-        cropMirchi: "మిర్చి",
-        cropCotton: "పత్తి",
-        cropPaddy: "వరి (Paddy)",
-        cropCorn: "మొక్కజొన్న",
-        cropSugarcane: "చెరుకు",
-        cropPulses: "పప్పుధాన్యాలు & కూరగాయలు",
+        btnCallContract: "కాల్ (+91 90634 85377)", btnContactAgent: "ఏజెంట్ / వాట్సాప్", benefitsTitle: "ప్రయోజనాలు",
+        benSeedTitle: "విత్తనాలు చల్లడం", benSeed1: "పొలం అంతటా విత్తనాలు సమానంగా పడటం వల్ల మొలక బాగా వస్తుంది.", benSeed2: "తక్కువ సమయంలో ఎక్కువ ఎకరాలు పూర్తి చేసి కూలీ ఖర్చును ఆదా చేస్తుంది.", benSeed3: "బురద లేదా ఎత్తుపల్లాల పొలాల్లో కూడా మట్టి గట్టిపడకుండా చల్లవచ్చు.",
+        benUreaTitle: "యూరియా చల్లడం", benUrea1: "గుళికల ఎరువులు సమానంగా పడి ఎక్కడా ఎక్కువ-తక్కువ కాకుండా ఉంటుంది.", benUrea2: "ఎత్తైన పంటల్లోకి వెళ్ళనవసరం లేకపోవడంతో పంట దెబ్బతినదు.", benUrea3: "చేతితో చల్లడం కంటే ఎరువు వృథా తగ్గి పంటకు బాగా అందుతుంది.",
+        benLiquidTitle: "లిక్విడ్ ఎరువులు & స్ప్రే", benLiquid1: "నీటి ఆదా — ఎకరాకు కేవలం 8–10 లీటర్ల నీరు మాత్రమే సరిపోతుంది.", benLiquid2: "మైక్రో-డ్రాప్లెట్లు ఆకుల పైకి, కిందికి సమానంగా పడి త్వరగా పనిచేస్తాయి.", benLiquid3: "రసాయనాల వాసన మరియు చర్మానికి తగలకుండా రైతులకు పూర్తి భద్రత.",
+        statTank: "హెవీ-లిఫ్ట్ ట్యాంక్ సామర్థ్యం", statPrice: "ఎకరాకు స్పష్టమైన ధర", statUniform: "మైక్రో-డ్రాప్లెట్", statUniformDesc: "సమానమైన పిచికారీ & రసాయన భద్రత",
+        howTitle: "ఎలా పనిచేస్తుంది", step1Title: "సేవ & ఎకరాలు ఎంచుకోండి", step1Desc: "లిక్విడ్ స్ప్రే, యూరియా చల్లడం లేదా విత్తనాలు చల్లడం ఎంచుకుని ఎకరాలు నమోదు చేయండి.",
+        step2Title: "పొలం GPS పిన్ చేయండి", step2Desc: "ఒక్క ట్యాప్‌తో మీ పొలం లొకేషన్ పంపితే పైలట్ నేరుగా చేరుకుంటారు.",
+        step3Title: "వేగవంతమైన డ్రోన్ స్ప్రే", step3Desc: "మీ బుకింగ్ మా షీట్‌లో సేవ్ అయ్యి వెంటనే వాట్సాప్‌లో నిర్ధారించబడుతుంది.",
+        cropsTitle: "మేము కవర్ చేసే పంటలు", cropMirchi: "మిర్చి", cropCotton: "పత్తి", cropPaddy: "వరి (Paddy)", cropCorn: "మొక్కజొన్న", cropSugarcane: "చెరుకు", cropPulses: "పప్పుధాన్యాలు & కూరగాయలు",
         cropMirchiDesc: "మిర్చి మొక్కలు దెబ్బతినకుండా ముడత, తామర పురుగుల నియంత్రణకు ఖచ్చితమైన డ్రోన్ స్ప్రే.",
         cropCottonDesc: "పత్తి పూత మరియు కాయ దశల్లో సమానమైన పిచికారీతో వేగవంతమైన సేవ.",
         cropPaddyDesc: "బురద మరియు నీటి పొలాల్లో మట్టి గట్టిపడకుండా నానో యూరియా, శిలీంధ్రనాశకాల వేగవంతమైన పిచికారీ.",
         cropCornDesc: "ఎత్తైన మొక్కజొన్న పైరుపై పంట నష్టం లేకుండా పోషకాలు మరియు మందుల పిచికారీ.",
         cropSugarcaneDesc: "ట్రాక్టర్లు వెళ్ళలేని దట్టమైన చెరుకు తోటల్లో కూడా లోతైన పిచికారీ.",
         cropPulsesDesc: "పప్పుధాన్యాలు, తీగ జాతి కూరగాయలు మరియు ఆకుకూరలకు సురక్షితమైన స్ప్రేయింగ్.",
-        servicesHeading: "డ్రోన్ సేవను ఎంచుకోండి",
-        perAcre: "/ ఎకరాకు",
-        srvLiquid: "లిక్విడ్ కెమికల్ స్ప్రేయింగ్",
-        srvLiquidDesc: "పురుగుమందులు, ఫంగిసైడ్లు మరియు లిక్విడ్ నానో యూరియా సమాన పిచికారీ.",
-        srvUrea: "యూరియా చల్లడం",
-        srvUreaDesc: "పంటలపై గుళికల ఎరువులను సమానంగా చల్లడం.",
-        srvSeed: "విత్తనాలు చల్లడం",
-        srvSeedDesc: "తక్కువ కూలీ ఖర్చుతో వేగంగా విత్తనాలను డ్రోన్ ద్వారా చల్లడం.",
-        bookFormTitle: "సులభమైన పొలం బుకింగ్ ఫారమ్",
-        lblService: "సేవ రకం",
-        lblAcres: "మొత్తం ఎకరాలు",
-        acresHint: "కనీసం 0.5 ఎకరం నుండి ప్రారంభం (గరిష్ట పరిమితి లేదు).",
-        lblDate: "కావలసిన తేదీ",
-        dateHint: "రేపటి నుండి 10 రోజుల లోపు తేదీలు మాత్రమే అందుబాటులో ఉంటాయి.",
-        lblCrop: "పంట రకం",
-        lblName: "రైతు పేరు",
-        lblPhone: "మొబైల్ నంబర్",
-        lblVillage: "గ్రామం / మండలం",
-        lblAgent: "ఏజెంట్ పేరు",
-        lblOptional: "(ఐచ్ఛికం)",
-        lblGps: "పొలం GPS లొకేషన్",
-        btnGps: "GPS లొకేషన్ తీసుకోండి",
-        gpsHint: "పైలట్ కోసం మీ పొలం ఖచ్చితమైన లొకేషన్ పిన్ చేయండి.",
-        lblTotal: "అంచనా మొత్తం",
-        btnConfirmBooking: "నిర్ధారించి వాట్సాప్‌లో బుక్ చేయండి",
-        bookedTitle: "సర్వీస్ బుక్ అయింది!",
-        bookedMsg: "మీరు బుక్ చేసిన తేదీన మా ఆపరేటర్ మిమ్మల్ని సంప్రదిస్తారు. దయచేసి సమయాన్ని నిర్ధారించండి.",
-        btnReopenWa: "మళ్ళీ వాట్సాప్ తెరవండి",
-        btnBookAnother: "మరో సర్వీస్ బుక్ చేయండి",
-        contactCall: "డైరెక్ట్ కాల్",
-        btnCallNow: "ఇప్పుడే కాల్ చేయండి",
-        contactWhatsapp: "వాట్సాప్ డిస్పాచ్",
-        waSub: "వేగవంతమైన బుకింగ్ సమాధానం",
-        btnChatWa: "వాట్సాప్‌లో చాట్ చేయండి",
-        contactEmail: "ఈమెయిల్",
-        btnSendEmail: "ఈమెయిల్ పంపండి",
-        inquiryTitle: "కాల్‌బ్యాక్ అభ్యర్థన",
-        lblMsg: "సందేశం / గ్రామం",
-        btnCallback: "వాట్సాప్‌లో కాల్‌బ్యాక్ అడగండి",
-        areasTitle: "సేవా ప్రాంతాలు & ప్రశ్నలు",
+        servicesHeading: "డ్రోన్ సేవను ఎంచుకోండి", perAcre: "/ ఎకరాకు", srvLiquid: "లిక్విడ్ కెమికల్ స్ప్రేయింగ్", srvLiquidDesc: "పురుగుమందులు, ఫంగిసైడ్లు మరియు లిక్విడ్ నానో యూరియా సమాన పిచికారీ.",
+        srvUrea: "యూరియా చల్లడం", srvUreaDesc: "పంటలపై గుళికల ఎరువులను సమానంగా చల్లడం.", srvSeed: "విత్తనాలు చల్లడం", srvSeedDesc: "తక్కువ కూలీ ఖర్చుతో వేగంగా విత్తనాలను డ్రోన్ ద్వారా చల్లడం.",
+        bookFormTitle: "సులభమైన పొలం బుకింగ్ ఫారమ్", lblService: "సేవ రకం", lblAcres: "మొత్తం ఎకరాలు", acresHint: "కనీసం 0.5 ఎకరం నుండి ప్రారంభం (గరిష్ట పరిమితి లేదు).", lblDate: "కావలసిన తేదీ", dateHint: "రేపటి నుండి 10 రోజుల లోపు తేదీలు మాత్రమే అందుబాటులో ఉంటాయి.",
+        lblCrop: "పంట రకం", lblName: "రైతు పేరు", lblPhone: "మొబైల్ నంబర్", lblVillage: "గ్రామం / మండలం", lblAgent: "ఏజెంట్ పేరు", lblOptional: "(ఐచ్ఛికం)", lblGps: "పొలం GPS లొకేషన్", btnGps: "GPS లొకేషన్ తీసుకోండి",
+        gpsHint: "పైలట్ కోసం మీ పొలం ఖచ్చితమైన లొకేషన్ పిన్ చేయండి.", lblTotal: "అంచనా మొత్తం", btnConfirmBooking: "నిర్ధారించి వాట్సాప్‌లో బుక్ చేయండి", bookedTitle: "సర్వీస్ బుక్ అయింది!",
+        bookedMsg: "మీరు బుక్ చేసిన తేదీన మా ఆపరేటర్ మిమ్మల్ని సంప్రదిస్తారు. దయచేసి సమయాన్ని నిర్ధారించండి.", btnReopenWa: "మళ్ళీ వాట్సాప్ తెరవండి", btnBookAnother: "మరో సర్వీస్ బుక్ చేయండి",
+        contactCall: "డైరెక్ట్ కాల్", btnCallNow: "ఇప్పుడే కాల్ చేయండి", contactWhatsapp: "వాట్సాప్ డిస్పాచ్", waSub: "వేగవంతమైన బుకింగ్ సమాధానం", btnChatWa: "వాట్సాప్‌లో చాట్ చేయండి", contactEmail: "ఈమెయిల్", btnSendEmail: "ఈమెయిల్ పంపండి",
+        inquiryTitle: "కాల్‌బ్యాక్ అభ్యర్థన", lblMsg: "సందేశం / గ్రామం", btnCallback: "వాట్సాప్‌లో కాల్‌బ్యాక్ అడగండి", areasTitle: "సేవా ప్రాంతాలు & ప్రశ్నలు",
         areasText: "ఆంధ్రప్రదేశ్ & తెలంగాణ అంతటా — విజయవాడ, వేంసూర్, ఖమ్మం, పెనుబల్లి మరియు పరిసర మండలాలు. సమయం: ఉదయం 6:00 – సాయంత్రం 6:30.",
-        faq1Q: "ఎకరాకు ఎంత నీరు అవసరం?",
-        faq1A: "సాధారణంగా పంట సాంద్రత మరియు మందు సూచనలను బట్టి ఎకరాకు 8–10 లీటర్ల నీరు అవసరం.",
-        faq2Q: "డబ్బులు ఎలా చెల్లించాలి?",
-        faq2A: "స్ప్రేయింగ్ పూర్తయిన తర్వాత UPI (PhonePe / Google Pay) లేదా నగదు ద్వారా చెల్లించవచ్చు.",
-        faq3Q: "గాలి లేదా వర్షం వస్తే ఏమి జరుగుతుంది?",
-        faq3A: "భద్రత మరియు ఖచ్చితత్వం కోసం ఉచితంగా మరో సమయానికి రీషెడ్యూల్ చేస్తాము.",
-        feedbackTitle: "అభిప్రాయం (Feedback)",
-        feedbackDesc: "మా డ్రోన్ స్ప్రేయింగ్ నాణ్యత, ధరలు లేదా షెడ్యూలింగ్ గురించి మీ అభిప్రాయాన్ని పంచుకోండి.",
-        lblRating: "రేటింగ్",
-        lblFeedback: "మీ అభిప్రాయం",
-        btnSubmitFeedback: "అభిప్రాయం పంపండి",
-        complaintsTitle: "ఫిర్యాదులు (ఏజెంట్, ఆపరేటర్ & హెల్పర్)",
-        complaintsDesc: "ఫీల్డ్ ఏజెంట్, డ్రోన్ ఆపరేటర్ లేదా హెల్పర్‌కు సంబంధించిన సమస్యను తెలియజేయండి.",
-        lblComplaintRole: "ఎవరిపై ఫిర్యాదు",
-        lblStaffName: "సిబ్బంది పేరు",
-        lblComplaintDetails: "ఫిర్యాదు వివరాలు",
-        btnSubmitComplaint: "ఫిర్యాదు పంపండి",
-        signInTitle: "నా రైతు ప్రొఫైల్ సేవ్ చేయండి",
-        profileReassurance: "పాస్‌వర్డ్ అవసరం లేదు — మీ ఫోన్‌లో ప్రైవేట్‌గా సేవ్ అవుతుంది.",
-        localDeviceBadge: "ఈ పరికరంలో సేవ్ అయింది",
-        signInDesc: "త్వరిత చర్యలు మరియు సెట్టింగ్స్ కోసం మీ పేరు, ఫోన్ మరియు గ్రామం సేవ్ చేయండి.",
-        lblFullName: "పూర్తి పేరు",
-        lblRole: "పాత్ర",
-        btnSignIn: "ప్రొఫైల్ సేవ్ చేయండి",
-        btnQuickBook: "కొత్త స్ప్రే బుక్ చేయండి",
-        lastBookingTitle: "చివరి బుకింగ్:",
-        noLastBooking: "ఈ పరికరంలో ఇంకా బుకింగ్ వివరాలు లేవు.",
-        lblDefaultVillage: "గ్రామం / మండలం",
-        lblSavedAcres: "ఎకరాలు",
-        lblPrefLang: "భాష",
-        btnSaveSettings: "సెట్టింగ్స్ సేవ్ చేయండి",
-        btnSignOut: "సేవ్ చేసిన ప్రొఫైల్ తొలగించండి",
-        footerAbout: "ఆంధ్రప్రదేశ్ & తెలంగాణ అంతటా వేగవంతమైన, ఖచ్చితమైన వ్యవసాయ డ్రోన్ స్ప్రేయింగ్ సేవలు.",
-        footerLinks: "త్వరిత లింకులు",
-        footerServices: "సేవలు"
+        faq1Q: "ఎకరాకు ఎంత నీరు అవసరం?", faq1A: "సాధారణంగా పంట సాంద్రత మరియు మందు సూచనలను బట్టి ఎకరాకు 8–10 లీటర్ల నీరు అవసరం.", faq2Q: "డబ్బులు ఎలా చెల్లించాలి?", faq2A: "స్ప్రేయింగ్ పూర్తయిన తర్వాత UPI (PhonePe / Google Pay) లేదా నగదు ద్వారా చెల్లించవచ్చు.", faq3Q: "గాలి లేదా వర్షం వస్తే ఏమి జరుగుతుంది?", faq3A: "భద్రత మరియు ఖచ్చితత్వం కోసం ఉచితంగా మరో సమయానికి రీషెడ్యూల్ చేస్తాము.",
+        feedbackTitle: "అభిప్రాయం (Feedback)", feedbackDesc: "మా డ్రోన్ స్ప్రేయింగ్ నాణ్యత, ధరలు లేదా షెడ్యూలింగ్ గురించి మీ అభిప్రాయాన్ని పంచుకోండి.", lblRating: "రేటింగ్", lblFeedback: "మీ అభిప్రాయం", btnSubmitFeedback: "అభిప్రాయం పంపండి",
+        complaintsTitle: "ఫిర్యాదులు (ఏజెంట్, ఆపరేటర్ & హెల్పర్)", complaintsDesc: "ఫీల్డ్ ఏజెంట్, డ్రోన్ ఆపరేటర్ లేదా హెల్పర్‌కు సంబంధించిన సమస్యను తెలియజేయండి.", lblComplaintRole: "ఎవరిపై ఫిర్యాదు", lblStaffName: "సిబ్బంది పేరు", lblComplaintDetails: "ఫిర్యాదు వివరాలు", btnSubmitComplaint: "ఫిర్యాదు పంపండి",
+        signInTitle: "నా రైతు ప్రొఫైల్ సేవ్ చేయండి", profileReassurance: "పాస్‌వర్డ్ అవసరం లేదు — మీ ఫోన్‌లో ప్రైవేట్‌గా సేవ్ అవుతుంది.", localDeviceBadge: "ఈ పరికరంలో సేవ్ అయింది",
+        signInDesc: "త్వరిత చర్యలు మరియు సెట్టింగ్స్ కోసం మీ పేరు, ఫోన్ మరియు గ్రామం సేవ్ చేయండి.", lblFullName: "పూర్తి పేరు", lblRole: "పాత్ర", btnSignIn: "ప్రొఫైల్ సేవ్ చేయండి", btnQuickBook: "కొత్త స్ప్రే బుక్ చేయండి",
+        lastBookingTitle: "చివరి బుకింగ్:", noLastBooking: "ఈ పరికరంలో ఇంకా బుకింగ్ వివరాలు లేవు.", lblDefaultVillage: "గ్రామం / మండలం", lblSavedAcres: "ఎకరాలు", lblPrefLang: "భాష",
+        btnSaveSettings: "సెట్టింగ్స్ సేవ్ చేయండి", btnSignOut: "సేవ్ చేసిన ప్రొఫైల్ తొలగించండి", footerAbout: "ఆంధ్రప్రదేశ్ & తెలంగాణ అంతటా వేగవంతమైన, ఖచ్చితమైన వ్యవసాయ డ్రోన్ స్ప్రేయింగ్ సేవలు.", footerLinks: "త్వరిత లింకులు", footerServices: "సేవలు"
       }
     };
 
-    let currentLang = "en";
-    let currentGpsLatLng = "";
-    let currentMapsLink = "";
-    let lastWhatsAppUrl = "";
-    let currentCropIndex = 0;
-    let cropAutoTimer = null;
-    let cropGlideRaf = null;
+    let currentLang = "en", currentGpsLatLng = "", currentMapsLink = "", lastWhatsAppUrl = "", currentCropIndex = 0, cropAutoTimer = null, cropGlideRaf = null;
 
-    function readStorage(key) {
-      try {
-        return JSON.parse(localStorage.getItem(key) || "null");
-      } catch (_) {
-        return null;
-      }
-    }
-
-    function writeStorage(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch (_) {}
-    }
-
-    function removeStorage(key) {
-      try {
-        localStorage.removeItem(key);
-      } catch (_) {}
-    }
+    const readStorage = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (_) { return null; } };
+    const writeStorage = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
+    const removeStorage = k => { try { localStorage.removeItem(k); } catch (_) {} };
 
     function showToast(msg) {
       const t = document.getElementById("toast");
       if (!t) return;
-      t.textContent = msg;
-      t.classList.add("show");
+      t.textContent = msg; t.classList.add("show");
       setTimeout(() => t.classList.remove("show"), 3000);
     }
 
     function postToSheet(payload) {
-      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("PASTE_YOUR_NEW_EXEC_URL_HERE")) {
-        return Promise.resolve();
-      }
+      if (!APPS_SCRIPT_URL) return Promise.resolve();
       try {
-        return fetch(APPS_SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          keepalive: true,
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        }).catch(() => {});
-      } catch (_) {
-        return Promise.resolve();
-      }
+        return fetch(APPS_SCRIPT_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).catch(() => {});
+      } catch (_) { return Promise.resolve(); }
     }
 
     function logActivity(action, details = "") {
       const saved = readStorage(PROFILE_KEY) || {};
-      postToSheet({
-        recordType: "activity",
-        action,
-        details,
-        farmerName: saved.name || "Guest",
-        phone: saved.phone || "",
-        village: saved.village || ""
-      });
+      postToSheet({ recordType: "activity", action, details, farmerName: saved.name || "Guest", phone: saved.phone || "", village: saved.village || "" });
     }
 
     function applyLanguage(lang) {
       currentLang = I18N[lang] ? lang : "en";
       const toggle = document.getElementById("langToggle");
-      if (toggle) {
-        toggle.classList.toggle("is-te", currentLang === "te");
-        toggle.style.setProperty("--thumb-x", currentLang === "te" ? "100%" : "0%");
-      }
+      if (toggle) { toggle.classList.toggle("is-te", currentLang === "te"); toggle.style.setProperty("--thumb-x", currentLang === "te" ? "100%" : "0%"); }
       document.getElementById("langEn").classList.toggle("active", currentLang === "en");
       document.getElementById("langTe").classList.toggle("active", currentLang === "te");
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        if (I18N[currentLang][key]) el.textContent = I18N[currentLang][key];
-      });
+      document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.getAttribute("data-i18n"); if (I18N[currentLang][k]) el.textContent = I18N[currentLang][k]; });
     }
 
-    function setLanguage(lang) {
-      applyLanguage(lang);
-      logActivity("Language Change", currentLang);
-    }
+    function setLanguage(lang) { applyLanguage(lang); logActivity("Language Change", currentLang); }
 
     function initLangSwipeToggle() {
       const toggle = document.getElementById("langToggle");
       if (!toggle) return;
-
-      let pointerId = null;
-      let startX = 0;
-      let didDrag = false;
-      let currentRatio = currentLang === "te" ? 1 : 0;
-
+      let pointerId = null, startX = 0, didDrag = false, currentRatio = currentLang === "te" ? 1 : 0;
       const getMaxTravel = () => Math.max(1, toggle.clientWidth / 2 - 6);
-
       toggle.addEventListener("pointerdown", e => {
         if (e.button !== 0 && e.pointerType === "mouse") return;
-        pointerId = e.pointerId;
-        startX = e.clientX;
-        didDrag = false;
-        currentRatio = currentLang === "te" ? 1 : 0;
+        pointerId = e.pointerId; startX = e.clientX; didDrag = false; currentRatio = currentLang === "te" ? 1 : 0;
         toggle.setPointerCapture(pointerId);
       });
-
       toggle.addEventListener("pointermove", e => {
         if (pointerId !== e.pointerId) return;
         const dx = e.clientX - startX;
-        if (!didDrag && Math.abs(dx) > 6) {
-          didDrag = true;
-          toggle.classList.add("is-dragging");
-        }
+        if (!didDrag && Math.abs(dx) > 6) { didDrag = true; toggle.classList.add("is-dragging"); }
         if (!didDrag) return;
         const maxTravel = getMaxTravel();
         const px = Math.min(maxTravel, Math.max(0, currentRatio * maxTravel + dx));
         currentRatio = px / maxTravel;
         toggle.style.setProperty("--thumb-x", `${(currentRatio * 100).toFixed(1)}%`);
       });
-
-      const finishPointer = e => {
+      const finish = e => {
         if (pointerId !== e.pointerId) return;
-        toggle.releasePointerCapture(pointerId);
-        pointerId = null;
+        toggle.releasePointerCapture(pointerId); pointerId = null;
         if (!didDrag) return;
         toggle.classList.remove("is-dragging");
         const nextLang = currentRatio >= 0.5 ? "te" : "en";
         toggle.style.setProperty("--thumb-x", nextLang === "te" ? "100%" : "0%");
-        if (nextLang !== currentLang) {
-          setLanguage(nextLang);
-        }
+        if (nextLang !== currentLang) setLanguage(nextLang);
       };
-
-      toggle.addEventListener("pointerup", finishPointer);
-      toggle.addEventListener("pointercancel", finishPointer);
-
-      toggle.addEventListener("click", e => {
-        if (didDrag) {
-          didDrag = false;
-          return;
-        }
-        const btn = e.target.closest("[data-lang]");
-        if (btn) setLanguage(btn.dataset.lang);
-      }, true);
+      toggle.addEventListener("pointerup", finish);
+      toggle.addEventListener("pointercancel", finish);
+      toggle.addEventListener("click", e => { if (didDrag) { didDrag = false; return; } const btn = e.target.closest("[data-lang]"); if (btn) setLanguage(btn.dataset.lang); }, true);
     }
 
     function switchTab(tabId, options = {}) {
       const targetTab = VALID_TABS.includes(tabId) ? tabId : "company";
-
-      document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.tab === targetTab);
-      });
-      document.querySelectorAll(".tab-panel").forEach(panel => {
-        panel.classList.toggle("active", panel.id === "tab-" + targetTab);
-      });
-
-      try {
-        history.replaceState(null, "", "#" + targetTab);
-      } catch (_) {
-        window.location.hash = targetTab;
-      }
-
-      if (!options.silentScroll) {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-      if (!options.skipLog) {
-        logActivity("Tab Switch", targetTab);
-      }
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === targetTab));
+      document.querySelectorAll(".tab-panel").forEach(panel => panel.classList.toggle("active", panel.id === "tab-" + targetTab));
+      try { history.replaceState(null, "", "#" + targetTab); } catch (_) { window.location.hash = targetTab; }
+      if (!options.silentScroll) window.scrollTo({ top: 0, behavior: "smooth" });
+      if (!options.skipLog) logActivity("Tab Switch", targetTab);
     }
 
     function selectService(serviceName) {
       const rate = SERVICE_RATES[serviceName] ? serviceName : "Liquid Spray";
-      document.querySelectorAll(".service-card").forEach(card => {
-        card.classList.toggle("selected", card.dataset.service === rate);
-      });
-      const selectEl = document.getElementById("serviceType");
-      if (selectEl) selectEl.value = rate;
+      document.querySelectorAll(".service-card").forEach(card => card.classList.toggle("selected", card.dataset.service === rate));
+      document.getElementById("serviceType").value = rate;
       updateTotal();
     }
 
@@ -2092,16 +1061,14 @@
       const input = document.getElementById("acres");
       let val = parseFloat(input.value);
       if (isNaN(val)) val = 0.5;
-      val = Math.max(0.5, Math.round((val + delta) * 2) / 2);
-      input.value = val;
+      input.value = Math.max(0.5, Math.round((val + delta) * 2) / 2);
       updateTotal();
     }
 
     function updateTotal() {
       const service = document.getElementById("serviceType").value;
       const rate = SERVICE_RATES[service] || 300;
-      const rawAcres = parseFloat(document.getElementById("acres").value);
-      const acres = isNaN(rawAcres) ? 0 : Math.max(0, rawAcres);
+      const acres = Math.max(0, parseFloat(document.getElementById("acres").value) || 0);
       const total = Math.round(rate * acres);
       document.getElementById("totalDisplay").textContent = "₹" + total.toLocaleString("en-IN");
       return total;
@@ -2109,60 +1076,29 @@
 
     function captureGPS() {
       const statusEl = document.getElementById("gpsStatus");
-      if (!navigator.geolocation) {
-        statusEl.textContent = "GPS is not supported on this browser.";
-        return;
-      }
+      if (!navigator.geolocation) { statusEl.textContent = "GPS is not supported on this browser."; return; }
       statusEl.textContent = "Capturing GPS location...";
-      navigator.geolocation.getCurrentPosition(
-        pos => {
-          const lat = pos.coords.latitude.toFixed(6);
-          const lng = pos.coords.longitude.toFixed(6);
-          currentGpsLatLng = `${lat}, ${lng}`;
-          currentMapsLink = `https://maps.google.com/?q=${lat},${lng}`;
-          statusEl.innerHTML = `✅ Pinned: <strong>${currentGpsLatLng}</strong> — <a href="${currentMapsLink}" target="_blank" rel="noopener">Open in Google Maps</a>`;
-          showToast("GPS location captured!");
-          logActivity("GPS Capture", currentMapsLink);
-        },
-        () => {
-          statusEl.textContent = "Unable to capture GPS. Please allow location access or skip.";
-        },
-        { enableHighAccuracy: true, timeout: 10000 }
-      );
+      navigator.geolocation.getCurrentPosition(pos => {
+        const lat = pos.coords.latitude.toFixed(6), lng = pos.coords.longitude.toFixed(6);
+        currentGpsLatLng = `${lat}, ${lng}`; currentMapsLink = `https://maps.google.com/?q=${lat},${lng}`;
+        statusEl.innerHTML = `✅ Pinned: <strong>${currentGpsLatLng}</strong> — <a href="${currentMapsLink}" target="_blank" rel="noopener">Open in Google Maps</a>`;
+        showToast("GPS location captured!"); logActivity("GPS Capture", currentMapsLink);
+      }, () => { statusEl.textContent = "Unable to capture GPS. Please allow location access or skip."; }, { enableHighAccuracy: true, timeout: 10000 });
     }
 
-    function formatLocalDate(dateObj) {
-      const y = dateObj.getFullYear();
-      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
-      const d = String(dateObj.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
-    }
-
+    const fmtDate = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     function getBookingWindow() {
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-
-      const minDate = new Date(today);
-      minDate.setDate(today.getDate() + 1);
-
-      const maxDate = new Date(today);
-      maxDate.setDate(today.getDate() + 10);
-
-      return {
-        min: formatLocalDate(minDate),
-        max: formatLocalDate(maxDate)
-      };
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const min = new Date(today); min.setDate(today.getDate() + 1);
+      const max = new Date(today); max.setDate(today.getDate() + 10);
+      return { min: fmtDate(min), max: fmtDate(max) };
     }
 
     function resetBookingForm() {
       const { min } = getBookingWindow();
       document.getElementById("bookingForm").reset();
-      document.getElementById("bookingDate").value = min;
-      document.getElementById("acres").value = "0.5";
-      document.getElementById("agentName").value = "";
-      currentGpsLatLng = "";
-      currentMapsLink = "";
-      lastWhatsAppUrl = "";
+      document.getElementById("bookingDate").value = min; document.getElementById("acres").value = "0.5";
+      currentGpsLatLng = ""; currentMapsLink = ""; lastWhatsAppUrl = "";
       document.getElementById("gpsStatus").textContent = I18N[currentLang].gpsHint;
       selectService("Liquid Spray");
       document.getElementById("bookingSuccessCard").classList.remove("show");
@@ -2171,17 +1107,10 @@
 
     async function submitBooking(e) {
       e.preventDefault();
-      const btn = document.getElementById("submitBtn");
-      btn.disabled = true;
-
+      const btn = document.getElementById("submitBtn"); btn.disabled = true;
       const serviceType = document.getElementById("serviceType").value;
       const acres = parseFloat(document.getElementById("acres").value);
-      if (isNaN(acres) || acres < 0.5) {
-        showToast(currentLang === "te" ? "కనీసం 0.5 ఎకరం నమోదు చేయండి." : "Please enter at least 0.5 acre.");
-        btn.disabled = false;
-        return;
-      }
-
+      if (isNaN(acres) || acres < 0.5) { showToast(currentLang === "te" ? "కనీసం 0.5 ఎకరం నమోదు చేయండి." : "Please enter at least 0.5 acre."); btn.disabled = false; return; }
       const totalPrice = updateTotal();
       const bookingDate = document.getElementById("bookingDate").value;
       const crop = document.getElementById("crop").value;
@@ -2189,278 +1118,112 @@
       const phone = document.getElementById("phone").value.trim();
       const village = document.getElementById("village").value.trim();
       const agentName = document.getElementById("agentName").value.trim();
-
       const { min, max } = getBookingWindow();
-      if (!bookingDate || bookingDate < min || bookingDate > max) {
-        showToast(
-          currentLang === "te"
-            ? `దయచేసి ${min} నుండి ${max} మధ్య తేదీని ఎంచుకోండి.`
-            : `Please select a date between ${min} and ${max} (1-day prior up to 10 days).`
-        );
-        btn.disabled = false;
-        return;
-      }
+      if (!bookingDate || bookingDate < min || bookingDate > max) { showToast(`Select a date between ${min} and ${max}.`); btn.disabled = false; return; }
 
-      const payload = {
-        recordType: "booking",
-        farmerName,
-        phone,
-        village,
-        agentName,
-        crop,
-        serviceType,
-        acres,
-        totalPrice,
-        bookingDate,
-        gps: currentGpsLatLng,
-        gpsLatLng: currentGpsLatLng,
-        mapsLink: currentMapsLink,
-        status: "Pending"
-      };
-
-      await postToSheet(payload);
+      await postToSheet({ recordType: "booking", farmerName, phone, village, agentName, crop, serviceType, acres, totalPrice, bookingDate, gps: currentGpsLatLng, gpsLatLng: currentGpsLatLng, mapsLink: currentMapsLink, status: "Pending" });
       writeStorage(LAST_BOOKING_KEY, { serviceType, acres, totalPrice, bookingDate, village });
       renderLastBooking();
 
-      const message =
-        `*Apex Drones Spray — New Booking*\n` +
-        `Service: ${serviceType}\n` +
-        `Acres: ${acres}\n` +
-        `Estimated Total: ₹${totalPrice}\n` +
-        `Date: ${bookingDate}\n` +
-        `Crop: ${crop}\n` +
-        `Farmer: ${farmerName}\n` +
-        `Phone: ${phone}\n` +
-        `Village: ${village}` +
-        (agentName ? `\nAgent: ${agentName}` : "") +
-        (currentMapsLink ? `\nGPS Pin: ${currentMapsLink}` : "");
-
-      lastWhatsAppUrl = `https://wa.me/${DISPATCH_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      const msg = `*Apex Drones Spray — New Booking*\nService: ${serviceType}\nAcres: ${acres}\nEstimated Total: ₹${totalPrice}\nDate: ${bookingDate}\nCrop: ${crop}\nFarmer: ${farmerName}\nPhone: ${phone}\nVillage: ${village}` + (agentName ? `\nAgent: ${agentName}` : "") + (currentMapsLink ? `\nGPS Pin: ${currentMapsLink}` : "");
+      lastWhatsAppUrl = `https://wa.me/${DISPATCH_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
       window.open(lastWhatsAppUrl, "_blank", "noopener");
-
-      document.getElementById("bookingSummaryPill").innerHTML =
-        `<strong>${serviceType}</strong> · ${acres} acre(s) · <strong>₹${totalPrice.toLocaleString("en-IN")}</strong><br>` +
-        `Date: <strong>${bookingDate}</strong> · ${farmerName} (${village})` +
-        (agentName ? ` · Agent: ${agentName}` : "");
+      document.getElementById("bookingSummaryPill").innerHTML = `<strong>${serviceType}</strong> · ${acres} acre(s) · <strong>₹${totalPrice.toLocaleString("en-IN")}</strong><br>Date: <strong>${bookingDate}</strong> · ${farmerName} (${village})` + (agentName ? ` · Agent: ${agentName}` : "");
       document.getElementById("reopenWaBtn").href = lastWhatsAppUrl;
       document.getElementById("bookingForm").style.display = "none";
       document.getElementById("bookingSuccessCard").classList.add("show");
-
       showToast(currentLang === "te" ? "సర్వీస్ బుక్ అయింది!" : "Service booked! Confirmation opened in WhatsApp.");
       btn.disabled = false;
     }
 
     function sendCallback(e) {
       e.preventDefault();
-      const name = document.getElementById("cbName").value.trim();
-      const phone = document.getElementById("cbPhone").value.trim();
-      const msg = document.getElementById("cbMsg").value.trim();
-
-      postToSheet({
-        recordType: "callback",
-        farmerName: name,
-        phone,
-        details: msg
-      });
-
-      const text = `*Apex Drones Spray — Callback Request*\nName: ${name}\nPhone: ${phone}\nMessage: ${msg}`;
-      window.open(`https://wa.me/${DISPATCH_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+      const name = document.getElementById("cbName").value.trim(), phone = document.getElementById("cbPhone").value.trim(), msg = document.getElementById("cbMsg").value.trim();
+      postToSheet({ recordType: "callback", farmerName: name, phone, details: msg });
+      window.open(`https://wa.me/${DISPATCH_WHATSAPP_NUMBER}?text=${encodeURIComponent(`*Apex Drones Spray — Callback Request*\nName: ${name}\nPhone: ${phone}\nMessage: ${msg}`)}`, "_blank", "noopener");
       showToast("Opening WhatsApp...");
     }
 
     async function submitFeedback(e) {
       e.preventDefault();
-      const name = document.getElementById("fbName").value.trim();
-      const phone = document.getElementById("fbPhone").value.trim();
-      const rating = document.getElementById("fbRating").value;
-      const msg = document.getElementById("fbMsg").value.trim();
-
-      await postToSheet({
-        recordType: "feedback",
-        farmerName: name,
-        phone,
-        rating,
-        details: msg
-      });
-
+      const name = document.getElementById("fbName").value.trim(), phone = document.getElementById("fbPhone").value.trim(), rating = document.getElementById("fbRating").value, msg = document.getElementById("fbMsg").value.trim();
+      await postToSheet({ recordType: "feedback", farmerName: name, phone, rating, details: msg });
       const note = document.getElementById("feedbackStatus");
-      note.textContent = currentLang === "te"
-        ? "స్థితి: మీ అభిప్రాయం నమోదు చేయబడింది మరియు మేము తప్పకుండా పరిశీలిస్తాము."
-        : "Status: Your feedback has been recorded and we will consider it.";
-      note.classList.add("show");
-      document.getElementById("feedbackForm").reset();
+      note.textContent = currentLang === "te" ? "స్థితి: మీ అభిప్రాయం నమోదు చేయబడింది మరియు మేము తప్పకుండా పరిశీలిస్తాము." : "Status: Your feedback has been recorded and we will consider it.";
+      note.classList.add("show"); document.getElementById("feedbackForm").reset();
       showToast(currentLang === "te" ? "అభిప్రాయం నమోదైంది" : "Feedback recorded");
     }
 
     async function submitComplaint(e) {
       e.preventDefault();
-      const role = document.getElementById("cmpRole").value;
-      const name = document.getElementById("cmpName").value.trim();
-      const phone = document.getElementById("cmpPhone").value.trim();
-      const staffName = document.getElementById("cmpStaffName").value.trim();
-      const msg = document.getElementById("cmpMsg").value.trim();
-
-      await postToSheet({
-        recordType: "complaint",
-        targetRole: role,
-        staffName,
-        farmerName: name,
-        phone,
-        details: msg
-      });
-
+      const role = document.getElementById("cmpRole").value, name = document.getElementById("cmpName").value.trim(), phone = document.getElementById("cmpPhone").value.trim(), staffName = document.getElementById("cmpStaffName").value.trim(), msg = document.getElementById("cmpMsg").value.trim();
+      await postToSheet({ recordType: "complaint", targetRole: role, staffName, farmerName: name, phone, details: msg });
       const note = document.getElementById("complaintStatus");
-      note.textContent = currentLang === "te"
-        ? `స్థితి: ${role} పై మీ ఫిర్యాదు నమోదు చేయబడింది మరియు మేము తప్పకుండా పరిశీలిస్తాము.`
-        : `Status: Your complaint against the ${role} has been recorded and we will consider it.`;
-      note.classList.add("show");
-      document.getElementById("complaintForm").reset();
+      note.textContent = currentLang === "te" ? `స్థితి: ${role} పై మీ ఫిర్యాదు నమోదు చేయబడింది మరియు మేము తప్పకుండా పరిశీలిస్తాము.` : `Status: Your complaint against the ${role} has been recorded and we will consider it.`;
+      note.classList.add("show"); document.getElementById("complaintForm").reset();
       showToast(currentLang === "te" ? "ఫిర్యాదు నమోదైంది" : "Complaint recorded");
     }
 
     function setRolePill(containerId, hiddenInputId, role) {
       const roleVal = role === "Village Agent" ? "Village Agent" : "Farmer";
-      const hiddenEl = document.getElementById(hiddenInputId);
-      if (hiddenEl) hiddenEl.value = roleVal;
-      document.querySelectorAll(`#${containerId} .role-pill-btn`).forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.role === roleVal);
-      });
+      document.getElementById(hiddenInputId).value = roleVal;
+      document.querySelectorAll(`#${containerId} .role-pill-btn`).forEach(btn => btn.classList.toggle("active", btn.dataset.role === roleVal));
     }
 
     function renderLastBooking() {
-      const last = readStorage(LAST_BOOKING_KEY);
-      const el = document.getElementById("lastBookingText");
+      const last = readStorage(LAST_BOOKING_KEY), el = document.getElementById("lastBookingText");
       if (!el) return;
-      if (!last) {
-        el.textContent = I18N[currentLang].noLastBooking;
-        return;
-      }
-      el.textContent = `${last.serviceType} · ${last.acres} ac · ₹${Number(last.totalPrice || 0).toLocaleString("en-IN")} · ${last.bookingDate} (${last.village})`;
+      el.textContent = last ? `${last.serviceType} · ${last.acres} ac · ₹${Number(last.totalPrice || 0).toLocaleString("en-IN")} · ${last.bookingDate} (${last.village})` : I18N[currentLang].noLastBooking;
     }
 
     function loadProfile() {
-      const saved = readStorage(PROFILE_KEY);
-      const outView = document.getElementById("signedOutView");
-      const inView = document.getElementById("signedInView");
+      const saved = readStorage(PROFILE_KEY), outView = document.getElementById("signedOutView"), inView = document.getElementById("signedInView");
       renderLastBooking();
-
-      if (!saved) {
-        outView.style.display = "block";
-        inView.style.display = "none";
-        document.getElementById("bannerAvatar").textContent = "AD";
-        setRolePill("loginRolePills", "loginRole", "Farmer");
-        return;
-      }
-
-      outView.style.display = "none";
-      inView.style.display = "block";
+      if (!saved) { outView.style.display = "block"; inView.style.display = "none"; document.getElementById("bannerAvatar").textContent = "AD"; setRolePill("loginRolePills", "loginRole", "Farmer"); return; }
+      outView.style.display = "none"; inView.style.display = "block";
       const initials = (saved.name || "AD").split(" ").filter(Boolean).map(p => p[0]).join("").slice(0, 2).toUpperCase() || "AD";
-      document.getElementById("bannerAvatar").textContent = initials;
-      document.getElementById("avatarInitials").textContent = initials;
+      document.getElementById("bannerAvatar").textContent = initials; document.getElementById("avatarInitials").textContent = initials;
       document.getElementById("profileDisplayName").textContent = saved.name || "Farmer";
       document.getElementById("profileDisplayMeta").textContent = `${saved.role || "Farmer"} · ${saved.village || ""} · ${saved.phone || ""}`;
-      document.getElementById("profName").value = saved.name || "";
-      document.getElementById("profPhone").value = saved.phone || "";
-      document.getElementById("profVillage").value = saved.village || "";
-      document.getElementById("profAcres").value = saved.acres || 0.5;
-      document.getElementById("profLang").value = saved.lang || "en";
-      setRolePill("profRolePills", "profRole", saved.role || "Farmer");
-
-      if (saved.lang) {
-        applyLanguage(saved.lang);
-      }
+      document.getElementById("profName").value = saved.name || ""; document.getElementById("profPhone").value = saved.phone || "";
+      document.getElementById("profVillage").value = saved.village || ""; document.getElementById("profAcres").value = saved.acres || 0.5;
+      document.getElementById("profLang").value = saved.lang || "en"; setRolePill("profRolePills", "profRole", saved.role || "Farmer");
+      if (saved.lang) applyLanguage(saved.lang);
     }
 
     function signInProfile(e) {
       e.preventDefault();
-      const profile = {
-        name: document.getElementById("loginName").value.trim(),
-        phone: document.getElementById("loginPhone").value.trim(),
-        village: document.getElementById("loginVillage").value.trim(),
-        role: document.getElementById("loginRole").value || "Farmer",
-        acres: 0.5,
-        lang: currentLang
-      };
-      writeStorage(PROFILE_KEY, profile);
-      loadProfile();
-      postToSheet({
-        recordType: "profile",
-        action: "Save Profile",
-        farmerName: profile.name,
-        phone: profile.phone,
-        village: profile.village,
-        role: profile.role,
-        acres: profile.acres,
-        lang: profile.lang
-      });
+      const profile = { name: document.getElementById("loginName").value.trim(), phone: document.getElementById("loginPhone").value.trim(), village: document.getElementById("loginVillage").value.trim(), role: document.getElementById("loginRole").value || "Farmer", acres: 0.5, lang: currentLang };
+      writeStorage(PROFILE_KEY, profile); loadProfile();
+      postToSheet({ recordType: "profile", action: "Save Profile", farmerName: profile.name, phone: profile.phone, village: profile.village, role: profile.role, acres: profile.acres, lang: profile.lang });
       showToast("Profile saved!");
     }
 
     function saveProfileSettings(e) {
       e.preventDefault();
       const existing = readStorage(PROFILE_KEY) || {};
-      const updated = {
-        ...existing,
-        name: document.getElementById("profName").value.trim(),
-        phone: document.getElementById("profPhone").value.trim(),
-        village: document.getElementById("profVillage").value.trim(),
-        role: document.getElementById("profRole").value || "Farmer",
-        acres: Math.max(0.5, parseFloat(document.getElementById("profAcres").value) || 0.5),
-        lang: document.getElementById("profLang").value
-      };
-      writeStorage(PROFILE_KEY, updated);
-      loadProfile();
-      postToSheet({
-        recordType: "profile",
-        action: "Update Profile",
-        farmerName: updated.name,
-        phone: updated.phone,
-        village: updated.village,
-        role: updated.role,
-        acres: updated.acres,
-        lang: updated.lang
-      });
+      const updated = { ...existing, name: document.getElementById("profName").value.trim(), phone: document.getElementById("profPhone").value.trim(), village: document.getElementById("profVillage").value.trim(), role: document.getElementById("profRole").value || "Farmer", acres: Math.max(0.5, parseFloat(document.getElementById("profAcres").value) || 0.5), lang: document.getElementById("profLang").value };
+      writeStorage(PROFILE_KEY, updated); loadProfile();
+      postToSheet({ recordType: "profile", action: "Update Profile", farmerName: updated.name, phone: updated.phone, village: updated.village, role: updated.role, acres: updated.acres, lang: updated.lang });
       showToast("Settings updated!");
     }
 
     function signOutProfile() {
       const saved = readStorage(PROFILE_KEY) || {};
-      postToSheet({
-        recordType: "profile",
-        action: "Clear Profile",
-        farmerName: saved.name || "Guest",
-        phone: saved.phone || "",
-        village: saved.village || "",
-        role: saved.role || "",
-        acres: saved.acres || "",
-        lang: saved.lang || ""
-      });
-      removeStorage(PROFILE_KEY);
-      loadProfile();
-      showToast("Saved profile cleared.");
+      postToSheet({ recordType: "profile", action: "Clear Profile", farmerName: saved.name || "Guest", phone: saved.phone || "", village: saved.village || "", role: saved.role || "", acres: saved.acres || "", lang: saved.lang || "" });
+      removeStorage(PROFILE_KEY); loadProfile(); showToast("Saved profile cleared.");
     }
 
     function glideTrackTo(track, targetLeft, duration = CROP_GLIDE_MS) {
       if (cropGlideRaf) cancelAnimationFrame(cropGlideRaf);
-      const startLeft = track.scrollLeft;
-      const distance = targetLeft - startLeft;
-      if (Math.abs(distance) < 2) {
-        track.scrollLeft = targetLeft;
-        return;
-      }
-      const startTime = performance.now();
-      track.classList.add("is-gliding");
-
+      const startLeft = track.scrollLeft, distance = targetLeft - startLeft;
+      if (Math.abs(distance) < 2) { track.scrollLeft = targetLeft; return; }
+      const startTime = performance.now(); track.classList.add("is-gliding");
       const step = now => {
         const t = Math.min(1, (now - startTime) / duration);
         const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
         track.scrollLeft = startLeft + distance * eased;
-        if (t < 1) {
-          cropGlideRaf = requestAnimationFrame(step);
-        } else {
-          track.classList.remove("is-gliding");
-          cropGlideRaf = null;
-        }
+        if (t < 1) cropGlideRaf = requestAnimationFrame(step); else { track.classList.remove("is-gliding"); cropGlideRaf = null; }
       };
       cropGlideRaf = requestAnimationFrame(step);
     }
@@ -2471,149 +1234,52 @@
       const total = track.children.length;
       currentCropIndex = ((index % total) + total) % total;
       const targetLeft = currentCropIndex * track.clientWidth;
-      if (options.instant) {
-        if (cropGlideRaf) cancelAnimationFrame(cropGlideRaf);
-        track.classList.add("is-gliding");
-        track.scrollLeft = targetLeft;
-        track.classList.remove("is-gliding");
-      } else {
-        glideTrackTo(track, targetLeft);
-      }
+      if (options.instant) { if (cropGlideRaf) cancelAnimationFrame(cropGlideRaf); track.classList.add("is-gliding"); track.scrollLeft = targetLeft; track.classList.remove("is-gliding"); }
+      else glideTrackTo(track, targetLeft);
       updateCropDots();
     }
 
     function updateCropDots() {
-      document.querySelectorAll("#cropDots .crop-dot").forEach((dot, i) => {
-        dot.classList.toggle("active", i === currentCropIndex);
-      });
-      document.querySelectorAll("[data-crop-slide]").forEach(pill => {
-        const active = Number(pill.dataset.cropSlide) === currentCropIndex;
-        pill.style.background = active ? "var(--forest)" : "#f5eee6";
-        pill.style.color = active ? "#fff" : "var(--forest)";
-      });
+      document.querySelectorAll("#cropDots .crop-dot").forEach((dot, i) => dot.classList.toggle("active", i === currentCropIndex));
+      document.querySelectorAll("[data-crop-slide]").forEach(pill => { const active = Number(pill.dataset.cropSlide) === currentCropIndex; pill.style.background = active ? "var(--leaf)" : ""; pill.style.color = active ? "#fff" : ""; });
     }
 
-    function stopCropAutoSwipe() {
-      if (cropAutoTimer) {
-        clearInterval(cropAutoTimer);
-        cropAutoTimer = null;
-      }
-    }
-
-    function startCropAutoSwipe() {
-      stopCropAutoSwipe();
-      cropAutoTimer = setInterval(() => {
-        if (document.hidden) return;
-        const panel = document.getElementById("tab-company");
-        if (!panel || !panel.classList.contains("active")) return;
-        goToCropSlide(currentCropIndex + 1);
-      }, CROP_AUTO_MS);
-    }
+    const stopCropAutoSwipe = () => { if (cropAutoTimer) { clearInterval(cropAutoTimer); cropAutoTimer = null; } };
+    const startCropAutoSwipe = () => { stopCropAutoSwipe(); cropAutoTimer = setInterval(() => { if (document.hidden) return; const p = document.getElementById("tab-company"); if (p && p.classList.contains("active")) goToCropSlide(currentCropIndex + 1); }, CROP_AUTO_MS); };
 
     function initCropCarousel() {
-      const carousel = document.getElementById("cropCarousel");
-      const track = document.getElementById("cropTrack");
-      const dotsWrap = document.getElementById("cropDots");
+      const carousel = document.getElementById("cropCarousel"), track = document.getElementById("cropTrack"), dotsWrap = document.getElementById("cropDots");
       if (!carousel || !track || !dotsWrap) return;
-
       dotsWrap.innerHTML = "";
       Array.from(track.children).forEach((_, i) => {
-        const dot = document.createElement("button");
-        dot.type = "button";
-        dot.className = "crop-dot" + (i === 0 ? " active" : "");
-        dot.setAttribute("aria-label", `Crop ${i + 1}`);
-        dot.addEventListener("click", () => {
-          goToCropSlide(i);
-          startCropAutoSwipe();
-        });
-        dotsWrap.appendChild(dot);
+        const dot = document.createElement("button"); dot.type = "button"; dot.className = "crop-dot" + (i === 0 ? " active" : ""); dot.setAttribute("aria-label", `Crop ${i + 1}`);
+        dot.addEventListener("click", () => { goToCropSlide(i); startCropAutoSwipe(); }); dotsWrap.appendChild(dot);
       });
-
-      document.getElementById("cropPrevBtn").addEventListener("click", () => {
-        goToCropSlide(currentCropIndex - 1);
-        startCropAutoSwipe();
-      });
-      document.getElementById("cropNextBtn").addEventListener("click", () => {
-        goToCropSlide(currentCropIndex + 1);
-        startCropAutoSwipe();
-      });
-
-      document.querySelectorAll("[data-crop-slide]").forEach(pill => {
-        pill.addEventListener("click", () => {
-          goToCropSlide(Number(pill.dataset.cropSlide));
-          startCropAutoSwipe();
-        });
-      });
-
-      carousel.addEventListener("mouseenter", stopCropAutoSwipe);
-      carousel.addEventListener("mouseleave", startCropAutoSwipe);
-      track.addEventListener("touchstart", () => {
-        if (cropGlideRaf) cancelAnimationFrame(cropGlideRaf);
-        track.classList.remove("is-gliding");
-        stopCropAutoSwipe();
-      }, { passive: true });
+      document.getElementById("cropPrevBtn").addEventListener("click", () => { goToCropSlide(currentCropIndex - 1); startCropAutoSwipe(); });
+      document.getElementById("cropNextBtn").addEventListener("click", () => { goToCropSlide(currentCropIndex + 1); startCropAutoSwipe(); });
+      document.querySelectorAll("[data-crop-slide]").forEach(pill => pill.addEventListener("click", () => { goToCropSlide(Number(pill.dataset.cropSlide)); startCropAutoSwipe(); }));
+      carousel.addEventListener("mouseenter", stopCropAutoSwipe); carousel.addEventListener("mouseleave", startCropAutoSwipe);
+      track.addEventListener("touchstart", () => { if (cropGlideRaf) cancelAnimationFrame(cropGlideRaf); track.classList.remove("is-gliding"); stopCropAutoSwipe(); }, { passive: true });
       track.addEventListener("touchend", startCropAutoSwipe, { passive: true });
-
       let scrollTimer;
-      track.addEventListener("scroll", () => {
-        if (cropGlideRaf) return;
-        clearTimeout(scrollTimer);
-        scrollTimer = setTimeout(() => {
-          if (!track.clientWidth) return;
-          currentCropIndex = Math.round(track.scrollLeft / track.clientWidth);
-          updateCropDots();
-        }, 90);
-      });
-
-      window.addEventListener("resize", () => {
-        goToCropSlide(currentCropIndex, { instant: true });
-      });
-
-      updateCropDots();
-      startCropAutoSwipe();
+      track.addEventListener("scroll", () => { if (cropGlideRaf) return; clearTimeout(scrollTimer); scrollTimer = setTimeout(() => { if (!track.clientWidth) return; currentCropIndex = Math.round(track.scrollLeft / track.clientWidth); updateCropDots(); }, 90); });
+      window.addEventListener("resize", () => goToCropSlide(currentCropIndex, { instant: true }));
+      updateCropDots(); startCropAutoSwipe();
     }
 
     function bindEvents() {
       document.addEventListener("click", e => {
         const roleBtn = e.target.closest(".role-pill-btn[data-role]");
-        if (roleBtn) {
-          if (roleBtn.closest("#loginRolePills")) {
-            setRolePill("loginRolePills", "loginRole", roleBtn.dataset.role);
-          } else if (roleBtn.closest("#profRolePills")) {
-            setRolePill("profRolePills", "profRole", roleBtn.dataset.role);
-          }
-          return;
-        }
-
+        if (roleBtn) { setRolePill(roleBtn.closest("#loginRolePills") ? "loginRolePills" : "profRolePills", roleBtn.closest("#loginRolePills") ? "loginRole" : "profRole", roleBtn.dataset.role); return; }
         const tabBtn = e.target.closest(".tab-btn[data-tab]");
-        if (tabBtn) {
-          e.preventDefault();
-          switchTab(tabBtn.dataset.tab);
-          return;
-        }
-
+        if (tabBtn) { e.preventDefault(); switchTab(tabBtn.dataset.tab); return; }
         const targetEl = e.target.closest("[data-tab-target]");
-        if (targetEl) {
-          e.preventDefault();
-          switchTab(targetEl.getAttribute("data-tab-target"));
-          return;
-        }
-
+        if (targetEl) { e.preventDefault(); switchTab(targetEl.getAttribute("data-tab-target")); return; }
         const serviceEl = e.target.closest("[data-book-service]");
-        if (serviceEl) {
-          e.preventDefault();
-          const svc = serviceEl.getAttribute("data-book-service");
-          switchTab("services");
-          selectService(svc);
-          return;
-        }
-
+        if (serviceEl) { e.preventDefault(); switchTab("services"); selectService(serviceEl.getAttribute("data-book-service")); return; }
         const cardEl = e.target.closest(".service-card[data-service]");
-        if (cardEl) {
-          selectService(cardEl.dataset.service);
-        }
+        if (cardEl) selectService(cardEl.dataset.service);
       });
-
       document.getElementById("serviceType").addEventListener("change", e => selectService(e.target.value));
       document.getElementById("acres").addEventListener("input", updateTotal);
       document.getElementById("acresMinus").addEventListener("click", () => adjustAcres(-0.5));
@@ -2628,33 +1294,16 @@
       document.getElementById("profileSettingsForm").addEventListener("submit", saveProfileSettings);
       document.getElementById("signOutBtn").addEventListener("click", signOutProfile);
       document.getElementById("quickBookBtn").addEventListener("click", () => switchTab("services"));
-
-      window.addEventListener("hashchange", () => {
-        const hash = window.location.hash.replace("#", "");
-        if (VALID_TABS.includes(hash)) {
-          switchTab(hash, { skipLog: true, silentScroll: true });
-        }
-      });
+      window.addEventListener("hashchange", () => { const h = window.location.hash.replace("#", ""); if (VALID_TABS.includes(h)) switchTab(h, { skipLog: true, silentScroll: true }); });
     }
 
     (function init() {
-      const dateInput = document.getElementById("bookingDate");
-      const { min, max } = getBookingWindow();
-      dateInput.min = min;
-      dateInput.max = max;
-      dateInput.value = min;
-
+      const dateInput = document.getElementById("bookingDate"), { min, max } = getBookingWindow();
+      dateInput.min = min; dateInput.max = max; dateInput.value = min;
       const waUrl = `https://wa.me/${DISPATCH_WHATSAPP_NUMBER}`;
-      document.getElementById("waDirectLink").href = waUrl;
-      document.getElementById("profileWaLink").href = waUrl;
-      initLangSwipeToggle();
-      bindEvents();
-      initCropCarousel();
-      updateTotal();
-      loadProfile();
-
-      const hash = window.location.hash.replace("#", "");
-      const initialTab = VALID_TABS.includes(hash) ? hash : "company";
+      document.getElementById("waDirectLink").href = waUrl; document.getElementById("profileWaLink").href = waUrl;
+      initLangSwipeToggle(); bindEvents(); initCropCarousel(); updateTotal(); loadProfile();
+      const initialTab = VALID_TABS.includes(window.location.hash.replace("#", "")) ? window.location.hash.replace("#", "") : "company";
       switchTab(initialTab, { skipLog: true, silentScroll: true });
       logActivity("Page View", initialTab);
     })();
