@@ -1,3 +1,11 @@
+Here is your complete, final-ready **`index.html`** with:
+
+1. The **Benefits of Drone Spraying** section (Seed Spreading, Urea Spreading, and Liquid Fertilizer & Spray) added inside **Company Info** right under **Crops We Cover**.
+2. Full **English & Telugu (`I18N`)** translations for all new benefits items.
+3. The CSS reset bug fixed (`- {` → `* {`).
+4. Everything else from your code kept intact (`logo.webp`, service showcase images, `service-contract.png`, updated phone/WhatsApp `9063485377`, and your Google Sheets Apps Script URL).
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -416,6 +424,16 @@
       padding: 10px 14px;
     }
 
+    /* Benefits List */
+    .benefit-list {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
     .step-num {
       display: inline-flex;
       align-items: center;
@@ -752,7 +770,7 @@
         </div>
       </div>
 
-      <!-- NEW: 6-Month & 1-Year Service Contracts Showcase Card -->
+      <!-- 6-Month & 1-Year Service Contracts Showcase Card -->
       <div class="contract-card">
         <div class="contract-img-wrap">
           <img src="service-contract.png" alt="6-Month and 1-Year Drone Service Contracts" loading="lazy" />
@@ -795,7 +813,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" style="margin-bottom:26px;">
         <h2 class="section-title" data-i18n="cropsTitle">Crops We Cover</h2>
         <div class="crops-list">
           <span class="crop-pill" data-i18n="cropMirchi">Mirchi (Chilli)</span>
@@ -804,6 +822,37 @@
           <span class="crop-pill" data-i18n="cropCorn">Corn (Maize)</span>
           <span class="crop-pill" data-i18n="cropSugarcane">Sugarcane</span>
           <span class="crop-pill" data-i18n="cropPulses">Pulses & Vegetables</span>
+        </div>
+      </div>
+
+      <!-- NEW: Benefits of Drone Spraying -->
+      <h2 class="section-title" data-i18n="benefitsTitle">Benefits</h2>
+      <div class="grid-3">
+        <div class="card" style="border-top: 4px solid var(--leaf);">
+          <h3 style="color:var(--forest); margin-bottom:8px;" data-i18n="benSeedTitle">Seed Spreading</h3>
+          <ul class="benefit-list">
+            <li data-i18n="benSeed1">Uniform seed distribution across the entire field for even germination.</li>
+            <li data-i18n="benSeed2">Covers acres in minutes, significantly lowering manual labor costs.</li>
+            <li data-i18n="benSeed3">Reaches wet, muddy, or uneven plots without compacting the soil.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="border-top: 4px solid var(--yellow);">
+          <h3 style="color:var(--forest); margin-bottom:8px;" data-i18n="benUreaTitle">Urea Spreading</h3>
+          <ul class="benefit-list">
+            <li data-i18n="benUrea1">Even granular broadcasting avoids over- or under-fertilized patches.</li>
+            <li data-i18n="benUrea2">No crop trampling or stem damage inside tall standing crops.</li>
+            <li data-i18n="benUrea3">Better nutrient uptake and less wastage compared to hand throwing.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="border-top: 4px solid var(--forest);">
+          <h3 style="color:var(--forest); margin-bottom:8px;" data-i18n="benLiquidTitle">Liquid Fertilizer & Spray</h3>
+          <ul class="benefit-list">
+            <li data-i18n="benLiquid1">Saves water—typically uses roughly 8–10 L per acre instead of heavy knapsack loads.</li>
+            <li data-i18n="benLiquid2">Fine micro-droplets coat both leaf surfaces for faster absorption.</li>
+            <li data-i18n="benLiquid3">Keeps farmers away from direct chemical inhalation and skin contact.</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -1091,6 +1140,19 @@
         contractNote: "Interested? Contact us via phone call, email, or through our village agent to get your discounted contract quote.",
         btnCallContract: "Call (+91 90634 85377)",
         btnContactAgent: "Contact Agent / WhatsApp",
+        benefitsTitle: "Benefits",
+        benSeedTitle: "Seed Spreading",
+        benSeed1: "Uniform seed distribution across the entire field for even germination.",
+        benSeed2: "Covers acres in minutes, significantly lowering manual labor costs.",
+        benSeed3: "Reaches wet, muddy, or uneven plots without compacting the soil.",
+        benUreaTitle: "Urea Spreading",
+        benUrea1: "Even granular broadcasting avoids over- or under-fertilized patches.",
+        benUrea2: "No crop trampling or stem damage inside tall standing crops.",
+        benUrea3: "Better nutrient uptake and less wastage compared to hand throwing.",
+        benLiquidTitle: "Liquid Fertilizer & Spray",
+        benLiquid1: "Saves water—typically uses roughly 8–10 L per acre instead of heavy knapsack loads.",
+        benLiquid2: "Fine micro-droplets coat both leaf surfaces for faster absorption.",
+        benLiquid3: "Keeps farmers away from direct chemical inhalation and skin contact.",
         statTank: "Heavy-Lift Spray Tank Capacity",
         statPrice: "Transparent Pricing Per Acre",
         statUniform: "Micro-Droplet",
@@ -1181,6 +1243,19 @@
         contractNote: "ఆసక్తి ఉందా? ప్రత్యేక కాంట్రాక్ట్ ధర కోసం ఫోన్ కాల్, ఈమెయిల్ లేదా మా ఏజెంట్ ద్వారా మమ్మల్ని సంప్రదించండి.",
         btnCallContract: "కాల్ (+91 90634 85377)",
         btnContactAgent: "ఏజెంట్ / వాట్సాప్",
+        benefitsTitle: "ప్రయోజనాలు",
+        benSeedTitle: "విత్తనాలు చల్లడం",
+        benSeed1: "పొలం అంతటా విత్తనాలు సమానంగా పడటం వల్ల మొలక బాగా వస్తుంది.",
+        benSeed2: "తక్కువ సమయంలో ఎక్కువ ఎకరాలు పూర్తి చేసి కూలీ ఖర్చును ఆదా చేస్తుంది.",
+        benSeed3: "బురద లేదా ఎత్తుపల్లాల పొలాల్లో కూడా మట్టి గట్టిపడకుండా చల్లవచ్చు.",
+        benUreaTitle: "యూరియా చల్లడం",
+        benUrea1: "గుళికల ఎరువులు సమానంగా పడి ఎక్కడా ఎక్కువ-తక్కువ కాకుండా ఉంటుంది.",
+        benUrea2: "ఎత్తైన పంటల్లోకి వెళ్ళనవసరం లేకపోవడంతో పంట దెబ్బతినదు.",
+        benUrea3: "చేతితో చల్లడం కంటే ఎరువు వృథా తగ్గి పంటకు బాగా అందుతుంది.",
+        benLiquidTitle: "లిక్విడ్ ఎరువులు & స్ప్రే",
+        benLiquid1: "నీటి ఆదా — ఎకరాకు కేవలం 8–10 లీటర్ల నీరు మాత్రమే సరిపోతుంది.",
+        benLiquid2: "మైక్రో-డ్రాప్లెట్లు ఆకుల పైకి, కిందికి సమానంగా పడి త్వరగా పనిచేస్తాయి.",
+        benLiquid3: "రసాయనాల వాసన మరియు చర్మానికి తగలకుండా రైతులకు పూర్తి భద్రత.",
         statTank: "హెవీ-లిఫ్ట్ ట్యాంక్ సామర్థ్యం",
         statPrice: "ఎకరాకు స్పష్టమైన ధర",
         statUniform: "మైక్రో-డ్రాప్లెట్",
@@ -1496,3 +1571,5 @@
   </script>
 </body>
 </html>
+
+```
