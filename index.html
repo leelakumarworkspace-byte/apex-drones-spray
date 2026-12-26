@@ -402,41 +402,193 @@
 
     .benefit-list { padding-left: 18px; color: var(--muted); font-size: 0.9rem; display: flex; flex-direction: column; gap: 6px; }
     .step-num { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--yellow); color: var(--forest-dark); font-weight: 800; margin-bottom: 10px; }
-    .crops-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
-    .crop-pill {
-      background: var(--surface-soft); color: var(--forest); font-weight: 600; font-size: 0.88rem;
-      padding: 6px 14px; border-radius: 999px; border: 1px solid #c6dfc9;
-      cursor: pointer; font-family: inherit; transition: background 0.25s var(--ease-apple), color 0.25s var(--ease-apple);
-    }
-    @media (prefers-color-scheme: dark) { .crop-pill { color: #dcfce7; border-color: rgba(209, 250, 229, 0.16); } }
 
-    /* Crops Swipe Carousel */
-    .crop-carousel { position: relative; margin-top: 14px; }
+    /* Apple-Style Crops We Cover Section */
+    .crops-section-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .crops-section-head .section-title { margin-bottom: 0; }
+    .crops-badge {
+      background: rgba(234, 179, 8, 0.18);
+      color: var(--forest-dark);
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    @media (prefers-color-scheme: dark) {
+      .crops-badge { color: var(--yellow); }
+    }
+    .crops-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+    .crop-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card-solid);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.86rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      transition: all 0.28s var(--ease-apple);
+    }
+    .crop-pill:hover {
+      border-color: var(--forest);
+      transform: translateY(-1px);
+    }
+    .crop-pill.active {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+      box-shadow: 0 6px 16px rgba(30, 77, 43, 0.24);
+    }
+
+    .crop-carousel {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 40px rgba(21, 56, 31, 0.14);
+      background: var(--surface-soft);
+    }
     .crop-track {
-      display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
-      scroll-behavior: smooth; scrollbar-width: none;
-      border-radius: 16px; border: 1px solid var(--border); background: var(--surface-soft);
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
     }
     .crop-track.is-gliding { scroll-behavior: auto; }
     .crop-track::-webkit-scrollbar { display: none; }
-    .crop-slide { flex: 0 0 100%; width: 100%; scroll-snap-align: start; position: relative; aspect-ratio: 16 / 9; max-height: 440px; overflow: hidden; }
-    .crop-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .crop-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      scroll-snap-align: start;
+      position: relative;
+      aspect-ratio: 16 / 9;
+      max-height: 440px;
+      overflow: hidden;
+    }
+    .crop-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Floating Frosted Caption Card */
     .crop-caption {
-      position: absolute; inset: auto 0 0 0; padding: 28px 20px 18px;
-      background: linear-gradient(180deg, rgba(21, 56, 31, 0) 0%, rgba(21, 56, 31, 0.9) 100%); color: #fff;
+      position: absolute;
+      left: 20px;
+      bottom: 20px;
+      max-width: 390px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+      color: #1c241d;
     }
-    .crop-caption h3 { font-size: 1.2rem; font-weight: 800; color: var(--yellow); margin-bottom: 4px; }
-    .crop-caption p { font-size: 0.92rem; color: #f0fdf4; max-width: 680px; }
-    .crop-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
-    .crop-nav-btns { display: flex; gap: 8px; }
+    .crop-caption h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--forest-dark);
+      margin-bottom: 4px;
+    }
+    .crop-caption p {
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: #2f3b32;
+    }
+
+    /* Overlay Dots & Prev/Next Buttons */
+    .crop-overlay-controls {
+      position: absolute;
+      right: 20px;
+      bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      z-index: 2;
+    }
+    .crop-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-right: 4px;
+    }
+    .crop-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.55);
+      cursor: pointer;
+      padding: 0;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      transition: width 0.3s var(--ease-apple), background 0.3s var(--ease-apple);
+    }
+    .crop-dot.active {
+      width: 22px;
+      background: #ffffff;
+    }
+    .crop-nav-btns {
+      display: flex;
+      gap: 8px;
+    }
     .crop-nav-btn {
-      padding: 8px 14px; border-radius: 10px; border: 1.5px solid var(--leaf);
-      background: var(--card-solid); color: var(--forest); font-weight: 700; font-size: 0.86rem; cursor: pointer; font-family: inherit;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      font-family: inherit;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      transition: background 0.2s ease, transform 0.15s ease;
     }
-    @media (prefers-color-scheme: dark) { .crop-nav-btn { color: #dcfce7; } }
-    .crop-dots { display: flex; align-items: center; gap: 7px; }
-    .crop-dot { width: 10px; height: 10px; border-radius: 999px; border: none; background: #c6dfc9; cursor: pointer; padding: 0; transition: width 0.35s var(--ease-apple), background 0.35s var(--ease-apple); }
-    .crop-dot.active { width: 24px; background: var(--leaf); }
+    .crop-nav-btn:hover { background: rgba(255, 255, 255, 0.42); }
+    .crop-nav-btn:active { transform: scale(0.96); }
+
+    @media (max-width: 768px) {
+      .crop-slide { aspect-ratio: 4 / 3; }
+      .crop-caption {
+        left: 12px;
+        right: 12px;
+        bottom: 62px;
+        max-width: none;
+        padding: 12px 14px;
+      }
+      .crop-overlay-controls {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
 
     /* Booking Cards & Forms */
     .service-card { cursor: pointer; border: 1.5px solid var(--border); position: relative; }
@@ -686,32 +838,79 @@
         <div class="card"><div class="step-num">3</div><h3 data-i18n="step3Title">Fast Aerial Spraying</h3><p data-i18n="step3Desc">Your booking saves to our dispatch sheet and confirms directly on WhatsApp.</p></div>
       </div>
 
+      <!-- Apple-Style Crops We Cover Section -->
       <div class="card" style="margin-bottom:26px;">
-        <h2 class="section-title" data-i18n="cropsTitle">Crops We Cover</h2>
-        <div class="crops-list" style="margin-bottom:12px;">
-          <button type="button" class="crop-pill" data-crop-slide="0" data-i18n="cropMirchi">Mirchi (Chilli)</button>
-          <button type="button" class="crop-pill" data-crop-slide="1" data-i18n="cropCotton">Cotton</button>
-          <button type="button" class="crop-pill" data-crop-slide="2" data-i18n="cropPaddy">Paddy (Rice)</button>
-          <button type="button" class="crop-pill" data-crop-slide="3" data-i18n="cropCorn">Corn (Maize)</button>
-          <button type="button" class="crop-pill" data-crop-slide="4" data-i18n="cropSugarcane">Sugarcane</button>
-          <button type="button" class="crop-pill" data-crop-slide="5" data-i18n="cropPulses">Pulses & Vegetables</button>
+        <div class="crops-section-head">
+          <h2 class="section-title" data-i18n="cropsTitle">Crops We Cover</h2>
+          <span class="crops-badge">6 Crops Supported</span>
+        </div>
+
+        <div class="crops-list">
+          <button type="button" class="crop-pill active" data-crop-slide="0">🌶️ <span data-i18n="cropMirchi">Mirchi (Chilli)</span></button>
+          <button type="button" class="crop-pill" data-crop-slide="1">☁️ <span data-i18n="cropCotton">Cotton</span></button>
+          <button type="button" class="crop-pill" data-crop-slide="2">🌾 <span data-i18n="cropPaddy">Paddy (Rice)</span></button>
+          <button type="button" class="crop-pill" data-crop-slide="3">🌽 <span data-i18n="cropCorn">Corn (Maize)</span></button>
+          <button type="button" class="crop-pill" data-crop-slide="4">🎋 <span data-i18n="cropSugarcane">Sugarcane</span></button>
+          <button type="button" class="crop-pill" data-crop-slide="5">🫛 <span data-i18n="cropPulses">Pulses & Vegetables</span></button>
         </div>
 
         <div class="crop-carousel" id="cropCarousel" aria-label="Crops we cover gallery">
           <div id="cropTrack" class="crop-track">
-            <div class="crop-slide"><img src="mirchi.jpg" alt="Mirchi (Chilli) Farm Drone Spraying" loading="lazy" /><div class="crop-caption"><h3 data-i18n="cropMirchi">Mirchi (Chilli)</h3><p data-i18n="cropMirchiDesc">Targeted micro-droplet spraying for thrips, mites, and leaf curl control without damaging standing plants.</p></div></div>
-            <div class="crop-slide"><img src="cotton.jpg" alt="Cotton Field Drone Spraying" loading="lazy" /><div class="crop-caption"><h3 data-i18n="cropCotton">Cotton</h3><p data-i18n="cropCottonDesc">Uniform canopy coverage across boll and flowering stages with fast turnaround across large plots.</p></div></div>
-            <div class="crop-slide"><img src="paddy.jpg" alt="Paddy (Rice) Field Drone Spraying" loading="lazy" /><div class="crop-caption"><h3 data-i18n="cropPaddy">Paddy (Rice)</h3><p data-i18n="cropPaddyDesc">Fast foliar nano urea, fungicide, and broadcast coverage over flooded or wet paddy fields with zero soil compaction.</p></div></div>
-            <div class="crop-slide"><img src="corn.jpg" alt="Corn (Maize) Field Drone Spraying" loading="lazy" /><div class="crop-caption"><h3 data-i18n="cropCorn">Corn (Maize)</h3><p data-i18n="cropCornDesc">Aerial nutrient and pesticide application above tall stalks with zero trampling loss.</p></div></div>
-            <div class="crop-slide"><img src="sugarcane.jpg" alt="Sugarcane Plantation Drone Spraying" loading="lazy" /><div class="crop-caption"><h3 data-i18n="cropSugarcane">Sugarcane</h3><p data-i18n="cropSugarcaneDesc">Deep row-to-row mist penetration in dense cane blocks where tractors and workers cannot enter.</p></div></div>
-            <div class="crop-slide"><img src="pulses-vegetables.jpg" alt="Pulses and Vegetables Drone Spraying" loading="lazy" /><div class="crop-caption"><h3 data-i18n="cropPulses">Pulses & Vegetables</h3><p data-i18n="cropPulsesDesc">Gentle, low-drift spraying for trellised beans, leafy greens, and mixed vegetable beds.</p></div></div>
+            <div class="crop-slide">
+              <img src="mirchi.jpg" alt="Mirchi (Chilli) Farm Drone Spraying" loading="lazy" />
+              <div class="crop-caption">
+                <h3 data-i18n="cropMirchi">Mirchi (Chilli)</h3>
+                <p data-i18n="cropMirchiDesc">Targeted micro-droplet spraying for thrips, mites, and leaf curl control without damaging standing plants.</p>
+              </div>
+            </div>
+
+            <div class="crop-slide">
+              <img src="cotton.jpg" alt="Cotton Field Drone Spraying" loading="lazy" />
+              <div class="crop-caption">
+                <h3 data-i18n="cropCotton">Cotton</h3>
+                <p data-i18n="cropCottonDesc">Uniform canopy coverage across boll and flowering stages with fast turnaround across large plots.</p>
+              </div>
+            </div>
+
+            <div class="crop-slide">
+              <img src="paddy.jpg" alt="Paddy (Rice) Field Drone Spraying" loading="lazy" />
+              <div class="crop-caption">
+                <h3 data-i18n="cropPaddy">Paddy (Rice)</h3>
+                <p data-i18n="cropPaddyDesc">Fast foliar nano urea, fungicide, and broadcast coverage over flooded or wet paddy fields with zero soil compaction.</p>
+              </div>
+            </div>
+
+            <div class="crop-slide">
+              <img src="corn.jpg" alt="Corn (Maize) Field Drone Spraying" loading="lazy" />
+              <div class="crop-caption">
+                <h3 data-i18n="cropCorn">Corn (Maize)</h3>
+                <p data-i18n="cropCornDesc">Aerial nutrient and pesticide application above tall stalks with zero trampling loss.</p>
+              </div>
+            </div>
+
+            <div class="crop-slide">
+              <img src="sugarcane.jpg" alt="Sugarcane Plantation Drone Spraying" loading="lazy" />
+              <div class="crop-caption">
+                <h3 data-i18n="cropSugarcane">Sugarcane</h3>
+                <p data-i18n="cropSugarcaneDesc">Deep row-to-row mist penetration in dense cane blocks where tractors and workers cannot enter.</p>
+              </div>
+            </div>
+
+            <div class="crop-slide">
+              <img src="pulses-vegetables.jpg" alt="Pulses and Vegetables Drone Spraying" loading="lazy" />
+              <div class="crop-caption">
+                <h3 data-i18n="cropPulses">Pulses & Vegetables</h3>
+                <p data-i18n="cropPulsesDesc">Gentle, low-drift spraying for trellised beans, leafy greens, and mixed vegetable beds.</p>
+              </div>
+            </div>
           </div>
-          <div class="crop-controls">
+
+          <div class="crop-overlay-controls">
+            <div id="cropDots" class="crop-dots" role="tablist" aria-label="Crop slide indicators"></div>
             <div class="crop-nav-btns">
               <button type="button" id="cropPrevBtn" class="crop-nav-btn">← Prev</button>
               <button type="button" id="cropNextBtn" class="crop-nav-btn">Next →</button>
             </div>
-            <div id="cropDots" class="crop-dots" role="tablist" aria-label="Crop slide indicators"></div>
           </div>
         </div>
       </div>
@@ -1246,7 +1445,7 @@
 
     function updateCropDots() {
       document.querySelectorAll("#cropDots .crop-dot").forEach((dot, i) => dot.classList.toggle("active", i === currentCropIndex));
-      document.querySelectorAll("[data-crop-slide]").forEach(pill => { const active = Number(pill.dataset.cropSlide) === currentCropIndex; pill.style.background = active ? "var(--forest)" : ""; pill.style.color = active ? "#fff" : ""; });
+      document.querySelectorAll("[data-crop-slide]").forEach(pill => pill.classList.toggle("active", Number(pill.dataset.cropSlide) === currentCropIndex));
     }
 
     function initCropCarousel() {
