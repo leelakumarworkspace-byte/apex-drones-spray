@@ -72,14 +72,19 @@
       --radius: 20px;
       --radius-sm: 12px;
       --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
       --shadow: 0 10px 30px rgba(28, 36, 29, 0.06), 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+      --shadow-hover: 0 18px 40px rgba(30, 77, 43, 0.13), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+      --card-surface: rgba(255, 255, 255, 0.96);
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #111813;
-        --card: rgba(26, 36, 29, 0.86);
+        --card: rgba(26, 36, 29, 0.94);
         --card-solid: #1a241d;
+        --card-surface: rgba(26, 36, 29, 0.96);
         --text: #f2f7f3;
         --muted: #b6c5ba;
         --border: rgba(209, 250, 229, 0.14);
@@ -87,11 +92,16 @@
         --surface-soft: rgba(46, 125, 50, 0.2);
         --field-bg: rgba(17, 24, 19, 0.76);
         --shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
+        --shadow-hover: 0 20px 44px rgba(0, 0, 0, 0.48);
       }
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 132px;
+      overflow-y: scroll;
+    }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", "Segoe UI", Roboto, "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif;
       background:
@@ -104,19 +114,27 @@
       display: flex;
       flex-direction: column;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
     }
 
     /* Frosted Adaptive Header */
     header {
       background: var(--header-glass);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
       color: #fff;
       position: sticky;
       top: 0;
       z-index: 100;
       border-bottom: 0.5px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+      transition: box-shadow 0.35s var(--ease-apple), background-color 0.35s var(--ease-apple);
+      transform: translateZ(0);
+    }
+    header.is-scrolled {
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
     }
     .header-inner {
       max-width: 1120px;
@@ -182,8 +200,9 @@
       border-radius: 999px;
       background: linear-gradient(180deg, #f6c93a 0%, var(--yellow) 100%);
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.26), 0 0 0 0.5px rgba(255, 255, 255, 0.4) inset;
-      transform: translateX(var(--thumb-x, 0%));
-      transition: transform 0.44s var(--ease-apple);
+      transform: translate3d(var(--thumb-x, 0%), 0, 0);
+      transition: transform 0.46s var(--ease-apple);
+      will-change: transform;
       pointer-events: none;
     }
     .lang-toggle.is-dragging .lang-thumb { transition: none; }
@@ -200,28 +219,59 @@
       padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
-      transition: color 0.28s var(--ease-apple), transform 0.18s var(--ease-apple);
+      touch-action: manipulation;
+      transition: color 0.3s var(--ease-apple), transform 0.18s var(--ease-apple);
       white-space: nowrap;
     }
-    .lang-toggle button:active { transform: scale(0.96); }
+    .lang-toggle button:active { transform: scale(0.95); }
     .lang-toggle button.active { color: var(--forest-dark); }
 
-    /* Segmented Navigation Tabs */
+    /* Smooth text crossfade on language change */
+    [data-i18n] {
+      transition: opacity 0.2s var(--ease-apple);
+    }
+    body.is-lang-swapping [data-i18n] {
+      opacity: 0.18;
+    }
+
+    /* Segmented Navigation Tabs with Sliding Pill Indicator */
     nav.tabs-bar {
       background: rgba(0, 0, 0, 0.14);
       border-top: 0.5px solid rgba(255, 255, 255, 0.08);
     }
     .tabs-inner {
+      position: relative;
       max-width: 1120px;
       margin: 0 auto;
       display: flex;
       gap: 4px;
       padding: 6px 12px;
       overflow-x: auto;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
     .tabs-inner::-webkit-scrollbar { display: none; }
+    .tab-indicator {
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      left: 0;
+      width: 0;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #f6c93a 0%, var(--yellow) 100%);
+      box-shadow: 0 3px 12px rgba(234, 179, 8, 0.3), 0 0 0 0.5px rgba(255, 255, 255, 0.35) inset;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.42s var(--ease-apple), width 0.42s var(--ease-apple), opacity 0.25s ease;
+      will-change: transform, width;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 0;
+    }
+    .tab-indicator.ready { opacity: 1; }
     .tab-btn {
+      position: relative;
+      z-index: 1;
       flex: 1;
       min-width: 110px;
       background: transparent;
@@ -233,12 +283,16 @@
       padding: 9px 12px;
       cursor: pointer;
       white-space: nowrap;
-      transition: background 0.28s var(--ease-apple), color 0.28s var(--ease-apple), transform 0.18s var(--ease-apple);
+      touch-action: manipulation;
+      transition: color 0.3s var(--ease-apple), background-color 0.24s var(--ease-apple), transform 0.18s var(--ease-apple);
     }
-    .tab-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
-    .tab-btn:active { transform: scale(0.97); }
+    .tab-btn:hover:not(.active) { color: #fff; background: rgba(255, 255, 255, 0.08); }
+    .tab-btn:active { transform: scale(0.965); }
     .tab-btn.active {
       color: var(--forest-dark);
+      font-weight: 700;
+    }
+    .tab-indicator:not(.ready) ~ .tab-btn.active {
       background: var(--yellow);
       box-shadow: 0 2px 10px rgba(234, 179, 8, 0.28);
     }
@@ -251,11 +305,26 @@
       padding: 24px 16px 52px;
       flex: 1;
     }
-    .tab-panel { display: none; animation: appleReveal 0.36s var(--ease-apple); }
-    .tab-panel.active { display: block; }
+    .tab-panel { display: none; }
+    .tab-panel.active {
+      display: block;
+      animation: appleReveal 0.44s var(--ease-out-expo) both;
+    }
     @keyframes appleReveal {
-      from { opacity: 0; transform: translateY(10px) scale(0.992); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      from { opacity: 0; transform: translate3d(0, 14px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    /* Scroll Reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      transition: opacity 0.62s var(--ease-out-expo), transform 0.68s var(--ease-out-expo);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
     }
 
     /* Hero */
@@ -318,10 +387,11 @@
       cursor: pointer;
       text-decoration: none;
       font-family: inherit;
-      transition: transform 0.22s var(--ease-apple), box-shadow 0.25s var(--ease-apple), background 0.25s var(--ease-apple);
+      touch-action: manipulation;
+      transition: transform 0.24s var(--ease-apple), box-shadow 0.28s var(--ease-apple), background-color 0.24s var(--ease-apple), border-color 0.24s var(--ease-apple), opacity 0.2s ease;
     }
-    .btn:hover { transform: translateY(-1px); }
-    .btn:active { transform: scale(0.97); }
+    .btn:hover { transform: translate3d(0, -1.5px, 0); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12); }
+    .btn:active { transform: translate3d(0, 0, 0) scale(0.965); transition-duration: 0.1s; }
     .btn-yellow { background: var(--yellow); color: var(--forest-dark); }
     .btn-yellow:hover { background: var(--yellow-dark); }
     .btn-green { background: var(--forest); color: #fff; }
@@ -334,7 +404,7 @@
     .btn-danger:hover { background: #b91c1c; }
     .btn-full { width: 100%; }
 
-    /* Sections & Cards */
+    /* Sections & Cards (GPU-friendly — no heavy blur on scrolling card grid) */
     .section-title {
       font-size: 1.35rem;
       font-weight: 800;
@@ -351,26 +421,25 @@
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 26px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 26px; }
     .card {
-      background: var(--card);
-      backdrop-filter: saturate(150%) blur(14px);
-      -webkit-backdrop-filter: saturate(150%) blur(14px);
+      background: var(--card-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 20px;
       box-shadow: var(--shadow);
-      transition: transform 0.3s var(--ease-apple), box-shadow 0.3s var(--ease-apple);
+      transition: transform 0.36s var(--ease-apple), box-shadow 0.36s var(--ease-apple), border-color 0.28s var(--ease-apple), background-color 0.28s var(--ease-apple);
     }
     .stat-card { text-align: center; border-top: 4px solid var(--yellow); }
+    .stat-card:hover { transform: translate3d(0, -3px, 0); box-shadow: var(--shadow-hover); }
     .stat-card strong { display: block; font-size: 1.55rem; color: var(--forest); margin-bottom: 4px; }
     @media (prefers-color-scheme: dark) { .stat-card strong { color: var(--yellow); } }
     .stat-card span { color: var(--muted); font-size: 0.88rem; }
 
     /* Service Showcase */
     .showcase-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
-    .showcase-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(30, 77, 43, 0.14); }
+    .showcase-card:hover { transform: translate3d(0, -5px, 0); box-shadow: var(--shadow-hover); }
     .showcase-img-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--surface-soft); overflow: hidden; }
-    .showcase-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.55s var(--ease-apple); }
-    .showcase-card:hover .showcase-img-wrap img { transform: scale(1.03); }
+    .showcase-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.65s var(--ease-out-expo); will-change: transform; }
+    .showcase-card:hover .showcase-img-wrap img { transform: scale(1.045); }
     .showcase-price-badge {
       position: absolute; bottom: 10px; right: 10px;
       background: var(--yellow); color: var(--forest-dark);
@@ -444,12 +513,16 @@
       border: 1px solid var(--border);
       cursor: pointer;
       font-family: inherit;
+      touch-action: manipulation;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      transition: all 0.28s var(--ease-apple);
+      transition: transform 0.28s var(--ease-apple), background-color 0.28s var(--ease-apple), color 0.28s var(--ease-apple), border-color 0.28s var(--ease-apple), box-shadow 0.28s var(--ease-apple);
     }
     .crop-pill:hover {
       border-color: var(--forest);
-      transform: translateY(-1px);
+      transform: translate3d(0, -1.5px, 0);
+    }
+    .crop-pill:active {
+      transform: translate3d(0, 0, 0) scale(0.96);
     }
     .crop-pill.active {
       background: var(--forest);
@@ -465,30 +538,46 @@
       border: 1px solid var(--border);
       box-shadow: 0 18px 40px rgba(21, 56, 31, 0.14);
       background: var(--surface-soft);
+      touch-action: pan-y;
+      user-select: none;
+      cursor: grab;
+    }
+    .crop-carousel.is-dragging { cursor: grabbing; }
+    .crop-carousel:focus-visible {
+      outline: 2.5px solid var(--leaf);
+      outline-offset: 3px;
     }
     .crop-track {
       display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
+      transform: translate3d(-100%, 0, 0);
+      transition: transform 0.62s var(--ease-apple);
+      will-change: transform;
     }
-    .crop-track.is-gliding { scroll-behavior: auto; }
-    .crop-track::-webkit-scrollbar { display: none; }
+    .crop-track.no-transition {
+      transition: none !important;
+    }
     .crop-slide {
       flex: 0 0 100%;
       width: 100%;
-      scroll-snap-align: start;
       position: relative;
       aspect-ratio: 16 / 9;
       max-height: 440px;
       overflow: hidden;
+      background: linear-gradient(135deg, var(--surface-soft) 0%, #dceadf 100%);
     }
     .crop-slide img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      pointer-events: none;
+      -webkit-user-drag: none;
+      transform: scale(1.04);
+      transition: transform 0.85s var(--ease-out-expo);
+      will-change: transform;
+    }
+    .crop-slide.is-active img {
+      transform: scale(1);
     }
 
     /* Floating Frosted Caption Card */
@@ -499,12 +588,20 @@
       max-width: 390px;
       padding: 16px 18px;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: saturate(180%) blur(18px);
-      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: saturate(180%) blur(16px);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.65);
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
       color: #1c241d;
+      opacity: 0.45;
+      transform: translate3d(0, 10px, 0);
+      transition: opacity 0.48s var(--ease-out-expo) 0.1s, transform 0.56s var(--ease-out-expo) 0.08s;
+      will-change: transform, opacity;
+    }
+    .crop-slide.is-active .crop-caption {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
     }
     .crop-caption h3 {
       font-size: 1.15rem;
@@ -635,13 +732,153 @@
     .acres-stepper input::-webkit-outer-spin-button, .acres-stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
     .acres-stepper input[type="number"] { -moz-appearance: textfield; }
 
+    /* New Easy Day-Tile Date Picker (replaces plain date input) */
+    .date-picker-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .date-picker-head-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .date-selected-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 11px; border-radius: 999px;
+      background: #fef9e7; border: 1px solid rgba(234, 179, 8, 0.55);
+      color: var(--forest-dark); font-size: 0.78rem; font-weight: 700; white-space: nowrap;
+    }
+    @media (prefers-color-scheme: dark) {
+      .date-selected-pill { background: rgba(234, 179, 8, 0.14); color: var(--yellow); }
+    }
+    .date-cal-toggle {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--field-bg);
+      color: var(--forest); font-size: 0.76rem; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+      transition: border-color 0.2s var(--ease-apple), background 0.2s ease;
+    }
+    .date-cal-toggle:hover { border-color: var(--leaf); background: var(--surface-soft); }
+    @media (prefers-color-scheme: dark) { .date-cal-toggle { color: #dcfce7; } }
+
+    .date-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+      gap: 8px;
+      margin-top: 2px;
+    }
+    @media (max-width: 560px) {
+      .date-strip {
+        display: flex;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .date-strip::-webkit-scrollbar { display: none; }
+      .date-tile { flex: 0 0 74px; scroll-snap-align: start; }
+    }
+    .date-tile {
+      border: 1.5px solid #d5ddd7;
+      background: var(--field-bg);
+      border-radius: 14px;
+      padding: 9px 6px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+      cursor: pointer; font-family: inherit; color: var(--text);
+      touch-action: manipulation;
+      transition: transform 0.18s var(--ease-apple), border-color 0.18s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    @media (prefers-color-scheme: dark) { .date-tile { border-color: rgba(209, 250, 229, 0.16); } }
+    .date-tile:hover:not(.selected):not(:disabled) {
+      border-color: var(--leaf); background: var(--surface-soft); transform: translate3d(0, -1.5px, 0);
+    }
+    .date-tile:active:not(:disabled) { transform: scale(0.96); }
+    .date-tile.is-today:not(.selected) { border-color: var(--yellow); }
+    .date-tile.selected {
+      background: linear-gradient(145deg, var(--forest) 0%, var(--leaf) 100%);
+      border-color: var(--forest-dark); color: #fff;
+      box-shadow: 0 8px 18px rgba(30, 77, 43, 0.26);
+    }
+    .date-tile-top {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em;
+      color: var(--muted); line-height: 1.1;
+    }
+    .date-tile.is-today:not(.selected) .date-tile-top { color: var(--yellow-dark); }
+    .date-tile.selected .date-tile-top { color: var(--yellow); }
+    .date-tile-num {
+      font-size: 1.25rem; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums;
+    }
+    .date-tile-mon {
+      font-size: 0.72rem; font-weight: 600; color: var(--muted); line-height: 1.1;
+    }
+    .date-tile.selected .date-tile-mon { color: #dcfce7; }
+
+    /* Optional Expandable Mini Calendar Grid */
+    .date-cal-drawer {
+      display: none;
+      margin-top: 8px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+    .date-cal-drawer.open { display: block; animation: appleReveal 0.28s var(--ease-out-expo); }
+    .date-cal-nav {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;
+    }
+    .date-cal-nav-btn {
+      width: 32px; height: 32px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--card-solid);
+      color: var(--text); font-size: 1.1rem; font-weight: 700; cursor: pointer;
+    }
+    .date-cal-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+    .date-cal-title { font-size: 0.9rem; font-weight: 800; color: var(--text); }
+    .date-cal-week, .date-cal-grid {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px;
+    }
+    .date-cal-week div { text-align: center; font-size: 0.7rem; font-weight: 700; color: var(--muted); padding: 2px 0; }
+    .date-cal-empty { height: 38px; }
+    .date-cal-cell {
+      height: 38px; border-radius: 9px;
+      border: 1px solid rgba(46, 125, 50, 0.32); background: var(--card-solid);
+      color: var(--text); font-size: 0.84rem; font-weight: 700;
+      cursor: pointer; font-family: inherit; font-variant-numeric: tabular-nums;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .date-cal-cell:hover:not(:disabled):not(.selected) { border-color: var(--leaf); background: #e8f5ea; }
+    .date-cal-cell.is-today:not(.selected) { border: 2px solid var(--yellow); }
+    .date-cal-cell.selected { background: var(--forest); border-color: var(--forest-dark); color: #fff; }
+    .date-cal-cell:disabled {
+      background: rgba(0, 0, 0, 0.04); border-color: transparent;
+      color: #9aa79c; cursor: not-allowed;
+      background-image: repeating-linear-gradient(-45deg, transparent, transparent 4px, rgba(30, 77, 43, 0.07) 4px, rgba(30, 77, 43, 0.07) 5px);
+    }
+    .date-cal-cell.past { text-decoration: line-through; }
+    @media (prefers-color-scheme: dark) {
+      .date-cal-cell:disabled { background: rgba(0, 0, 0, 0.25); color: #5b6d5f; }
+    }
+    .date-cal-legend {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px;
+      font-size: 0.72rem; color: var(--muted);
+    }
+    .date-cal-legend i {
+      width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 4px; vertical-align: -1px;
+    }
+
     .total-box {
       background: linear-gradient(135deg, var(--surface-soft) 0%, #fef9e7 100%);
       border: 1.5px solid #b9dbb9; border-radius: 14px;
       padding: 16px 22px; display: flex; align-items: center; justify-content: space-between; margin: 22px 0 18px;
     }
     .total-box span { font-weight: 700; color: var(--forest); font-size: 0.98rem; }
-    .total-box strong { font-size: 1.75rem; font-weight: 800; color: var(--forest-dark); }
+    .total-box strong {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--forest-dark);
+      display: inline-block;
+      transition: transform 0.28s var(--ease-spring);
+      font-variant-numeric: tabular-nums;
+    }
+    .total-box strong.is-popping {
+      transform: scale(1.08);
+    }
     @media (prefers-color-scheme: dark) { .total-box { background: var(--surface-soft); border-color: rgba(234, 179, 8, 0.35); } .total-box span, .total-box strong { color: #f0fdf4; } }
     .gps-status { font-size: 0.84rem; color: var(--muted); margin-top: 6px; word-break: break-word; }
     .gps-status a { color: var(--leaf); font-weight: 600; }
@@ -650,13 +887,13 @@
       display: none; margin-top: 14px; padding: 12px 14px; border-radius: var(--radius-sm);
       background: #f2fbf3; border: 1.5px solid var(--leaf); color: var(--forest-dark); font-size: 0.9rem; font-weight: 600;
     }
-    .status-note.show { display: block; animation: appleReveal 0.25s var(--ease-apple); }
+    .status-note.show { display: block; animation: appleReveal 0.3s var(--ease-out-expo); }
 
     .booking-success-card {
       display: none; text-align: center; padding: 36px 24px; border-radius: var(--radius);
       background: var(--card-solid); border: 2px solid var(--leaf); margin-top: 8px;
     }
-    .booking-success-card.show { display: block; animation: appleReveal 0.32s var(--ease-apple); }
+    .booking-success-card.show { display: block; animation: appleReveal 0.4s var(--ease-out-expo); }
     .success-badge {
       width: 68px; height: 68px; border-radius: 50%; background: var(--leaf); color: #fff;
       font-size: 2rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 14px;
@@ -668,8 +905,45 @@
       color: var(--forest); font-weight: 600; font-size: 0.88rem; padding: 10px 18px; border-radius: var(--radius-sm); margin-bottom: 20px;
     }
 
-    details.faq-item { background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 16px; margin-bottom: 10px; }
-    details.faq-item summary { font-weight: 700; color: var(--forest); cursor: pointer; }
+    details.faq-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      transition: border-color 0.25s var(--ease-apple), box-shadow 0.25s var(--ease-apple);
+    }
+    details.faq-item[open] {
+      border-color: rgba(46, 125, 50, 0.35);
+    }
+    details.faq-item summary {
+      font-weight: 700;
+      color: var(--forest);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      touch-action: manipulation;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(45deg);
+      transition: transform 0.32s var(--ease-apple);
+      flex-shrink: 0;
+      margin-right: 4px;
+    }
+    details.faq-item[open] summary::after {
+      transform: rotate(-135deg);
+      margin-top: 4px;
+    }
     @media (prefers-color-scheme: dark) { details.faq-item summary { color: #dcfce7; } }
     details.faq-item p { margin-top: 8px; color: var(--muted); font-size: 0.92rem; }
 
@@ -700,12 +974,24 @@
 
     .toast {
       position: fixed; bottom: calc(20px + env(safe-area-inset-bottom)); left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      background: var(--header-glass); backdrop-filter: blur(16px); color: #fff;
+      transform: translate3d(-50%, 28px, 0) scale(0.95);
+      background: var(--header-glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: #fff;
       padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 0.9rem;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28); z-index: 999; opacity: 0; transition: 0.32s var(--ease-apple);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28); z-index: 999; opacity: 0; pointer-events: none;
+      transition: transform 0.38s var(--ease-apple), opacity 0.28s var(--ease-apple);
+      will-change: transform, opacity;
     }
-    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .toast.show { transform: translate3d(-50%, 0, 0) scale(1); opacity: 1; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item { opacity: 1 !important; transform: none !important; }
+    }
 
     footer { background: var(--forest-dark); color: #e2f5e6; padding: 30px 16px calc(20px + env(safe-area-inset-bottom)); margin-top: auto; }
     .footer-inner { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 20px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.14); }
@@ -744,7 +1030,8 @@
     </div>
 
     <nav class="tabs-bar" aria-label="Primary navigation">
-      <div class="tabs-inner">
+      <div class="tabs-inner" id="tabsInner">
+        <span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
         <button type="button" class="tab-btn active" data-tab="company" data-i18n="tabCompany">Company Info</button>
         <button type="button" class="tab-btn" data-tab="services" data-i18n="tabServices">Bookings</button>
         <button type="button" class="tab-btn" data-tab="contact" data-i18n="tabContact">Contact</button>
@@ -940,8 +1227,33 @@
           <div class="form-grid">
             <div class="form-group"><label for="serviceType" data-i18n="lblService">Service Type</label><select id="serviceType"><option value="Liquid Spray" data-rate="300">Liquid Chemical Spraying — ₹300 / acre</option><option value="Urea Spreading" data-rate="250">Urea Spreading — ₹250 / acre</option><option value="Seed Broadcasting" data-rate="150">Seed Spreading — ₹150 / acre</option></select></div>
             <div class="form-group"><label for="acres" data-i18n="lblAcres">Total Acres</label><div class="acres-stepper"><button type="button" id="acresMinus" aria-label="Decrease acres">−</button><input type="number" id="acres" min="0.5" step="0.5" value="0.5" required /><button type="button" id="acresPlus" aria-label="Increase acres">+</button></div><small class="field-hint" data-i18n="acresHint">Starts from 0.5 acre (no upper limit).</small></div>
-            <div class="form-group"><label for="bookingDate" data-i18n="lblDate">Preferred Date</label><input type="date" id="bookingDate" required /><small class="field-hint" data-i18n="dateHint">Accepts 1-day prior booking up to 10 days from today. No past dates.</small></div>
             <div class="form-group"><label for="crop" data-i18n="lblCrop">Crop Type</label><select id="crop"><option value="Mirchi (Chilli)">Mirchi (Chilli)</option><option value="Cotton">Cotton</option><option value="Paddy (Rice)">Paddy (Rice)</option><option value="Corn (Maize)">Corn (Maize)</option><option value="Sugarcane">Sugarcane</option><option value="Other">Other</option></select></div>
+            <div class="form-group full">
+              <div class="date-picker-head">
+                <label for="bookingDate" data-i18n="lblDate">Preferred Date</label>
+                <div class="date-picker-head-right">
+                  <span id="dateSelectedPill" class="date-selected-pill">Today</span>
+                  <button type="button" id="dateCalToggle" class="date-cal-toggle" aria-expanded="false" aria-controls="dateCalDrawer">📅 Calendar</button>
+                </div>
+              </div>
+              <input type="hidden" id="bookingDate" required />
+              <div id="dateStrip" class="date-strip" role="radiogroup" aria-label="Select booking day (Today to +10 days)"></div>
+              <div id="dateCalDrawer" class="date-cal-drawer" aria-label="Monthly calendar">
+                <div class="date-cal-nav">
+                  <button type="button" id="dateCalPrev" class="date-cal-nav-btn" aria-label="Previous month">&lsaquo;</button>
+                  <div id="dateCalTitle" class="date-cal-title">Month Year</div>
+                  <button type="button" id="dateCalNext" class="date-cal-nav-btn" aria-label="Next month">&rsaquo;</button>
+                </div>
+                <div class="date-cal-week" aria-hidden="true"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
+                <div id="dateCalGrid" class="date-cal-grid"></div>
+                <div class="date-cal-legend">
+                  <span><i style="background:var(--forest);"></i>Selected</span>
+                  <span><i style="background:var(--card-solid);border:1px solid rgba(46,125,50,0.5);"></i>Open (Today + 10 days)</span>
+                  <span><i style="background:repeating-linear-gradient(-45deg,#eef0ec,#eef0ec 3px,#cfd7cc 3px,#cfd7cc 4px);"></i>Blocked</span>
+                </div>
+              </div>
+              <small class="field-hint" data-i18n="dateHint">Day-only booking from today up to 10 days. Previous dates are blocked.</small>
+            </div>
             <div class="form-group"><label for="farmerName" data-i18n="lblName">Farmer Name</label><input type="text" id="farmerName" placeholder="" required /></div>
             <div class="form-group"><label for="phone" data-i18n="lblPhone">Mobile Number</label><input type="tel" id="phone" placeholder="10-digit mobile number" inputmode="tel" required /></div>
             <div class="form-group"><label for="village" data-i18n="lblVillage">Village / Mandal</label><input type="text" id="village" placeholder="e.g. Vemsoor Mandal, Khammam" required /></div>
@@ -1091,7 +1403,6 @@
     const PROFILE_KEY = "apex_drones_profile";
     const LAST_BOOKING_KEY = "apex_drones_last_booking";
     const VALID_TABS = ["company", "services", "contact", "profile"];
-    const CROP_GLIDE_MS = 520;
     const SERVICE_RATES = { "Liquid Spray": 300, "Urea Spreading": 250, "Seed Broadcasting": 150 };
     const LANG_ORDER = ["en", "te", "hi"];
 
@@ -1121,7 +1432,7 @@
         cropPulsesDesc: "Gentle, low-drift spraying for trellised beans, leafy greens, and mixed vegetable beds.",
         servicesHeading: "Choose a Drone Service", perAcre: "/ acre", srvLiquid: "Liquid Chemical Spraying", srvLiquidDesc: "Pesticides, fungicides, and liquid nano urea with uniform micro-droplet coverage.",
         srvUrea: "Urea Spreading", srvUreaDesc: "Even granular fertilizer broadcasting across standing crops in minutes.", srvSeed: "Seed Spreading", srvSeedDesc: "Rapid aerial seed sowing for uniform germination and low labor cost.",
-        bookFormTitle: "Simple Farm Booking Form", lblService: "Service Type", lblAcres: "Total Acres", acresHint: "Starts from 0.5 acre (no upper limit).", lblDate: "Preferred Date", dateHint: "Accepts 1-day prior booking up to 10 days from today. No past dates.",
+        bookFormTitle: "Simple Farm Booking Form", lblService: "Service Type", lblAcres: "Total Acres", acresHint: "Starts from 0.5 acre (no upper limit).", lblDate: "Preferred Date", dateHint: "Day-only booking from today up to 10 days. Previous dates are blocked.",
         lblCrop: "Crop Type", lblName: "Farmer Name", lblPhone: "Mobile Number", lblVillage: "Village / Mandal", lblAgent: "Agent Name", lblOptional: "(Optional)", lblGps: "Farm GPS Location", btnGps: "Capture GPS Field Location",
         gpsHint: "Tap to pin your exact farm coordinates for the drone pilot.", lblTotal: "Estimated Total", btnConfirmBooking: "Confirm & WhatsApp Booking", bookedTitle: "Service Booked Successfully!",
         bookedMsg: "Our operator will contact you on your booked date. Kindly confirm the time to get the service.", btnReopenWa: "Open WhatsApp Again", btnBookAnother: "Book Another Service",
@@ -1161,7 +1472,7 @@
         cropPulsesDesc: "పప్పుధాన్యాలు, తీగ జాతి కూరగాయలు మరియు ఆకుకూరలకు సురక్షితమైన స్ప్రేయింగ్.",
         servicesHeading: "డ్రోన్ సేవను ఎంచుకోండి", perAcre: "/ ఎకరాకు", srvLiquid: "లిక్విడ్ కెమికల్ స్ప్రేయింగ్", srvLiquidDesc: "పురుగుమందులు, ఫంగిసైడ్లు మరియు లిక్విడ్ నానో యూరియా సమాన పిచికారీ.",
         srvUrea: "యూరియా చల్లడం", srvUreaDesc: "పంటలపై గుళికల ఎరువులను సమానంగా చల్లడం.", srvSeed: "విత్తనాలు చల్లడం", srvSeedDesc: "తక్కువ కూలీ ఖర్చుతో వేగంగా విత్తనాలను డ్రోన్ ద్వారా చల్లడం.",
-        bookFormTitle: "సులభమైన పొలం బుకింగ్ ఫారమ్", lblService: "సేవ రకం", lblAcres: "మొత్తం ఎకరాలు", acresHint: "కనీసం 0.5 ఎకరం నుండి ప్రారంభం (గరిష్ట పరిమితి లేదు).", lblDate: "కావలసిన తేదీ", dateHint: "రేపటి నుండి 10 రోజుల లోపు తేదీలు మాత్రమే అందుబాటులో ఉంటాయి.",
+        bookFormTitle: "సులభమైన పొలం బుకింగ్ ఫారమ్", lblService: "సేవ రకం", lblAcres: "మొత్తం ఎకరాలు", acresHint: "కనీసం 0.5 ఎకరం నుండి ప్రారంభం (గరిష్ట పరిమితి లేదు).", lblDate: "కావలసిన తేదీ", dateHint: "ఈరోజు నుండి 10 రోజుల లోపు తేదీలు మాత్రమే. పాత తేదీలు బ్లాక్ చేయబడ్డాయి.",
         lblCrop: "పంట రకం", lblName: "రైతు పేరు", lblPhone: "మొబైల్ నంబర్", lblVillage: "గ్రామం / మండలం", lblAgent: "ఏజెంట్ పేరు", lblOptional: "(ఐచ్ఛికం)", lblGps: "పొలం GPS లొకేషన్", btnGps: "GPS లొకేషన్ తీసుకోండి",
         gpsHint: "పైలట్ కోసం మీ పొలం ఖచ్చితమైన లొకేషన్ పిన్ చేయండి.", lblTotal: "అంచనా మొత్తం", btnConfirmBooking: "నిర్ధారించి వాట్సాప్‌లో బుక్ చేయండి", bookedTitle: "సర్వీస్ బుక్ అయింది!",
         bookedMsg: "మీరు బుక్ చేసిన తేదీన మా ఆపరేటర్ మిమ్మల్ని సంప్రదిస్తారు. దయచేసి సమయాన్ని నిర్ధారించండి.", btnReopenWa: "మళ్ళీ వాట్సాప్ తెరవండి", btnBookAnother: "మరో సర్వీస్ బుక్ చేయండి",
@@ -1201,7 +1512,7 @@
         cropPulsesDesc: "बेल वाली फलियों, पत्तेदार साग और मिश्रित सब्ज़ियों के लिए सुरक्षित कम-ड्रिफ्ट छिड़काव।",
         servicesHeading: "ड्रोन सेवा चुनें", perAcre: "/ एकड़", srvLiquid: "लिक्विड केमिकल छिड़काव", srvLiquidDesc: "कीटनाशक, फफूंदनाशी और लिक्विड नैनो यूरिया का समान छिड़काव।",
         srvUrea: "यूरिया फैलाना", srvUreaDesc: "खड़ी फसलों पर दानेदार खाद का मिनटों में समान प्रसारण।", srvSeed: "बीज फैलाना", srvSeedDesc: "कम मज़दूरी में तेज़ हवाई बीज बुवाई।",
-        bookFormTitle: "आसान खेत बुकिंग फ़ॉर्म", lblService: "सेवा का प्रकार", lblAcres: "कुल एकड़", acresHint: "0.5 एकड़ से शुरू (कोई अधिकतम सीमा नहीं)।", lblDate: "पसंदीदा तारीख", dateHint: "आज से 1 दिन बाद से 10 दिन तक की बुकिंग स्वीकार्य।",
+        bookFormTitle: "आसान खेत बुकिंग फ़ॉर्म", lblService: "सेवा का प्रकार", lblAcres: "कुल एकड़", acresHint: "0.5 एकड़ से शुरू (कोई अधिकतम सीमा नहीं)।", lblDate: "पसंदीदा तारीख", dateHint: "आज से 10 दिन तक की बुकिंग। पिछली तारीखें बंद हैं।",
         lblCrop: "फसल का प्रकार", lblName: "किसान का नाम", lblPhone: "मोबाइल नंबर", lblVillage: "गांव / मंडल", lblAgent: "एजेंट का नाम", lblOptional: "(वैकल्पिक)", lblGps: "खेत की GPS लोकेशन", btnGps: "GPS लोकेशन कैप्चर करें",
         gpsHint: "पायलट के लिए अपने खेत की सटीक लोकेशन पिन करें।", lblTotal: "अनुमानित कुल", btnConfirmBooking: "पुष्टि करें और व्हाट्सएप बुकिंग करें", bookedTitle: "सेवा सफलतापूर्वक बुक हो गई!",
         bookedMsg: "हमारा ऑपरेटर आपकी बुक की गई तारीख पर संपर्क करेगा। कृपया समय की पुष्टि करें।", btnReopenWa: "व्हाट्सएप फिर खोलें", btnBookAnother: "दूसरी सेवा बुक करें",
@@ -1218,7 +1529,7 @@
       }
     };
 
-    let currentLang = "en", currentGpsLatLng = "", currentMapsLink = "", lastWhatsAppUrl = "", currentCropIndex = 0, cropRealCount = 0, cropGlideRaf = null, suppressNextLangClick = false;
+    let currentLang = "en", currentGpsLatLng = "", currentMapsLink = "", lastWhatsAppUrl = "", currentCropIndex = 0, cropRealCount = 0, cropTrackIndex = 1, isCropTransitioning = false, suppressNextLangClick = false, toastTimer = null, lastRenderedTotal = null, langSwapTimer = null;
 
     const readStorage = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (_) { return null; } };
     const writeStorage = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
@@ -1263,8 +1574,10 @@
     function showToast(msg) {
       const t = document.getElementById("toast");
       if (!t) return;
-      t.textContent = msg; t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 3000);
+      clearTimeout(toastTimer);
+      t.textContent = msg;
+      t.classList.add("show");
+      toastTimer = setTimeout(() => t.classList.remove("show"), 3000);
     }
 
     function postToSheet(payload) {
@@ -1286,7 +1599,25 @@
       postToSheet({ recordType: "activity", action, details, farmerName: saved.name || "Guest", phone: saved.phone || "", village: saved.village || "" });
     }
 
-    function applyLanguage(lang) {
+    function updateTabIndicator(instant = false) {
+      const tabsInner = document.getElementById("tabsInner");
+      const indicator = document.getElementById("tabIndicator");
+      const activeBtn = tabsInner && tabsInner.querySelector(".tab-btn.active");
+      if (!tabsInner || !indicator || !activeBtn) return;
+      if (instant) {
+        indicator.style.transition = "none";
+      }
+      indicator.style.width = `${activeBtn.offsetWidth}px`;
+      indicator.style.transform = `translate3d(${activeBtn.offsetLeft}px, 0, 0)`;
+      if (!indicator.classList.contains("ready")) {
+        requestAnimationFrame(() => indicator.classList.add("ready"));
+      }
+      if (instant) {
+        requestAnimationFrame(() => { indicator.style.transition = ""; });
+      }
+    }
+
+    function applyLanguage(lang, options = {}) {
       currentLang = I18N[lang] ? lang : "en";
       const idx = LANG_ORDER.indexOf(currentLang);
       const toggle = document.getElementById("langToggle");
@@ -1301,19 +1632,35 @@
       document.documentElement.lang = currentLang;
       const profLang = document.getElementById("profLang");
       if (profLang) profLang.value = currentLang;
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const k = el.getAttribute("data-i18n");
-        if (I18N[currentLang][k]) el.textContent = I18N[currentLang][k];
-      });
-      renderLastBooking();
+
+      const swapText = () => {
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          const k = el.getAttribute("data-i18n");
+          if (I18N[currentLang][k]) el.textContent = I18N[currentLang][k];
+        });
+        renderLastBooking();
+        requestAnimationFrame(() => updateTabIndicator(false));
+      };
+
+      if (options.instant) {
+        swapText();
+        return;
+      }
+
+      clearTimeout(langSwapTimer);
+      document.body.classList.add("is-lang-swapping");
+      langSwapTimer = setTimeout(() => {
+        swapText();
+        requestAnimationFrame(() => document.body.classList.remove("is-lang-swapping"));
+      }, 110);
     }
 
-    function setLanguage(lang) { applyLanguage(lang); logActivity("Language Change", currentLang); }
+    function setLanguage(lang) { applyLanguage(lang); setTimeout(() => logActivity("Language Change", currentLang), 0); }
 
     function initLangSwipeToggle() {
       const toggle = document.getElementById("langToggle");
       if (!toggle) return;
-      let activePointerId = null, startX = 0, isDragging = false, startRatio = 0, currentRatio = 0;
+      let activePointerId = null, startX = 0, isDragging = false, startRatio = 0, currentRatio = 0, dragRaf = null;
       const getMaxTravel = () => Math.max(1, (toggle.clientWidth - 6) * (2 / 3));
 
       toggle.addEventListener("pointerdown", e => {
@@ -1328,7 +1675,7 @@
       window.addEventListener("pointermove", e => {
         if (activePointerId !== e.pointerId) return;
         const dx = e.clientX - startX;
-        if (!isDragging && Math.abs(dx) > 10) {
+        if (!isDragging && Math.abs(dx) > 8) {
           isDragging = true;
           toggle.classList.add("is-dragging");
         }
@@ -1336,12 +1683,18 @@
         const maxTravel = getMaxTravel();
         const px = Math.min(maxTravel, Math.max(0, startRatio * maxTravel + dx));
         currentRatio = px / maxTravel;
-        toggle.style.setProperty("--thumb-x", `${(currentRatio * 200).toFixed(1)}%`);
-      });
+        if (!dragRaf) {
+          dragRaf = requestAnimationFrame(() => {
+            toggle.style.setProperty("--thumb-x", `${(currentRatio * 200).toFixed(2)}%`);
+            dragRaf = null;
+          });
+        }
+      }, { passive: true });
 
       const finishDrag = e => {
         if (activePointerId !== e.pointerId) return;
         activePointerId = null;
+        if (dragRaf) { cancelAnimationFrame(dragRaf); dragRaf = null; }
         if (!isDragging) return;
         toggle.classList.remove("is-dragging");
         suppressNextLangClick = true;
@@ -1349,7 +1702,7 @@
         const nextLang = LANG_ORDER[nextIdx];
         toggle.style.setProperty("--thumb-x", `${nextIdx * 100}%`);
         if (nextLang !== currentLang) setLanguage(nextLang);
-        setTimeout(() => { suppressNextLangClick = false; }, 50);
+        setTimeout(() => { suppressNextLangClick = false; }, 60);
       };
 
       window.addEventListener("pointerup", finishDrag);
@@ -1370,11 +1723,24 @@
 
     function switchTab(tabId, options = {}) {
       const targetTab = VALID_TABS.includes(tabId) ? tabId : "company";
+      const tabsInner = document.getElementById("tabsInner");
       document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === targetTab));
+      updateTabIndicator(Boolean(options.instantIndicator));
+
+      const activeBtn = tabsInner && tabsInner.querySelector(`.tab-btn[data-tab="${targetTab}"]`);
+      if (activeBtn && tabsInner && tabsInner.scrollWidth > tabsInner.clientWidth) {
+        const targetScroll = activeBtn.offsetLeft - (tabsInner.clientWidth - activeBtn.offsetWidth) / 2;
+        tabsInner.scrollTo({ left: Math.max(0, targetScroll), behavior: "smooth" });
+      }
+
       document.querySelectorAll(".tab-panel").forEach(panel => panel.classList.toggle("active", panel.id === "tab-" + targetTab));
       try { history.replaceState(null, "", "#" + targetTab); } catch (_) { window.location.hash = targetTab; }
-      if (!options.silentScroll) window.scrollTo({ top: 0, behavior: "smooth" });
-      if (!options.skipLog) logActivity("Tab Switch", targetTab);
+      if (!options.silentScroll && window.scrollY > 12) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      if (!options.skipLog) {
+        setTimeout(() => logActivity("Tab Switch", targetTab), 0);
+      }
     }
 
     function selectService(serviceName) {
@@ -1397,7 +1763,16 @@
       const rate = SERVICE_RATES[service] || 300;
       const acres = Math.max(0, parseFloat(document.getElementById("acres").value) || 0);
       const total = Math.round(rate * acres);
-      document.getElementById("totalDisplay").textContent = "₹" + total.toLocaleString("en-IN");
+      const el = document.getElementById("totalDisplay");
+      el.textContent = "₹" + total.toLocaleString("en-IN");
+      if (lastRenderedTotal !== null && lastRenderedTotal !== total) {
+        el.classList.remove("is-popping");
+        requestAnimationFrame(() => {
+          el.classList.add("is-popping");
+          setTimeout(() => el.classList.remove("is-popping"), 220);
+        });
+      }
+      lastRenderedTotal = total;
       return total;
     }
 
@@ -1428,17 +1803,128 @@
     }
 
     const fmtDate = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const parseDateKey = k => { const [y, m, d] = String(k).split("-").map(Number); return new Date(y, m - 1, d); };
+    let dateCalYear = 0, dateCalMonth = 0;
+
     function getBookingWindow() {
       const today = new Date(); today.setHours(0, 0, 0, 0);
-      const min = new Date(today); min.setDate(today.getDate() + 1);
+      const min = new Date(today);
       const max = new Date(today); max.setDate(today.getDate() + 10);
-      return { min: fmtDate(min), max: fmtDate(max) };
+      return { today, minDate: min, maxDate: max, min: fmtDate(min), max: fmtDate(max) };
+    }
+
+    function setSelectedBookingDate(key) {
+      const { min, max } = getBookingWindow();
+      if (!key || key < min || key > max) return;
+      document.getElementById("bookingDate").value = key;
+      const d = parseDateKey(key);
+      const pill = document.getElementById("dateSelectedPill");
+      if (pill) {
+        const label = d.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
+        pill.textContent = key === min ? `Today · ${label}` : label;
+      }
+      document.querySelectorAll("#dateStrip .date-tile").forEach(btn => {
+        const active = btn.dataset.date === key;
+        btn.classList.toggle("selected", active);
+        btn.setAttribute("aria-checked", String(active));
+      });
+      renderDateCalDrawer();
+    }
+
+    function renderDateStrip() {
+      const strip = document.getElementById("dateStrip");
+      if (!strip) return;
+      const { minDate, min } = getBookingWindow();
+      const selected = document.getElementById("bookingDate").value || min;
+      strip.innerHTML = "";
+      for (let i = 0; i <= 10; i++) {
+        const d = new Date(minDate.getFullYear(), minDate.getMonth(), minDate.getDate() + i);
+        const key = fmtDate(d);
+        const topLabel = i === 0 ? "Today" : i === 1 ? "Tmrw" : d.toLocaleDateString("en-IN", { weekday: "short" });
+        const monLabel = d.toLocaleDateString("en-IN", { month: "short" });
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `date-tile${i === 0 ? " is-today" : ""}${key === selected ? " selected" : ""}`;
+        btn.dataset.date = key;
+        btn.setAttribute("role", "radio");
+        btn.setAttribute("aria-checked", String(key === selected));
+        btn.setAttribute("aria-label", d.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" }));
+        btn.innerHTML = `<span class="date-tile-top">${topLabel}</span><span class="date-tile-num">${d.getDate()}</span><span class="date-tile-mon">${monLabel}</span>`;
+        btn.addEventListener("click", () => setSelectedBookingDate(key));
+        strip.appendChild(btn);
+      }
+    }
+
+    function renderDateCalDrawer() {
+      const grid = document.getElementById("dateCalGrid");
+      if (!grid) return;
+      const { minDate, maxDate, min, max } = getBookingWindow();
+      if (!dateCalYear) { dateCalYear = minDate.getFullYear(); dateCalMonth = minDate.getMonth(); }
+      document.getElementById("dateCalTitle").textContent = new Date(dateCalYear, dateCalMonth, 1).toLocaleDateString("en-IN", { month: "long", year: "numeric" });
+      document.getElementById("dateCalPrev").disabled = dateCalYear === minDate.getFullYear() && dateCalMonth === minDate.getMonth();
+      document.getElementById("dateCalNext").disabled = dateCalYear === maxDate.getFullYear() && dateCalMonth === maxDate.getMonth();
+
+      const selected = document.getElementById("bookingDate").value;
+      const firstWeekday = new Date(dateCalYear, dateCalMonth, 1).getDay();
+      const daysInMonth = new Date(dateCalYear, dateCalMonth + 1, 0).getDate();
+      grid.innerHTML = "";
+      for (let i = 0; i < firstWeekday; i++) {
+        const empty = document.createElement("div");
+        empty.className = "date-cal-empty";
+        grid.appendChild(empty);
+      }
+      for (let day = 1; day <= daysInMonth; day++) {
+        const d = new Date(dateCalYear, dateCalMonth, day);
+        const key = fmtDate(d);
+        const open = key >= min && key <= max;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `date-cal-cell${!open && key < min ? " past" : ""}${key === min ? " is-today" : ""}${key === selected ? " selected" : ""}`;
+        btn.textContent = day;
+        btn.disabled = !open;
+        if (open) {
+          btn.addEventListener("click", () => {
+            setSelectedBookingDate(key);
+            const activeTile = document.querySelector(`#dateStrip .date-tile[data-date="${key}"]`);
+            if (activeTile) activeTile.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+          });
+        }
+        grid.appendChild(btn);
+      }
+    }
+
+    function initDatePicker() {
+      const { min, minDate } = getBookingWindow();
+      dateCalYear = minDate.getFullYear();
+      dateCalMonth = minDate.getMonth();
+      document.getElementById("bookingDate").value = min;
+      renderDateStrip();
+      setSelectedBookingDate(min);
+
+      const toggle = document.getElementById("dateCalToggle");
+      const drawer = document.getElementById("dateCalDrawer");
+      if (toggle && drawer) {
+        toggle.addEventListener("click", () => {
+          const open = drawer.classList.toggle("open");
+          toggle.setAttribute("aria-expanded", String(open));
+        });
+      }
+      document.getElementById("dateCalPrev").addEventListener("click", () => {
+        if (dateCalMonth === 0) { dateCalMonth = 11; dateCalYear -= 1; } else { dateCalMonth -= 1; }
+        renderDateCalDrawer();
+      });
+      document.getElementById("dateCalNext").addEventListener("click", () => {
+        if (dateCalMonth === 11) { dateCalMonth = 0; dateCalYear += 1; } else { dateCalMonth += 1; }
+        renderDateCalDrawer();
+      });
     }
 
     function resetBookingForm() {
-      const { min } = getBookingWindow();
+      const { min, minDate } = getBookingWindow();
       document.getElementById("bookingForm").reset();
-      document.getElementById("bookingDate").value = min; document.getElementById("acres").value = "0.5";
+      document.getElementById("acres").value = "0.5";
+      dateCalYear = minDate.getFullYear(); dateCalMonth = minDate.getMonth();
+      renderDateStrip(); setSelectedBookingDate(min);
       currentGpsLatLng = ""; currentMapsLink = ""; lastWhatsAppUrl = "";
       document.getElementById("gpsStatus").textContent = I18N[currentLang].gpsHint;
       selectService("Liquid Spray");
@@ -1541,7 +2027,7 @@
       document.getElementById("profVillage").value = saved.village || ""; document.getElementById("profAcres").value = saved.acres || 0.5;
       document.getElementById("profLang").value = I18N[saved.lang] ? saved.lang : "en"; setRolePill("profRolePills", "profRole", saved.role || "Farmer");
       prefillBookingFromProfile(false);
-      if (saved.lang) applyLanguage(saved.lang);
+      if (saved.lang) applyLanguage(saved.lang, { instant: true });
     }
 
     function signInProfile(e) {
@@ -1571,47 +2057,29 @@
       removeStorage(PROFILE_KEY); loadProfile(); showToast("Saved profile cleared.");
     }
 
-    function updateCropDots() {
+    function syncCropActiveState() {
+      const track = document.getElementById("cropTrack");
       const displayIndex = cropRealCount ? ((currentCropIndex % cropRealCount) + cropRealCount) % cropRealCount : 0;
       document.querySelectorAll("#cropDots .crop-dot").forEach((dot, i) => dot.classList.toggle("active", i === displayIndex));
       document.querySelectorAll("[data-crop-slide]").forEach(pill => pill.classList.toggle("active", Number(pill.dataset.cropSlide) === displayIndex));
-    }
-
-    function snapCropTrack(track, domIndex) {
-      if (cropGlideRaf) cancelAnimationFrame(cropGlideRaf);
-      track.classList.add("is-gliding");
-      track.style.scrollSnapType = "none";
-      track.scrollLeft = domIndex * track.clientWidth;
-      void track.offsetWidth;
-      track.style.scrollSnapType = "";
-      track.classList.remove("is-gliding");
-    }
-
-    function glideTrackTo(track, targetLeft, duration = CROP_GLIDE_MS, onDone) {
-      if (cropGlideRaf) cancelAnimationFrame(cropGlideRaf);
-      const startLeft = track.scrollLeft, distance = targetLeft - startLeft;
-      if (Math.abs(distance) < 2) {
-        track.scrollLeft = targetLeft;
-        if (onDone) onDone();
-        return;
+      if (track) {
+        Array.from(track.children).forEach((slide, idx) => {
+          slide.classList.toggle("is-active", idx === cropTrackIndex);
+        });
       }
-      const startTime = performance.now();
-      track.classList.add("is-gliding");
-      track.style.scrollSnapType = "none";
-      const step = now => {
-        const t = Math.min(1, (now - startTime) / duration);
-        const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-        track.scrollLeft = startLeft + distance * eased;
-        if (t < 1) {
-          cropGlideRaf = requestAnimationFrame(step);
-        } else {
-          track.style.scrollSnapType = "";
-          track.classList.remove("is-gliding");
-          cropGlideRaf = null;
-          if (onDone) onDone();
-        }
-      };
-      cropGlideRaf = requestAnimationFrame(step);
+    }
+
+    function setCropTrackPosition(track, domIndex, instant = false) {
+      cropTrackIndex = domIndex;
+      if (instant) {
+        track.classList.add("no-transition");
+        track.style.transform = `translate3d(${-domIndex * 100}%, 0, 0)`;
+        track.getBoundingClientRect();
+        track.classList.remove("no-transition");
+      } else {
+        track.style.transform = `translate3d(${-domIndex * 100}%, 0, 0)`;
+      }
+      syncCropActiveState();
     }
 
     function goToCropSlide(realIndex, options = {}) {
@@ -1619,29 +2087,26 @@
       if (!track || !cropRealCount) return;
 
       let targetDomIndex = realIndex + 1;
-      let snapAfterDomIndex = null;
-
       if (realIndex >= cropRealCount) {
         targetDomIndex = cropRealCount + 1;
-        snapAfterDomIndex = 1;
         currentCropIndex = 0;
       } else if (realIndex < 0) {
         targetDomIndex = 0;
-        snapAfterDomIndex = cropRealCount;
         currentCropIndex = cropRealCount - 1;
       } else {
         currentCropIndex = realIndex;
       }
 
-      const targetLeft = targetDomIndex * track.clientWidth;
-      if (options.instant) {
-        snapCropTrack(track, snapAfterDomIndex !== null ? snapAfterDomIndex : targetDomIndex);
-      } else {
-        glideTrackTo(track, targetLeft, CROP_GLIDE_MS, () => {
-          if (snapAfterDomIndex !== null) snapCropTrack(track, snapAfterDomIndex);
-        });
+      if (options.instant || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const snapIndex = realIndex >= cropRealCount ? 1 : realIndex < 0 ? cropRealCount : targetDomIndex;
+        setCropTrackPosition(track, snapIndex, true);
+        isCropTransitioning = false;
+        return;
       }
-      updateCropDots();
+
+      if (isCropTransitioning && Math.abs(targetDomIndex - cropTrackIndex) === 1) return;
+      isCropTransitioning = targetDomIndex === 0 || targetDomIndex === cropRealCount + 1;
+      setCropTrackPosition(track, targetDomIndex, false);
     }
 
     function initCropCarousel() {
@@ -1661,44 +2126,177 @@
 
       dotsWrap.innerHTML = "";
       for (let i = 0; i < cropRealCount; i++) {
-        const dot = document.createElement("button"); dot.type = "button"; dot.className = "crop-dot" + (i === 0 ? " active" : ""); dot.setAttribute("aria-label", `Crop ${i + 1}`);
-        dot.addEventListener("click", () => goToCropSlide(i)); dotsWrap.appendChild(dot);
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "crop-dot" + (i === 0 ? " active" : "");
+        dot.setAttribute("aria-label", `Crop ${i + 1}`);
+        dot.addEventListener("click", () => goToCropSlide(i));
+        dotsWrap.appendChild(dot);
       }
+
       document.getElementById("cropPrevBtn").addEventListener("click", () => goToCropSlide(currentCropIndex - 1));
       document.getElementById("cropNextBtn").addEventListener("click", () => goToCropSlide(currentCropIndex + 1));
       document.querySelectorAll("[data-crop-slide]").forEach(pill => pill.addEventListener("click", () => goToCropSlide(Number(pill.dataset.cropSlide))));
 
-      currentCropIndex = 0;
-      snapCropTrack(track, 1);
-
-      track.addEventListener("touchstart", () => {
-        if (cropGlideRaf) cancelAnimationFrame(cropGlideRaf);
-        track.style.scrollSnapType = "";
-        track.classList.remove("is-gliding");
-      }, { passive: true });
-
-      let scrollTimer;
-      track.addEventListener("scroll", () => {
-        if (cropGlideRaf) return;
-        clearTimeout(scrollTimer);
-        scrollTimer = setTimeout(() => {
-          if (!track.clientWidth) return;
-          const domIdx = Math.round(track.scrollLeft / track.clientWidth);
-          if (domIdx === 0) {
-            currentCropIndex = cropRealCount - 1;
-            snapCropTrack(track, cropRealCount);
-          } else if (domIdx === cropRealCount + 1) {
-            currentCropIndex = 0;
-            snapCropTrack(track, 1);
-          } else {
-            currentCropIndex = domIdx - 1;
-          }
-          updateCropDots();
-        }, 90);
+      carousel.setAttribute("tabindex", "0");
+      carousel.addEventListener("keydown", e => {
+        if (e.key === "ArrowLeft") { e.preventDefault(); goToCropSlide(currentCropIndex - 1); }
+        if (e.key === "ArrowRight") { e.preventDefault(); goToCropSlide(currentCropIndex + 1); }
       });
 
-      window.addEventListener("resize", () => snapCropTrack(track, currentCropIndex + 1));
-      updateCropDots();
+      track.addEventListener("transitionend", e => {
+        if (e.target !== track || e.propertyName !== "transform") return;
+        isCropTransitioning = false;
+        if (cropTrackIndex === 0) {
+          setCropTrackPosition(track, cropRealCount, true);
+        } else if (cropTrackIndex === cropRealCount + 1) {
+          setCropTrackPosition(track, 1, true);
+        }
+      });
+
+      // Buttery 1:1 GPU-composited pointer swipe (mouse & touch)
+      let dragging = false, pointerId = null, startX = 0, startY = 0, lastDx = 0, startTime = 0, axisLocked = null, dragRaf = null;
+
+      carousel.addEventListener("pointerdown", e => {
+        if (e.target.closest("button")) return;
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        if (cropTrackIndex === 0) setCropTrackPosition(track, cropRealCount, true);
+        if (cropTrackIndex === cropRealCount + 1) setCropTrackPosition(track, 1, true);
+        pointerId = e.pointerId;
+        dragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        lastDx = 0;
+        startTime = performance.now();
+        axisLocked = null;
+      });
+
+      window.addEventListener("pointermove", e => {
+        if (!dragging || e.pointerId !== pointerId) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (!axisLocked) {
+          if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+          axisLocked = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+          if (axisLocked === "y") { dragging = false; pointerId = null; return; }
+          carousel.classList.add("is-dragging");
+          track.classList.add("no-transition");
+        }
+        lastDx = dx;
+        if (!dragRaf) {
+          dragRaf = requestAnimationFrame(() => {
+            const width = Math.max(1, carousel.clientWidth);
+            const pctOffset = (lastDx / width) * 100;
+            track.style.transform = `translate3d(${-cropTrackIndex * 100 + pctOffset}%, 0, 0)`;
+            dragRaf = null;
+          });
+        }
+      }, { passive: true });
+
+      const finishSwipe = e => {
+        if (!dragging || e.pointerId !== pointerId) return;
+        dragging = false;
+        pointerId = null;
+        if (dragRaf) { cancelAnimationFrame(dragRaf); dragRaf = null; }
+        carousel.classList.remove("is-dragging");
+        track.classList.remove("no-transition");
+        if (axisLocked !== "x") return;
+
+        const width = Math.max(1, carousel.clientWidth);
+        const elapsed = Math.max(1, performance.now() - startTime);
+        const velocity = lastDx / elapsed;
+        if (lastDx < -width * 0.16 || velocity < -0.35) {
+          goToCropSlide(currentCropIndex + 1);
+        } else if (lastDx > width * 0.16 || velocity > 0.35) {
+          goToCropSlide(currentCropIndex - 1);
+        } else {
+          setCropTrackPosition(track, cropTrackIndex, false);
+        }
+      };
+
+      window.addEventListener("pointerup", finishSwipe);
+      window.addEventListener("pointercancel", finishSwipe);
+
+      currentCropIndex = 0;
+      setCropTrackPosition(track, 1, true);
+    }
+
+    function initSmoothFaq() {
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReduced) return;
+      document.querySelectorAll("details.faq-item").forEach(details => {
+        const summary = details.querySelector("summary");
+        if (!summary) return;
+        let anim = null;
+        summary.addEventListener("click", e => {
+          e.preventDefault();
+          if (anim) anim.cancel();
+          const startHeight = details.offsetHeight;
+          const isOpen = details.open;
+          if (!isOpen) {
+            details.open = true;
+            const endHeight = details.offsetHeight;
+            details.style.height = `${startHeight}px`;
+            anim = details.animate(
+              [{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
+              { duration: 340, easing: "cubic-bezier(0.32, 0.72, 0, 1)" }
+            );
+            anim.onfinish = () => { details.style.height = ""; anim = null; };
+          } else {
+            const cs = getComputedStyle(details);
+            const targetHeight = summary.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+            anim = details.animate(
+              [{ height: `${startHeight}px` }, { height: `${targetHeight}px` }],
+              { duration: 280, easing: "cubic-bezier(0.32, 0.72, 0, 1)" }
+            );
+            anim.onfinish = () => { details.open = false; details.style.height = ""; anim = null; };
+          }
+        });
+      });
+    }
+
+    function initScrollReveals() {
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const targets = document.querySelectorAll("#tab-company .card, #tab-company .contract-card, #tab-company .section-title");
+      if (prefersReduced || !("IntersectionObserver" in window)) return;
+
+      targets.forEach((el, idx) => {
+        el.classList.add("reveal-item");
+        if (el.parentElement && el.parentElement.classList.contains("grid-3")) {
+          const siblingIndex = Array.from(el.parentElement.children).indexOf(el);
+          el.style.setProperty("--reveal-delay", `${siblingIndex * 65}ms`);
+        } else if (idx < 2) {
+          el.style.setProperty("--reveal-delay", "0ms");
+        }
+      });
+
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+
+      targets.forEach(el => io.observe(el));
+    }
+
+    function initHeaderScrollState() {
+      const header = document.querySelector("header");
+      if (!header) return;
+      let ticking = false;
+      const update = () => {
+        header.classList.toggle("is-scrolled", window.scrollY > 8);
+        ticking = false;
+      };
+      window.addEventListener("scroll", () => {
+        if (!ticking) {
+          requestAnimationFrame(update);
+          ticking = true;
+        }
+      }, { passive: true });
+      update();
     }
 
     function bindEvents() {
@@ -1738,14 +2336,18 @@
     }
 
     (function init() {
-      const dateInput = document.getElementById("bookingDate"), { min, max } = getBookingWindow();
-      dateInput.min = min; dateInput.max = max; dateInput.value = min;
+      initDatePicker();
       const waUrl = `https://wa.me/${DISPATCH_WHATSAPP_NUMBER}`;
       document.getElementById("waDirectLink").href = waUrl; document.getElementById("profileWaLink").href = waUrl;
-      initLangSwipeToggle(); bindEvents(); initCropCarousel(); updateTotal(); loadProfile();
+      initLangSwipeToggle(); bindEvents(); initCropCarousel(); initSmoothFaq(); initHeaderScrollState(); updateTotal(); loadProfile();
       const initialTab = VALID_TABS.includes(window.location.hash.replace("#", "")) ? window.location.hash.replace("#", "") : "company";
-      switchTab(initialTab, { skipLog: true, silentScroll: true });
-      logActivity("Page View", initialTab);
+      switchTab(initialTab, { skipLog: true, silentScroll: true, instantIndicator: true });
+      initScrollReveals();
+      window.addEventListener("resize", () => updateTabIndicator(true), { passive: true });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => updateTabIndicator(true));
+      }
+      setTimeout(() => logActivity("Page View", initialTab), 0);
     })();
   </script>
 </body>
