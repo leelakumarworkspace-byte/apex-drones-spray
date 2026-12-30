@@ -1232,12 +1232,12 @@
               <div class="date-picker-head">
                 <label for="bookingDate" data-i18n="lblDate">Preferred Date</label>
                 <div class="date-picker-head-right">
-                  <span id="dateSelectedPill" class="date-selected-pill">Today</span>
+                  <span id="dateSelectedPill" class="date-selected-pill">Tomorrow</span>
                   <button type="button" id="dateCalToggle" class="date-cal-toggle" aria-expanded="false" aria-controls="dateCalDrawer">📅 Calendar</button>
                 </div>
               </div>
               <input type="hidden" id="bookingDate" required />
-              <div id="dateStrip" class="date-strip" role="radiogroup" aria-label="Select booking day (Today to +10 days)"></div>
+              <div id="dateStrip" class="date-strip" role="radiogroup" aria-label="Select booking day (Tomorrow to +10 days)"></div>
               <div id="dateCalDrawer" class="date-cal-drawer" aria-label="Monthly calendar">
                 <div class="date-cal-nav">
                   <button type="button" id="dateCalPrev" class="date-cal-nav-btn" aria-label="Previous month">&lsaquo;</button>
@@ -1248,11 +1248,11 @@
                 <div id="dateCalGrid" class="date-cal-grid"></div>
                 <div class="date-cal-legend">
                   <span><i style="background:var(--forest);"></i>Selected</span>
-                  <span><i style="background:var(--card-solid);border:1px solid rgba(46,125,50,0.5);"></i>Open (Today + 10 days)</span>
-                  <span><i style="background:repeating-linear-gradient(-45deg,#eef0ec,#eef0ec 3px,#cfd7cc 3px,#cfd7cc 4px);"></i>Blocked</span>
+                  <span><i style="background:var(--card-solid);border:1px solid rgba(46,125,50,0.5);"></i>Open (Tomorrow + 10 days)</span>
+                  <span><i style="background:repeating-linear-gradient(-45deg,#eef0ec,#eef0ec 3px,#cfd7cc 3px,#cfd7cc 4px);"></i>Blocked (Today &amp; Past)</span>
                 </div>
               </div>
-              <small class="field-hint" data-i18n="dateHint">Day-only booking from today up to 10 days. Previous dates are blocked.</small>
+              <small class="field-hint" data-i18n="dateHint">Accepts 1-day prior booking (tomorrow onwards) up to 10 days from today. Today &amp; past dates are blocked.</small>
             </div>
             <div class="form-group"><label for="farmerName" data-i18n="lblName">Farmer Name</label><input type="text" id="farmerName" placeholder="" required /></div>
             <div class="form-group"><label for="phone" data-i18n="lblPhone">Mobile Number</label><input type="tel" id="phone" placeholder="10-digit mobile number" inputmode="tel" required /></div>
@@ -1432,7 +1432,7 @@
         cropPulsesDesc: "Gentle, low-drift spraying for trellised beans, leafy greens, and mixed vegetable beds.",
         servicesHeading: "Choose a Drone Service", perAcre: "/ acre", srvLiquid: "Liquid Chemical Spraying", srvLiquidDesc: "Pesticides, fungicides, and liquid nano urea with uniform micro-droplet coverage.",
         srvUrea: "Urea Spreading", srvUreaDesc: "Even granular fertilizer broadcasting across standing crops in minutes.", srvSeed: "Seed Spreading", srvSeedDesc: "Rapid aerial seed sowing for uniform germination and low labor cost.",
-        bookFormTitle: "Simple Farm Booking Form", lblService: "Service Type", lblAcres: "Total Acres", acresHint: "Starts from 0.5 acre (no upper limit).", lblDate: "Preferred Date", dateHint: "Day-only booking from today up to 10 days. Previous dates are blocked.",
+        bookFormTitle: "Simple Farm Booking Form", lblService: "Service Type", lblAcres: "Total Acres", acresHint: "Starts from 0.5 acre (no upper limit).", lblDate: "Preferred Date", dateHint: "Accepts 1-day prior booking (tomorrow onwards) up to 10 days from today. Today & past dates are blocked.",
         lblCrop: "Crop Type", lblName: "Farmer Name", lblPhone: "Mobile Number", lblVillage: "Village / Mandal", lblAgent: "Agent Name", lblOptional: "(Optional)", lblGps: "Farm GPS Location", btnGps: "Capture GPS Field Location",
         gpsHint: "Tap to pin your exact farm coordinates for the drone pilot.", lblTotal: "Estimated Total", btnConfirmBooking: "Confirm & WhatsApp Booking", bookedTitle: "Service Booked Successfully!",
         bookedMsg: "Our operator will contact you on your booked date. Kindly confirm the time to get the service.", btnReopenWa: "Open WhatsApp Again", btnBookAnother: "Book Another Service",
@@ -1472,7 +1472,7 @@
         cropPulsesDesc: "పప్పుధాన్యాలు, తీగ జాతి కూరగాయలు మరియు ఆకుకూరలకు సురక్షితమైన స్ప్రేయింగ్.",
         servicesHeading: "డ్రోన్ సేవను ఎంచుకోండి", perAcre: "/ ఎకరాకు", srvLiquid: "లిక్విడ్ కెమికల్ స్ప్రేయింగ్", srvLiquidDesc: "పురుగుమందులు, ఫంగిసైడ్లు మరియు లిక్విడ్ నానో యూరియా సమాన పిచికారీ.",
         srvUrea: "యూరియా చల్లడం", srvUreaDesc: "పంటలపై గుళికల ఎరువులను సమానంగా చల్లడం.", srvSeed: "విత్తనాలు చల్లడం", srvSeedDesc: "తక్కువ కూలీ ఖర్చుతో వేగంగా విత్తనాలను డ్రోన్ ద్వారా చల్లడం.",
-        bookFormTitle: "సులభమైన పొలం బుకింగ్ ఫారమ్", lblService: "సేవ రకం", lblAcres: "మొత్తం ఎకరాలు", acresHint: "కనీసం 0.5 ఎకరం నుండి ప్రారంభం (గరిష్ట పరిమితి లేదు).", lblDate: "కావలసిన తేదీ", dateHint: "ఈరోజు నుండి 10 రోజుల లోపు తేదీలు మాత్రమే. పాత తేదీలు బ్లాక్ చేయబడ్డాయి.",
+        bookFormTitle: "సులభమైన పొలం బుకింగ్ ఫారమ్", lblService: "సేవ రకం", lblAcres: "మొత్తం ఎకరాలు", acresHint: "కనీసం 0.5 ఎకరం నుండి ప్రారంభం (గరిష్ట పరిమితి లేదు).", lblDate: "కావలసిన తేదీ", dateHint: "రేపటి నుండి 10 రోజుల లోపు తేదీలు మాత్రమే అందుబాటులో ఉంటాయి. ఈరోజు మరియు పాత తేదీలు బ్లాక్ చేయబడ్డాయి.",
         lblCrop: "పంట రకం", lblName: "రైతు పేరు", lblPhone: "మొబైల్ నంబర్", lblVillage: "గ్రామం / మండలం", lblAgent: "ఏజెంట్ పేరు", lblOptional: "(ఐచ్ఛికం)", lblGps: "పొలం GPS లొకేషన్", btnGps: "GPS లొకేషన్ తీసుకోండి",
         gpsHint: "పైలట్ కోసం మీ పొలం ఖచ్చితమైన లొకేషన్ పిన్ చేయండి.", lblTotal: "అంచనా మొత్తం", btnConfirmBooking: "నిర్ధారించి వాట్సాప్‌లో బుక్ చేయండి", bookedTitle: "సర్వీస్ బుక్ అయింది!",
         bookedMsg: "మీరు బుక్ చేసిన తేదీన మా ఆపరేటర్ మిమ్మల్ని సంప్రదిస్తారు. దయచేసి సమయాన్ని నిర్ధారించండి.", btnReopenWa: "మళ్ళీ వాట్సాప్ తెరవండి", btnBookAnother: "మరో సర్వీస్ బుక్ చేయండి",
@@ -1512,7 +1512,7 @@
         cropPulsesDesc: "बेल वाली फलियों, पत्तेदार साग और मिश्रित सब्ज़ियों के लिए सुरक्षित कम-ड्रिफ्ट छिड़काव।",
         servicesHeading: "ड्रोन सेवा चुनें", perAcre: "/ एकड़", srvLiquid: "लिक्विड केमिकल छिड़काव", srvLiquidDesc: "कीटनाशक, फफूंदनाशी और लिक्विड नैनो यूरिया का समान छिड़काव।",
         srvUrea: "यूरिया फैलाना", srvUreaDesc: "खड़ी फसलों पर दानेदार खाद का मिनटों में समान प्रसारण।", srvSeed: "बीज फैलाना", srvSeedDesc: "कम मज़दूरी में तेज़ हवाई बीज बुवाई।",
-        bookFormTitle: "आसान खेत बुकिंग फ़ॉर्म", lblService: "सेवा का प्रकार", lblAcres: "कुल एकड़", acresHint: "0.5 एकड़ से शुरू (कोई अधिकतम सीमा नहीं)।", lblDate: "पसंदीदा तारीख", dateHint: "आज से 10 दिन तक की बुकिंग। पिछली तारीखें बंद हैं।",
+        bookFormTitle: "आसान खेत बुकिंग फ़ॉर्म", lblService: "सेवा का प्रकार", lblAcres: "कुल एकड़", acresHint: "0.5 एकड़ से शुरू (कोई अधिकतम सीमा नहीं)।", lblDate: "पसंदीदा तारीख", dateHint: "कल से आज के 10 दिन बाद तक की बुकिंग स्वीकार्य है। आज और पिछली तारीखें बंद हैं।",
         lblCrop: "फसल का प्रकार", lblName: "किसान का नाम", lblPhone: "मोबाइल नंबर", lblVillage: "गांव / मंडल", lblAgent: "एजेंट का नाम", lblOptional: "(वैकल्पिक)", lblGps: "खेत की GPS लोकेशन", btnGps: "GPS लोकेशन कैप्चर करें",
         gpsHint: "पायलट के लिए अपने खेत की सटीक लोकेशन पिन करें।", lblTotal: "अनुमानित कुल", btnConfirmBooking: "पुष्टि करें और व्हाट्सएप बुकिंग करें", bookedTitle: "सेवा सफलतापूर्वक बुक हो गई!",
         bookedMsg: "हमारा ऑपरेटर आपकी बुक की गई तारीख पर संपर्क करेगा। कृपया समय की पुष्टि करें।", btnReopenWa: "व्हाट्सएप फिर खोलें", btnBookAnother: "दूसरी सेवा बुक करें",
@@ -1808,8 +1808,8 @@
 
     function getBookingWindow() {
       const today = new Date(); today.setHours(0, 0, 0, 0);
-      const min = new Date(today);
-      const max = new Date(today); max.setDate(today.getDate() + 10);
+      const min = new Date(today); min.setDate(today.getDate() + 1); // Tomorrow onwards
+      const max = new Date(today); max.setDate(today.getDate() + 10); // Up to 10 days from today
       return { today, minDate: min, maxDate: max, min: fmtDate(min), max: fmtDate(max) };
     }
 
@@ -1821,7 +1821,7 @@
       const pill = document.getElementById("dateSelectedPill");
       if (pill) {
         const label = d.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
-        pill.textContent = key === min ? `Today · ${label}` : label;
+        pill.textContent = key === min ? `Tomorrow · ${label}` : label;
       }
       document.querySelectorAll("#dateStrip .date-tile").forEach(btn => {
         const active = btn.dataset.date === key;
@@ -1834,17 +1834,17 @@
     function renderDateStrip() {
       const strip = document.getElementById("dateStrip");
       if (!strip) return;
-      const { minDate, min } = getBookingWindow();
+      const { today, min } = getBookingWindow();
       const selected = document.getElementById("bookingDate").value || min;
       strip.innerHTML = "";
-      for (let i = 0; i <= 10; i++) {
-        const d = new Date(minDate.getFullYear(), minDate.getMonth(), minDate.getDate() + i);
+      for (let i = 1; i <= 10; i++) {
+        const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
         const key = fmtDate(d);
-        const topLabel = i === 0 ? "Today" : i === 1 ? "Tmrw" : d.toLocaleDateString("en-IN", { weekday: "short" });
+        const topLabel = i === 1 ? "Tmrw" : d.toLocaleDateString("en-IN", { weekday: "short" });
         const monLabel = d.toLocaleDateString("en-IN", { month: "short" });
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = `date-tile${i === 0 ? " is-today" : ""}${key === selected ? " selected" : ""}`;
+        btn.className = `date-tile${i === 1 ? " is-today" : ""}${key === selected ? " selected" : ""}`;
         btn.dataset.date = key;
         btn.setAttribute("role", "radio");
         btn.setAttribute("aria-checked", String(key === selected));
