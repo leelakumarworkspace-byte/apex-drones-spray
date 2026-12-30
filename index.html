@@ -1583,15 +1583,24 @@
     function postToSheet(payload) {
       if (!APPS_SCRIPT_URL) return Promise.resolve();
       const body = JSON.stringify(payload);
+      // Send ONCE only (previously both sendBeacon AND fetch ran, creating duplicate rows)
       try {
-        if (navigator.sendBeacon) {
-          const blob = new Blob([body], { type: "text/plain;charset=utf-8" });
-          navigator.sendBeacon(APPS_SCRIPT_URL, blob);
-        }
-      } catch (_) {}
-      try {
-        return fetch(APPS_SCRIPT_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body }).catch(() => {});
-      } catch (_) { return Promise.resolve(); }
+        return fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          keepalive: true,
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body
+        }).catch(() => {});
+      } catch (_) {
+        try {
+          if (navigator.sendBeacon) {
+            const blob = new Blob([body], { type: "text/plain;charset=utf-8" });
+            navigator.sendBeacon(APPS_SCRIPT_URL, blob);
+          }
+        } catch (__) {}
+        return Promise.resolve();
+      }
     }
 
     function logActivity(action, details = "") {
@@ -1804,7 +1813,7 @@
 
     const fmtDate = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     const parseDateKey = k => { const [y, m, d] = String(k).split("-").map(Number); return new Date(y, m - 1, d); };
-    let dateCalYear = 0, dateCalMonth = 0;
+    let dateCalYear = 0, dateCalMonth = 0, isSubmittingBooking = false;
 
     function getBookingWindow() {
       const today = new Date(); today.setHours(0, 0, 0, 0);
@@ -1935,20 +1944,23 @@
 
     async function submitBooking(e) {
       e.preventDefault();
+      if (isSubmittingBooking) return;
+      isSubmittingBooking = true;
       const btn = document.getElementById("submitBtn"); btn.disabled = true;
+      const release = () => { isSubmittingBooking = false; btn.disabled = false; };
       const serviceType = document.getElementById("serviceType").value;
       const acres = parseFloat(document.getElementById("acres").value);
-      if (isNaN(acres) || acres < 0.5) { showToast(currentLang === "te" ? "కనీసం 0.5 ఎకరం నమోదు చేయండి." : currentLang === "hi" ? "कम से कम 0.5 एकड़ दर्ज करें।" : "Please enter at least 0.5 acre."); btn.disabled = false; return; }
+      if (isNaN(acres) || acres < 0.5) { showToast(currentLang === "te" ? "కనీసం 0.5 ఎకరం నమోదు చేయండి." : currentLang === "hi" ? "कम से कम 0.5 एकड़ दर्ज करें।" : "Please enter at least 0.5 acre."); release(); return; }
       const totalPrice = updateTotal();
       const bookingDate = document.getElementById("bookingDate").value;
       const crop = document.getElementById("crop").value;
       const farmerName = document.getElementById("farmerName").value.trim();
       const phone = validateTenDigitPhone(document.getElementById("phone"));
-      if (!phone) { btn.disabled = false; return; }
+      if (!phone) { release(); return; }
       const village = document.getElementById("village").value.trim();
       const agentName = document.getElementById("agentName").value.trim();
       const { min, max } = getBookingWindow();
-      if (!bookingDate || bookingDate < min || bookingDate > max) { showToast(`Select a date between ${min} and ${max}.`); btn.disabled = false; return; }
+      if (!bookingDate || bookingDate < min || bookingDate > max) { showToast(`Select a date between ${min} and ${max}.`); release(); return; }
 
       await postToSheet({ recordType: "booking", farmerName, phone, village, agentName, crop, serviceType, acres, totalPrice, bookingDate, gps: currentGpsLatLng, gpsLatLng: currentGpsLatLng, mapsLink: currentMapsLink, status: "Pending" });
       writeStorage(LAST_BOOKING_KEY, { serviceType, acres, totalPrice, bookingDate, village });
@@ -1962,7 +1974,7 @@
       document.getElementById("bookingForm").style.display = "none";
       document.getElementById("bookingSuccessCard").classList.add("show");
       showToast(currentLang === "te" ? "సర్వీస్ బుక్ అయింది!" : currentLang === "hi" ? "सेवा बुक हो गई!" : "Service booked! Confirmation opened in WhatsApp.");
-      btn.disabled = false;
+      release();
     }
 
     function sendCallback(e) {
